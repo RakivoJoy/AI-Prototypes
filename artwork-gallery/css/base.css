@@ -1,0 +1,95 @@
+/* ============================================================
+   base.css — Reset, custom properties, and typographic defaults
+   ============================================================ */
+
+:root {
+  /* Neutral palette */
+  --color-bg:         #0a0a0f;
+  --color-bg-card:    #111118;
+  --color-bg-hover:   #1a1a24;
+  --color-surface:    #16161f;
+  --color-border:     #2a2a3a;
+  --color-text:       #e0e0ec;
+  --color-text-muted: #8888a0;
+  --color-text-dim:   #55556a;
+
+  /* Accent (overridden per-card via inline custom props) */
+  --color-primary:    #6366f1;
+  --color-secondary:  #a5b4fc;
+  --color-accent:     #818cf8;
+
+  /* Typography */
+  --font-body:  'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono:  'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+  --font-display: 'Playfair Display', Georgia, serif;
+
+  /* Spacing scale */
+  --space-xs:  0.25rem;
+  --space-sm:  0.5rem;
+  --space-md:  1rem;
+  --space-lg:  1.5rem;
+  --space-xl:  2.5rem;
+  --space-2xl: 4rem;
+
+  /* Transitions */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: 200ms var(--ease-out-expo);
+  --transition-med:  400ms var(--ease-out-expo);
+  --transition-slow: 700ms var(--ease-out-expo);
+
+  /* Misc */
+  --radius-sm:  6px;
+  --radius-md:  12px;
+  --radius-lg:  20px;
+  --shadow-glow: 0 0 40px -10px;
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background: var(--color-bg);
+  line-height: 1.7;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+pre, code {
+  font-family: var(--font-mono);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--color-primary);
+  color: var(--color-bg);
+}

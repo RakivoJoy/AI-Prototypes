@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "artwork-gallery-schema",
+  "title": "Artwork Gallery Schema",
+  "description": "Strict JSON Schema for the artwork gallery data model",
+  "type": "object",
+  "required": ["gallery"],
+  "additionalProperties": false,
+  "properties": {
+    "gallery": {
+      "type": "object",
+      "required": ["meta", "artworks"],
+      "additionalProperties": false,
+      "properties": {
+        "meta": {
+          "$ref": "#/$defs/GalleryMeta"
+        },
+        "artworks": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/Artwork"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "GalleryMeta": {
+      "type": "object",
+      "required": ["name", "curator", "description"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "curator": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        }
+      }
+    },
+    "Artwork": {
+      "type": "object",
+      "required": ["id", "title", "artist", "year", "medium", "summary", "description", "ascii", "palette"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "artist": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "year": {
+          "type": "integer",
+          "minimum": -3000,
+          "maximum": 2100
+        },
+        "medium": {
+          "type": "string",
+          "enum": [
+            "painting",
+            "sculpture",
+            "print",
+            "drawing",
+            "digital",
+            "mixed-media",
+            "photography",
+            "installation"
+          ]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 200,
+          "description": "A short one-liner summary of the artwork"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 50,
+          "maxLength": 2000,
+          "description": "A lengthy, detailed description of the artwork"
+        },
+        "ascii": {
+          "$ref": "#/$defs/AsciiArt"
+        },
+        "palette": {
+          "$ref": "#/$defs/ColorPalette"
+        }
+      }
+    },
+    "AsciiArt": {
+      "type": "object",
+      "required": ["lines", "width", "height"],
+      "additionalProperties": false,
+      "properties": {
+        "lines": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "string"
+          },
+          "description": "Each element is one line of the ASCII artwork"
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 120,
+          "description": "Character width of the ASCII canvas"
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 60,
+          "description": "Number of lines in the ASCII artwork"
+        }
+      }
+    },
+    "ColorPalette": {
+      "type": "object",
+      "required": ["primary", "secondary", "accent"],
+      "additionalProperties": false,
+      "properties": {
+        "primary": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "secondary": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "accent": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        }
+      }
+    }
+  }
+}
