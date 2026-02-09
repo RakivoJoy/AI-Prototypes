@@ -1,0 +1,24 @@
+# Generated outputs
+output.json
+generated_*.json
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+*.so
+.venv/
+venv/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# User input files (keep example, ignore actual data)
+input.csv
+my_*.csv
