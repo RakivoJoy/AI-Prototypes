@@ -33,7 +33,20 @@
             "|_____|__________|_____|_|____________________|   "
           ],
           "width": 52,
-          "height": 15
+          "height": 15,
+          "colorMap": [
+            {"startLine": 0, "endLine": 0, "startCol": 18, "endCol": 19, "colorKey": "secondary"},
+            {"startLine": 0, "endLine": 0, "startCol": 23, "endCol": 24, "colorKey": "secondary"},
+            {"startLine": 0, "endLine": 0, "startCol": 32, "endCol": 33, "colorKey": "secondary"},
+            {"startLine": 0, "endLine": 0, "startCol": 38, "endCol": 39, "colorKey": "secondary"},
+            {"startLine": 0, "endLine": 0, "startCol": 44, "endCol": 45, "colorKey": "secondary"},
+            {"startLine": 1, "endLine": 6, "colorKey": "primary"},
+            {"startLine": 3, "endLine": 3, "startCol": 22, "endCol": 23, "colorKey": "secondary"},
+            {"startLine": 4, "endLine": 4, "startCol": 21, "endCol": 26, "colorKey": "secondary"},
+            {"startLine": 7, "endLine": 7, "colorKey": "primary"},
+            {"startLine": 8, "endLine": 14, "colorKey": "accent"},
+            {"startLine": 11, "endLine": 11, "startCol": 33, "endCol": 34, "colorKey": "secondary"}
+          ]
         },
         "palette": {
           "primary": "#1a237e",
@@ -71,7 +84,19 @@
             "~~~~~~~~~~~~~~~~~~~~~~~    ~~~~~~~~~~~~~~~~~~~~~~~~"
           ],
           "width": 52,
-          "height": 18
+          "height": 18,
+          "colorMap": [
+            {"startLine": 1, "endLine": 3, "colorKey": "secondary"},
+            {"startLine": 4, "endLine": 11, "colorKey": "primary"},
+            {"startLine": 4, "endLine": 4, "startCol": 39, "endCol": 47, "colorKey": "secondary"},
+            {"startLine": 5, "endLine": 5, "startCol": 17, "endCol": 33, "colorKey": "secondary"},
+            {"startLine": 6, "endLine": 6, "startCol": 20, "endCol": 40, "colorKey": "secondary"},
+            {"startLine": 7, "endLine": 7, "startCol": 15, "endCol": 28, "colorKey": "secondary"},
+            {"startLine": 8, "endLine": 8, "startCol": 20, "endCol": 35, "colorKey": "secondary"},
+            {"startLine": 9, "endLine": 9, "startCol": 24, "endCol": 44, "colorKey": "secondary"},
+            {"startLine": 12, "endLine": 13, "colorKey": "accent"},
+            {"startLine": 14, "endLine": 17, "startCol": 0, "endCol": 20, "color": "#8d6e63"}
+          ]
         },
         "palette": {
           "primary": "#0d47a1",
@@ -107,7 +132,14 @@
             " ~~~~ ~~~~~~~~ ~~~~~~~ ~~~~ ~~~~ ~~~~ ~~~~~~     "
           ],
           "width": 52,
-          "height": 16
+          "height": 16,
+          "colorMap": [
+            {"startLine": 0, "endLine": 4, "startCol": 0, "endCol": 17, "colorKey": "secondary"},
+            {"startLine": 0, "endLine": 4, "startCol": 29, "endCol": 52, "colorKey": "secondary"},
+            {"startLine": 5, "endLine": 9, "startCol": 15, "endCol": 30, "colorKey": "accent"},
+            {"startLine": 10, "endLine": 15, "colorKey": "primary"},
+            {"startLine": 12, "endLine": 12, "startCol": 11, "endCol": 24, "color": "#8d6e63"}
+          ]
         },
         "palette": {
           "primary": "#e65100",
@@ -149,7 +181,15 @@
             "                     \\|/                         "
           ],
           "width": 52,
-          "height": 22
+          "height": 22,
+          "colorMap": [
+            {"startLine": 0, "endLine": 1, "colorKey": "primary"},
+            {"startLine": 2, "endLine": 6, "startCol": 20, "endCol": 32, "colorKey": "accent"},
+            {"startLine": 7, "endLine": 7, "colorKey": "primary"},
+            {"startLine": 8, "endLine": 21, "colorKey": "accent"},
+            {"startLine": 2, "endLine": 21, "startCol": 0, "endCol": 20, "colorKey": "primary"},
+            {"startLine": 2, "endLine": 21, "startCol": 32, "endCol": 52, "colorKey": "primary"}
+          ]
         },
         "palette": {
           "primary": "#4e342e",
@@ -186,7 +226,12 @@
             "||===============||===========||=============||   "
           ],
           "width": 52,
-          "height": 17
+          "height": 17,
+          "colorMap": [
+            {"startLine": 3, "endLine": 7, "startCol": 4, "endCol": 10, "colorKey": "primary"},
+            {"startLine": 10, "endLine": 12, "startCol": 36, "endCol": 40, "colorKey": "secondary"},
+            {"startLine": 13, "endLine": 15, "startCol": 22, "endCol": 26, "colorKey": "accent"}
+          ]
         },
         "palette": {
           "primary": "#d32f2f",
@@ -222,7 +267,13 @@
             "            ~---------~-~                         "
           ],
           "width": 52,
-          "height": 16
+          "height": 16,
+          "colorMap": [
+            {"startLine": 0, "endLine": 4, "colorKey": "primary"},
+            {"startLine": 1, "endLine": 3, "startCol": 18, "endCol": 27, "colorKey": "secondary"},
+            {"startLine": 5, "endLine": 10, "startCol": 10, "endCol": 32, "colorKey": "accent"},
+            {"startLine": 12, "endLine": 12, "startCol": 19, "endCol": 20, "color": "#e8eaf6"}
+          ]
         },
         "palette": {
           "primary": "#1a237e",

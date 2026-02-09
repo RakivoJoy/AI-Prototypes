@@ -131,6 +131,50 @@
           "minimum": 3,
           "maximum": 60,
           "description": "Number of lines in the ASCII artwork"
+        },
+        "colorMap": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ColorRegion"
+          },
+          "description": "Optional array of color regions for multi-colored ASCII art"
+        }
+      }
+    },
+    "ColorRegion": {
+      "type": "object",
+      "required": ["startLine", "endLine"],
+      "additionalProperties": false,
+      "properties": {
+        "startLine": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Starting line index (0-based)"
+        },
+        "endLine": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Ending line index (inclusive)"
+        },
+        "startCol": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Optional starting column index (0-based)"
+        },
+        "endCol": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Optional ending column index (exclusive)"
+        },
+        "colorKey": {
+          "type": "string",
+          "enum": ["primary", "secondary", "accent"],
+          "description": "Reference to a color in the palette"
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "description": "Direct hex color value"
         }
       }
     },

@@ -61,7 +61,7 @@ export function openModal(artwork) {
 
   if (asciiSlot) {
     asciiSlot.innerHTML = '';
-    asciiSlot.appendChild(renderAsciiFrame(artwork.ascii));
+    asciiSlot.appendChild(renderAsciiFrame(artwork.ascii, artwork.palette));
   }
 
   if (titleEl) titleEl.textContent = artwork.title;

@@ -91,6 +91,13 @@
   scrollbar-color: var(--color-border) transparent;
 }
 
+.ascii-frame__art span {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  white-space: inherit;
+}
+
 .ascii-frame__label {
   position: absolute;
   top: var(--space-xs);

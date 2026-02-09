@@ -16,14 +16,16 @@ function esc(str) {
 }
 
 /**
- * Create the ASCII art frame element.
+ * Create the ASCII art frame element with multi-color support.
  * @param {object} ascii
  * @param {string} ascii.lines[]
  * @param {number} ascii.width
  * @param {number} ascii.height
+ * @param {object} ascii.colorMap - Optional color mapping for regions
+ * @param {object} palette - The artwork's color palette
  * @returns {HTMLElement}
  */
-export function renderAsciiFrame(ascii) {
+export function renderAsciiFrame(ascii, palette) {
   const frame = document.createElement('div');
   frame.className = 'ascii-frame';
 
@@ -34,10 +36,68 @@ export function renderAsciiFrame(ascii) {
   const pre = document.createElement('pre');
   pre.className = 'ascii-frame__art';
   pre.setAttribute('aria-label', 'ASCII art representation of the artwork');
-  pre.textContent = ascii.lines.join('\n');
+
+  // If colorMap exists, render with colors; otherwise use plain text
+  if (ascii.colorMap && ascii.colorMap.length > 0) {
+    pre.innerHTML = renderColoredAscii(ascii.lines, ascii.colorMap, palette);
+  } else {
+    pre.textContent = ascii.lines.join('\n');
+  }
 
   frame.append(label, pre);
   return frame;
+}
+
+/**
+ * Render ASCII art with color regions applied.
+ * @param {string[]} lines - ASCII art lines
+ * @param {object[]} colorMap - Array of color region definitions
+ * @param {object} palette - The artwork's color palette
+ * @returns {string} HTML string with colored spans
+ */
+function renderColoredAscii(lines, colorMap, palette) {
+  const coloredLines = lines.map((line, lineIndex) => {
+    // Find all color regions that apply to this line
+    const regionsForLine = colorMap.filter(region =>
+      lineIndex >= region.startLine && lineIndex <= region.endLine
+    );
+
+    if (regionsForLine.length === 0) {
+      return esc(line);
+    }
+
+    // Sort regions by startCol to process them in order
+    regionsForLine.sort((a, b) => a.startCol - b.startCol);
+
+    let result = '';
+    let lastIndex = 0;
+
+    regionsForLine.forEach(region => {
+      const start = Math.max(0, region.startCol || 0);
+      const end = Math.min(line.length, region.endCol ?? line.length);
+
+      // Add uncolored text before this region
+      if (start > lastIndex) {
+        result += esc(line.substring(lastIndex, start));
+      }
+
+      // Add colored region
+      const text = line.substring(start, end);
+      const color = palette[region.colorKey] || region.color || palette.primary;
+      result += `<span style="color: ${color}; text-shadow: 0 0 12px ${color}40;">${esc(text)}</span>`;
+
+      lastIndex = end;
+    });
+
+    // Add remaining uncolored text
+    if (lastIndex < line.length) {
+      result += esc(line.substring(lastIndex));
+    }
+
+    return result;
+  });
+
+  return coloredLines.join('\n');
 }
 
 /**
@@ -98,7 +158,7 @@ export function renderArtworkCard(artwork) {
   card.style.setProperty('--card-accent', artwork.palette.accent);
 
   // ASCII frame
-  const asciiFrame = renderAsciiFrame(artwork.ascii);
+  const asciiFrame = renderAsciiFrame(artwork.ascii, artwork.palette);
 
   // Details column
   const details = document.createElement('div');
