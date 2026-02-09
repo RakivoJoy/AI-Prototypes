@@ -1,54 +1,76 @@
-# CLAUDE.md — AI-Prototypes
+# AI-Prototypes
 
-## Project Overview
+Project-level instructions for Claude Code.
 
-**AI-Prototypes** is a greenfield repository for experimenting with AI-related prototypes and proof-of-concept projects. The repository is currently in its initial state with no source code, build tooling, or dependencies configured yet.
+## Repository Overview
 
-## Repository Structure
+A collection of self-contained web prototypes. Each prototype lives in its own directory with zero shared dependencies between projects.
+
+## Active Projects
+
+### `artwork-gallery/` — The ASCII Collection
+
+An artwork gallery page that renders famous paintings as ASCII art with modern CSS. No images used anywhere.
+
+**Run locally:** Serve with any static file server from the project root (e.g., `python3 -m http.server 8000` then open `localhost:8000/artwork-gallery/`). ES modules require a server — `file://` will not work.
+
+#### Architecture
 
 ```
-AI-Prototypes/
-├── CLAUDE.md          # This file — guidance for AI assistants
-└── README.md          # Project readme (placeholder)
+artwork-gallery/
+├── index.html              # Shell — header, grid slot, modal, footer
+├── css/
+│   ├── base.css            # Reset, CSS custom properties, typography
+│   ├── layout.css          # Page grid, header, footer, responsive breakpoints
+│   ├── components.css      # Artwork card, ASCII frame, tags, modal, palette
+│   └── animations.css      # Scroll reveal, entrance, glow pulse, scanlines
+├── js/
+│   ├── app.js              # Entry point — wires loader, renderer, modal, scroll
+│   ├── schema-validator.js # Runtime JSON Schema validator (draft 2020-12 subset)
+│   ├── data-loader.js      # Fetches artworks.json + schema.json, validates
+│   ├── renderer.js         # Pure DOM builders (cards, ASCII frames, tags, palette)
+│   ├── modal.js            # Detail overlay open/close, keyboard & backdrop dismiss
+│   └── scroll-reveal.js    # IntersectionObserver reveal for .reveal elements
+└── data/
+    ├── schema.json         # Strict JSON Schema (additionalProperties: false)
+    └── artworks.json       # Gallery data — 6 artworks conforming to schema
 ```
 
-## Current State
+#### Data Model (JSON Schema)
 
-- **Initialized:** Git repository with a single initial commit
-- **No source code, frameworks, or dependencies** have been added yet
-- **No CI/CD, linting, testing, or build tooling** is configured
+All artwork data is validated at runtime against `data/schema.json` (draft 2020-12). The schema enforces `additionalProperties: false` at every level.
 
-## Development Conventions
+| Type            | Required Fields                                                               |
+|-----------------|-------------------------------------------------------------------------------|
+| `GalleryMeta`   | `name`, `curator`, `description`                                              |
+| `Artwork`       | `id`, `title`, `artist`, `year`, `medium`, `summary`, `description`, `ascii`, `palette` |
+| `AsciiArt`      | `lines` (string[]), `width` (10-120), `height` (3-60)                         |
+| `ColorPalette`  | `primary`, `secondary`, `accent` (hex `#RRGGBB`)                             |
 
-When adding code to this repository, follow these conventions:
+**`medium` enum values:** `painting`, `sculpture`, `print`, `drawing`, `digital`, `mixed-media`, `photography`, `installation`
 
-### General
+#### Adding a New Artwork
 
-- Keep prototypes self-contained in their own directories when possible
-- Include a README in each prototype directory explaining its purpose and how to run it
-- Prefer TypeScript over JavaScript for new Node.js prototypes
-- Prefer Python 3.10+ for Python-based prototypes
+1. Edit `data/artworks.json` — append an object to `gallery.artworks[]`
+2. Every field listed in the Artwork schema is **required**
+3. `id` must be lowercase alphanumeric + hyphens only (`^[a-z0-9-]+$`)
+4. `summary` is 10-200 chars; `description` is 50-2000 chars
+5. ASCII art `lines` array must have at least 3 entries
+6. `palette` colors drive per-card glow, accent text, and tag borders via CSS custom properties
 
-### Code Quality
+The schema validator will reject malformed data at page load and log errors to the console.
 
-- Add a `.gitignore` appropriate for the languages used before committing generated files
-- Do not commit secrets, API keys, or `.env` files — use `.env.example` templates instead
-- Keep dependencies minimal; prefer standard libraries when feasible
+#### CSS Conventions
 
-### Git Workflow
+- BEM-like naming: `.block__element--modifier`
+- Per-card theming via inline CSS custom properties (`--card-primary`, `--card-secondary`, `--card-accent`)
+- All spacing, colors, and transitions use `:root` custom properties defined in `base.css`
+- `prefers-reduced-motion` is respected — all animations collapse to instant
+- Dark theme only (background `#0a0a0f`)
 
-- Use descriptive commit messages that explain *why*, not just *what*
-- One logical change per commit
-- Branch names should describe the feature or experiment
+#### JS Conventions
 
-## Commands
-
-No build, test, or lint commands are configured yet. Update this section as tooling is added.
-
-## Adding a New Prototype
-
-1. Create a new directory at the repository root with a descriptive name (e.g., `llm-chat-demo/`)
-2. Add a `README.md` inside explaining the prototype's purpose, setup, and usage
-3. Include dependency manifests (`package.json`, `requirements.txt`, `pyproject.toml`, etc.)
-4. Add any prototype-specific configuration files within its directory
-5. Update this file's **Repository Structure** section if the addition is significant
+- ES modules (`type="module"`) — no bundler required
+- Renderer functions are pure: they take data, return DOM nodes, produce no side-effects
+- Event delegation on `.artwork-grid` for card clicks (not per-card listeners)
+- Schema validation runs before any rendering; failures halt the gallery and display an error
