@@ -6,6 +6,368 @@
       "description": "A curated exhibition of masterworks reimagined through the lens of ASCII art and modern web aesthetics. Each piece bridges centuries of artistic tradition with the raw beauty of monospaced characters."
     },
     "artworks": [
+       {
+    "id": "girl-with-a-pearl-earring",
+    "title": "Girl with a Pearl Earring",
+    "artist": "Johannes Vermeer",
+    "year": 1665,
+    "medium": "painting",
+    "summary": "A timeless gaze – Vermeer’s ‘Girl with a Pearl Earring’ continues to mesmerize.",
+    "description": "Johannes Vermeer's *Girl with a Pearl Earring*, painted in 1665, remains one of the most iconic and enigmatic portraits in art history. Created during the Dutch Golden Age, a period of unprecedented prosperity and artistic innovation following the Eighty Years' War, the painting exemplifies Vermeer’s mastery of light and his meticulous attention to detail. The subject, often speculated to be Maria,”a maidservant” from Vermeer’s circle, is rendered with an almost photographic realism – a revolutionary approach at the time. Vermeer employed a technique known as *tenebrism*, dramatically utilizing strong contrasts between light and dark to sculpt the girl's face and heighten the jewel-like quality of her pearl earring. This pearlescent sphere, meticulously painted with shimmering layers of iridescent paint, is arguably the work’s most captivating element, reflecting both light and the viewer's own gaze. The painting’s soft focus and ambiguous expression have fueled centuries of speculation about the girl’s identity and thoughts. Beyond its aesthetic beauty, *Girl with a Pearl Earring* represents a significant shift in portraiture, moving away from stiff formality towards a more intimate and psychologically nuanced depiction of the sitter. Its enduring appeal lies not just in Vermeer's technical skill but also in the profound sense of mystery and human connection it evokes, solidifying its place as a masterpiece of the Baroque period and one of the most beloved artworks globally.",
+    "ascii": {
+      "lines": [
+        "_.--\"\"--._",
+        "        .'          `.",
+        "       /   O      O   \\",
+        "      |    \\  ^^  /    |",
+        "      \\     `----'     /",
+        "       `. _______ .'",
+        "         //_____\\\\",
+        "        (( ____ ))",
+        "         `------'",
+        "           || ||",
+        "           || ||",
+        "           || ||",
+        "       .--\"\"--.",
+        "      /________\\",
+        "     |          |",
+        "     |   Pearl  |",
+        "     |          |",
+        "      \\________/",
+        "       `--------'",
+        "",
+        "            _.--\"\"--._",
+        "          .'          `.",
+        "         /   O      O   \\",
+        "        |    \\  ^^  /    |",
+        "        \\     `----'     /",
+        "         `. _______ .'",
+        "           //_____\\\\",
+        "          (( ____ ))",
+        "           `------'",
+        "             || ||",
+        "             || ||",
+        "             || ||",
+        "       .--\"\"--.",
+        "      /________\\",
+        "     |          |",
+        "     |   Pearl  |",
+        "     |          |",
+        "      \\________/",
+        "       `--------'",
+        "",
+        "         _.--\"\"--._",
+        "       .'          `.",
+        "      /   O      O   \\",
+        "     |    \\  ^^  /    |",
+        "     \\     `----'     /",
+        "      `. _______ .'",
+        "        //_____\\\\",
+        "       (( ____ ))",
+        "        `------'",
+        "          || ||",
+        "          || ||",
+        "          || ||",
+        "     .--\"\"--.",
+        "    /________\\",
+        "   |          |",
+        "   |   Pearl  |",
+        "   |          |",
+        "    \\________/",
+        "     `--------'",
+        ""
+      ],
+      "width": 26,
+      "height": 60,
+      "colorMap": [
+        {
+          "startLine": 0,
+          "endLine": 17,
+          "colorKey": "primary"
+        },
+        {
+          "startLine": 18,
+          "endLine": 39,
+          "colorKey": "secondary"
+        },
+        {
+          "startLine": 40,
+          "endLine": 59,
+          "startCol": 2,
+          "endCol": 27,
+          "colorKey": "accent"
+        }
+      ]
+    },
+    "palette": {
+      "primary": "#d9b3aa",
+      "secondary": "#46281e",
+      "accent": "#f0dbe5"
+    }
+  },
+  {
+    "id": "the-scream",
+    "title": "The Scream",
+    "artist": "Edvard Munch",
+    "year": 1893,
+    "medium": "painting",
+    "summary": "A primal cry of anguish – a moment frozen in existential dread.",
+    "description": "Edvard Munch’s *The Scream* (1893) is arguably one of the most recognizable images in art history, yet its resonance stems from a deeply personal and culturally significant source. Painted during a period of intense anxiety for Munch himself—he battled recurrent depression and witnessed the deaths of family members – the artwork embodies the burgeoning Symbolist movement’s exploration of subjective emotional experience rather than objective reality. Executed in oil, tempera, and pastel on cardboard, Munch employed swirling, vibrant colors—particularly fiery reds and oranges—to convey a sense of overwhelming psychological turmoil. The distorted figure, seemingly melting into its surroundings, isn't necessarily screaming *outward*, but reacting to an internal, unbearable sensation.  Notice the bridge itself, depicted with unsettling perspective, contributing to the feeling of disorientation and isolation. It’s believed that Munch was inspired by a specific sunset he witnessed – a particularly intense atmospheric phenomenon - which triggered a profound emotional response. The painting's power lies in its ability to tap into universal feelings of anxiety, alienation, and the fragility of human existence. *The Scream* quickly gained notoriety within the Expressionist movement of the early 20th century, influencing countless artists and continuing to resonate with audiences today as a potent symbol of modern angst and psychological distress. Its impact is undeniable, solidifying its place not just as a masterpiece, but as a cultural icon representing the anxieties of a rapidly changing world.",
+    "ascii": {
+      "lines": [
+        "_.--\"\"--._",
+        "        .'          `.",
+        "       /   O      O   \\",
+        "      |    \\  ^^  /    |",
+        "      \\     `----'     /",
+        "       `. _______ .'",
+        "         //_____\\\\",
+        "        (( ____ ))",
+        "         `------'",
+        "           ||",
+        "           ||",
+        "          ====",
+        "         /    \\",
+        "        /______\\",
+        "       /________\\",
+        "      /__________\\",
+        "     /____________\\",
+        "    /______________\\",
+        "   /________________\\",
+        "  /__________________\\",
+        " /____________________\\",
+        "|_____________________|",
+        "|                     |",
+        "|                     |",
+        " \\___________________/"
+      ],
+      "width": 24,
+      "height": 25,
+      "colorMap": [
+        {
+          "startLine": 0,
+          "endLine": 5,
+          "colorKey": "primary"
+        },
+        {
+          "startLine": 6,
+          "endLine": 19,
+          "colorKey": "secondary"
+        },
+        {
+          "startLine": 20,
+          "endLine": 23,
+          "startCol": 1,
+          "endCol": 7,
+          "colorKey": "accent"
+        }
+      ]
+    },
+    "palette": {
+      "primary": "#d8300f",
+      "secondary": "#4a2e65",
+      "accent": "#ffc8d1"
+    }
+  },
+  {
+    "id": "mona-lisa",
+    "title": "Mona Lisa",
+    "artist": "Leonardo da Vinci",
+    "year": 1503,
+    "medium": "painting",
+    "summary": "A timeless smile holds centuries of secrets – experience the enigma of the Mona Lisa.",
+    "description": "Leonardo da Vinci’s *Mona Lisa*, painted between 1503 and 1517, remains arguably the most famous painting in the world. Commissioned by Francesco del Giocondo, likely as a portrait of his wife, Lisa Gherardini, it represents a pivotal moment in art history – a shift towards realism and psychological depth. Da Vinci employed his mastery of *sfumato*, a technique utilizing subtle gradations of light and shadow to create an ethereal, almost dreamlike quality, particularly evident around the subject’s eyes and mouth. This blurring effect lends the painting its famously ambiguous expression, fueling centuries of speculation about Mona Lisa's thoughts and emotions. The use of oil paints on poplar wood allowed for layering and blending, contributing significantly to the image’s luminous appearance. Initially, the portrait was intended as a private commission, but it eventually entered the collection of King Francis I of France.  Its subsequent history – including its theft in 1911 – only amplified its mystique and ensured its place within the global cultural consciousness. The *Mona Lisa*'s influence extends beyond mere technical skill; it established the portrait as a genre capable of conveying profound human emotion and continues to inspire artists and captivate audiences today, demonstrating Da Vinci's unparalleled understanding of anatomy, light, and the very essence of human perception.",
+    "ascii": {
+      "lines": [
+        "                                      _.--\"\"--._",
+        "                                    .'          `.",
+        "                                   /   O      O   \\",
+        "                                  |    \\  ^^  /    |",
+        "                                  \\     `----'     /",
+        "                                   `. _______ .'",
+        "                                     //_____\\\\",
+        "                                    (( ____ ))",
+        "                                     `------'",
+        "                                       ||",
+        "                                       ||",
+        "                                      ====",
+        "                                     /    \\",
+        "                                    /______\\",
+        "                                   /________\\",
+        "                                  /__________\\",
+        "                                 /____________\\",
+        "                                /______________\\",
+        "                               /________________\\",
+        "                              /__________________\\",
+        "                             /____________________\\",
+        "                            /______________________\\",
+        "                           /________________________\\",
+        "                          /__________________________\\",
+        "                         /____________________________\\",
+        "                        /______________________________\\",
+        "                       /________________________________\\",
+        "                      /__________________________________\\",
+        "                     /____________________________________\\",
+        "                    /______________________________________\\"
+      ],
+      "width": 60,
+      "height": 30,
+      "colorMap": [
+        {
+          "startLine": 0,
+          "endLine": 17,
+          "colorKey": "primary"
+        },
+        {
+          "startLine": 18,
+          "endLine": 27,
+          "colorKey": "secondary"
+        },
+        {
+          "startLine": 28,
+          "endLine": 29,
+          "colorKey": "accent"
+        }
+      ]
+    },
+    "palette": {
+      "primary": "#d0c3b9",
+      "secondary": "#8a8a8a",
+      "accent": "#4a7691"
+    }
+  },
+  {
+    "id": "the-great-wave-off-kanagawa",
+    "title": "The Great Wave off Kanagawa",
+    "artist": "Katsushika Hokusai",
+    "year": 1831,
+    "medium": "print",
+    "summary": "A colossal wave threatens to engulf a fishing boat – a timeless symbol of nature's power.",
+    "description": "Katsushika Hokusai’s *The Great Wave off Kanagawa*, created in 1831, is arguably Japan’s most globally recognized artwork. Produced as part of his *Thirty-Six Views of Mount Fuji* series, it exemplifies the burgeoning Meiji era fascination with both traditional Japanese aesthetics and Western artistic influences, particularly European printmaking techniques like woodblock carving. Hokusai meticulously carved the design onto cherrywood blocks, applying vibrant Prussian blue pigment – a relatively recent import to Japan at the time – for its intense color saturation. The dynamic composition, utilizing strong diagonal lines and dramatic foreshortening, powerfully conveys the overwhelming force of the ocean.  The small boats and fishermen represent humanity’s vulnerability against nature's immensity. Initially intended as part of a set of luxurious landscape prints sold to wealthy patrons, *The Great Wave* gained widespread popularity through reproductions and eventually became an icon of Japanese art, influencing Impressionist artists like Monet and Van Gogh who were captivated by its bold composition and use of color. Its enduring appeal lies in its ability to evoke both awe and fear, solidifying Hokusai’s legacy as a master of capturing the sublime – a concept central to Romanticism – within the confines of the Japanese woodblock print. The artwork continues to be reinterpreted and reproduced globally, demonstrating its continued relevance across cultures and eras.",
+    "ascii": {
+      "lines": [
+        "/\\",
+        "                   /  \\",
+        "                  /    \\",
+        "                 /______\\",
+        "                |        |",
+        "                |   🌊   |",
+        "                |________|",
+        "               /          \\",
+        "              /            \\",
+        "             /______________\\",
+        "            /                \\",
+        "           /__________________\\",
+        "          /                    \\",
+        "         /_____________________\\",
+        "        /                        \\",
+        "       /                          \\",
+        "      /                            \\",
+        "     /                              \\",
+        "    /                                \\",
+        "   |                                  |",
+        "   |  🌊🌊🌊🌊🌊🌊🌊🌊🌊🌊🌊🌊🌊🌊🌊🌊 |",
+        "   | 🌊🌊🌊🌊🌊🌊🌊🌊🌊🌊🌊🌊🌊🌊🌊🌊 |",
+        "   |_________________________________|"
+      ],
+      "width": 39,
+      "height": 23,
+      "colorMap": [
+        {
+          "startLine": 0,
+          "endLine": 5,
+          "colorKey": "primary"
+        },
+        {
+          "startLine": 6,
+          "endLine": 12,
+          "startCol": 10,
+          "endCol": 50,
+          "colorKey": "secondary"
+        },
+        {
+          "startLine": 13,
+          "endLine": 20,
+          "colorKey": "accent"
+        }
+      ]
+    },
+    "palette": {
+      "primary": "#386641",
+      "secondary": "#a98d5b",
+      "accent": "#7f2d80"
+    }
+  },
+  {
+    "id": "american-gothic",
+    "title": "American Gothic",
+    "artist": "Grant Wood",
+    "year": 1930,
+    "medium": "painting",
+    "summary": "A stoic farmer and his daughter – an iconic portrait of rural America’s heart.",
+    "description": "Grant Wood's *American Gothic* (1930) is arguably one of the most recognizable images in American art, instantly evoking a sense of Midwestern values, resilience, and a touch of melancholy. Painted during the Great Depression, it reflects the anxieties and aspirations of a nation grappling with economic hardship and shifting social landscapes. Wood deliberately drew inspiration from Silas Earle’s *The Pitchfork Operator* (1876), a painting depicting a farmer in Iowa, intending to create a more dignified and honest representation of rural life.  \n\nThe couple, identified as the artist's dentist brother and sister-in-law, are rendered with precise detail using Wood's signature meticulous realism – a style heavily influenced by Northern Renaissance art. The dark, somber palette, coupled with the Gothic arch window of their farmhouse in the background (a deliberate reference to European architectural styles), contributes to the painting’s unsettling yet compelling atmosphere.  Wood utilized oil paints on beaverboard, a common medium at the time for rural artists, and built up layers through glazing techniques to achieve remarkable depth and luminosity. \n\nInitially met with mixed reactions – some critics found it crude and provincial – *American Gothic* quickly gained popularity, becoming a symbol of American identity during a period of profound national transformation. It has been endlessly reproduced and parodied, cementing its place in the cultural lexicon as representing steadfastness, tradition, and the enduring spirit of rural America.  Its impact continues to resonate today, prompting ongoing interpretations of its meaning and significance within American art history.",
+    "ascii": {
+      "lines": [
+        "                                       _.--\"\"--._",
+        "                             _.-'   / \\   `-.",
+        "                            | |     | |     | |",
+        "                            | |     | |     | |",
+        "                            | |     | |     | |",
+        "                         .--'| |--\\ / |--|--.",
+        "                        /       |  |  |  |      \\",
+        "                       |        |  |  |  |       |",
+        "                       |        |  |  |  |       |",
+        "                      /   .-\"\"--'    `--\"\"-.   \\",
+        "                     |  /            O     \\  |",
+        "                    | /             \\/     \\ |",
+        "                   |/              ||      \\|",
+        "                  /                 ||         \\",
+        "                 |                  ||          |",
+        "                |                   ||           |",
+        "               /                    ||            \\",
+        "              |                     ||             |",
+        "             |                      ||              |",
+        "            |                       ||               |",
+        "           |                        ||                |",
+        "          /                         ||                 \\",
+        "         |                          ||                  |",
+        "        |                           ||                   |",
+        "       |                            ||                    |",
+        "      /                             ||                     \\",
+        "     |                              ||                      |",
+        "    |                               ||                       |",
+        "   |                                ||                        |",
+        "  /_________________________________\\",
+        " /_________________________________\\"
+      ],
+      "width": 63,
+      "height": 31,
+      "colorMap": [
+        {
+          "startLine": 0,
+          "endLine": 5,
+          "colorKey": "primary"
+        },
+        {
+          "startLine": 6,
+          "endLine": 17,
+          "startCol": 10,
+          "endCol": 50,
+          "colorKey": "secondary"
+        },
+        {
+          "startLine": 18,
+          "endLine": 29,
+          "colorKey": "accent"
+        }
+      ]
+    },
+    "palette": {
+      "primary": "#806943",
+      "secondary": "#d7c1a3",
+      "accent": "#b49a68"
+    }
+  },
       {
         "id": "the-starry-night",
         "title": "The Starry Night",
