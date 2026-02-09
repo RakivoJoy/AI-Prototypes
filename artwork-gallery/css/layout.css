@@ -1,0 +1,106 @@
+/* ============================================================
+   layout.css — Page structure, header, footer, grid
+   ============================================================ */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ------- Header ------- */
+.gallery-header {
+  position: relative;
+  padding: var(--space-2xl) var(--space-xl);
+  text-align: center;
+  overflow: hidden;
+}
+
+.gallery-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 0%, rgba(99,102,241,0.12), transparent),
+    radial-gradient(ellipse 40% 40% at 80% 100%, rgba(129,140,248,0.08), transparent);
+  pointer-events: none;
+}
+
+.gallery-header__title {
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  background: linear-gradient(135deg, var(--color-text), var(--color-text-muted));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: var(--space-sm);
+}
+
+.gallery-header__curator {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: var(--space-md);
+}
+
+.gallery-header__description {
+  max-width: 640px;
+  margin: 0 auto;
+  font-size: 1.05rem;
+  color: var(--color-text-muted);
+  line-height: 1.8;
+}
+
+/* ------- Main content ------- */
+.gallery-main {
+  flex: 1;
+  padding: var(--space-xl);
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ------- Artwork grid ------- */
+.artwork-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-2xl);
+}
+
+/* ------- Footer ------- */
+.gallery-footer {
+  padding: var(--space-xl);
+  text-align: center;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-dim);
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+}
+
+.gallery-footer__schema-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-top: var(--space-sm);
+  padding: var(--space-xs) var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--color-text-dim);
+  transition: border-color var(--transition-fast);
+}
+
+.gallery-footer__schema-badge:hover {
+  border-color: var(--color-primary);
+}
+
+/* ------- Responsive ------- */
+@media (min-width: 768px) {
+  .gallery-header {
+    padding: var(--space-2xl) var(--space-2xl) var(--space-xl);
+  }
+  .gallery-main {
+    padding: var(--space-2xl);
+  }
+}

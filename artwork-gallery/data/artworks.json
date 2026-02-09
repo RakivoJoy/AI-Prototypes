@@ -1,0 +1,235 @@
+{
+  "gallery": {
+    "meta": {
+      "name": "The ASCII Collection",
+      "curator": "Digital Arts Foundation",
+      "description": "A curated exhibition of masterworks reimagined through the lens of ASCII art and modern web aesthetics. Each piece bridges centuries of artistic tradition with the raw beauty of monospaced characters."
+    },
+    "artworks": [
+      {
+        "id": "starry-night",
+        "title": "The Starry Night",
+        "artist": "Vincent van Gogh",
+        "year": 1889,
+        "medium": "painting",
+        "summary": "A swirling nocturnal landscape painted from the window of an asylum in Saint-Remy-de-Provence.",
+        "description": "The Starry Night is among the most recognized paintings in Western art. Painted in June 1889, it depicts the view from the east-facing window of Van Gogh's room at the Saint-Paul-de-Mausole asylum in Saint-Remy-de-Provence, just before sunrise, with the addition of an imaginary village. The painting is dominated by a night sky roiling with chromatic blue swirls, a glowing yellow crescent moon, and stars rendered as radiating orbs. The village below sits quietly beneath the cosmic drama above, its church spire reaching upward as if straining to touch the heavens. A towering dark cypress tree in the foreground flames upward like a tongue of fire, connecting earth to sky. Van Gogh wrote to his brother Theo that the painting represented 'a great starlit vault of heaven' and a desire for the infinite.",
+        "ascii": {
+          "lines": [
+            "                  *  .  *       .  *  .    *       ",
+            "        .    *        _---_        .    *    .     ",
+            "    *      .      .--~     ~--.  *     .       *  ",
+            "       *       /~~    @    ~~\\      *         .  ",
+            "  .       . /~~ *    ___   *  ~~\\  .      *      ",
+            "     *    /~~  .    /   \\    .  ~~\\    .         ",
+            "   .    /~~  *    /     \\    * . ~~\\     *    .  ",
+            " ~~~~~~/~~~~~~~~~/       \\~~~~~~~~\\~~~~~~~~~     ",
+            "      |  __  |  |  /|  |  |  __  |  __   |       ",
+            "  . . | |  | |  | / |  |  | |  | | |  |  | .  .  ",
+            "  ____| |__| |__|/  |__|  |_|__|_|_|__|__|____   ",
+            " /    |                  +                    \\   ",
+            "/  .  |  []  []    ___   |   []  []    []  .  \\  ",
+            "|     |  []  []   | + |  |   []  []    []     |   ",
+            "|_____|__________|_____|_|____________________|   "
+          ],
+          "width": 52,
+          "height": 15
+        },
+        "palette": {
+          "primary": "#1a237e",
+          "secondary": "#ffd54f",
+          "accent": "#4a148c"
+        }
+      },
+      {
+        "id": "great-wave",
+        "title": "The Great Wave off Kanagawa",
+        "artist": "Katsushika Hokusai",
+        "year": 1831,
+        "medium": "print",
+        "summary": "An iconic woodblock print depicting a towering wave threatening boats near Kanagawa, with Mount Fuji in the distance.",
+        "description": "The Great Wave off Kanagawa is a woodblock print by the Japanese ukiyo-e artist Hokusai, published between 1829 and 1833 as the first print in his series Thirty-six Views of Mount Fuji. It depicts an enormous wave threatening three boats off the coast in the Sagami Bay, while Mount Fuji rises serenely in the background. The composition is a masterwork of dynamic asymmetry: the wave's crest fractures into claw-like fingers of foam that seem to grasp at the sky, dwarfing the sacred mountain. The interplay between the ephemeral power of the ocean and the eternal stillness of Fuji speaks to the Japanese aesthetic of mono no aware — the bittersweet awareness of impermanence. The print became one of the most reproduced images in the history of art, influencing Impressionists like Monet and Degas, and remaining an enduring symbol of the sublime power of nature.",
+        "ascii": {
+          "lines": [
+            "                                    .               ",
+            "                              _-- ~~ --_            ",
+            "              .         _.--~~          ~~--.       ",
+            "                   _.-~~    /\\              ~~\\.  ",
+            "          .    _-~~   _   /    \\      /\\      ~-  ",
+            "           _-~~ /\\  / \\ /      \\   /   \\   .   ",
+            "        _-~  . /  \\/   V   .    \\ /     \\       ",
+            "     .-~  /\\  /    \\        _    V   .   \\      ",
+            "   .~ .  /  \\/  .   \\   .-~  ~-.      /\\ ~-.   ",
+            "  /  /\\ /    \\       \\.~        ~-.__/  \\   ~  ",
+            " / ./  V  .   \\   .   \\    /\\          .\\     ",
+            "~~/           . \\      ~--~  ~~--..___     \\~~   ",
+            "  ~~~~~~~~~~~~  . ~~---..___         . ~~~~~~~~   ",
+            "     .    .     ~~~~~~------~~~~~--------    .     ",
+            "  ___         .    .     /\\     .    .          . ",
+            " /   \\   .           . /  \\  .         .        ",
+            "/     \\       .      ./    \\.      .       .    ",
+            "~~~~~~~~~~~~~~~~~~~~~~~    ~~~~~~~~~~~~~~~~~~~~~~~~"
+          ],
+          "width": 52,
+          "height": 18
+        },
+        "palette": {
+          "primary": "#0d47a1",
+          "secondary": "#e8eaf6",
+          "accent": "#1565c0"
+        }
+      },
+      {
+        "id": "persistence-of-memory",
+        "title": "The Persistence of Memory",
+        "artist": "Salvador Dali",
+        "year": 1931,
+        "medium": "painting",
+        "summary": "Surrealist masterpiece featuring melting clocks draped across a dreamlike coastal landscape.",
+        "description": "The Persistence of Memory is a 1931 painting by Salvador Dali and one of the most recognizable works of Surrealism. The small canvas measures just 24.1 by 33 cm but contains an entire universe of dreamlike imagery. Set against the cliffs of Port Lligat at sunset, the painting features several soft, melting pocket watches draped over various surfaces — a leafless tree, a rectangular block, and the amorphous form of a sleeping figure whose profile echoes Dali's own. Ants swarm over one closed watch, suggesting decay and the organic consumption of mechanical time. The painting challenges our perception of time as rigid and structured, instead presenting it as fluid, subjective, and ultimately subject to the distortions of the unconscious mind. Dali claimed the imagery was inspired by the surrealist perception of a Camembert cheese melting in the sun.",
+        "ascii": {
+          "lines": [
+            "   _______                   ___                  ",
+            "  /       \\    12           /    \\               ",
+            " |  12     |  9--3        /  12   \\      .       ",
+            " | 9---3   |   _6__      | 9---3   |             ",
+            " |   6    /  _/    \\_    |    6   /              ",
+            "  \\_____-~ ~/   12  \\~   \\______/     .        ",
+            "     \\___  | .9  3. |  ___/                      ",
+            "  .      ~-|   ~6~  |-~        .                  ",
+            "           |\\     / |     .          .           ",
+            "     .     | ~---~  |                             ",
+            "    _______|________|___________                  ",
+            "   /    .        .        .     \\         .      ",
+            "  /  .     ___          .    .   \\               ",
+            " /     .__/ . \\___.  .          . \\      .      ",
+            " |   _/  .      .  \\_   .    .    |             ",
+            " ~~~~ ~~~~~~~~ ~~~~~~~ ~~~~ ~~~~ ~~~~ ~~~~~~     "
+          ],
+          "width": 52,
+          "height": 16
+        },
+        "palette": {
+          "primary": "#e65100",
+          "secondary": "#fff8e1",
+          "accent": "#bf360c"
+        }
+      },
+      {
+        "id": "vitruvian-man",
+        "title": "Vitruvian Man",
+        "artist": "Leonardo da Vinci",
+        "year": 1490,
+        "medium": "drawing",
+        "summary": "A study of ideal human proportions inscribed within a circle and square, blending art with science.",
+        "description": "The Vitruvian Man is a drawing by Leonardo da Vinci, made around 1490, that depicts a male figure in two superimposed positions with his arms and legs apart, inscribed in both a circle and a square. The drawing is based on the correlations of ideal human body proportions described by the ancient Roman architect Vitruvius in Book III of his treatise De architectura. Leonardo's interpretation synthesizes art, science, mathematics, and anatomy into a single iconic image. The figure's navel marks the center of the circle, while the base of the figure grounds the square. The dual pose — arms straight and angled, legs together and apart — creates an extraordinary sense of motion within perfect geometric stillness. The drawing embodies the Renaissance ideal that the workings of the human body are an analogy for the workings of the universe, and remains perhaps the most famous illustration of the harmony between the microcosm and the macrocosm.",
+        "ascii": {
+          "lines": [
+            "            ___....----~~~~----....__              ",
+            "        .--~                         ~--.         ",
+            "       /              ___                \\        ",
+            "      |             /     \\               |       ",
+            "     |             |  o o  |              |       ",
+            "     |              \\ ___ /               |       ",
+            "      \\           ____|____              /        ",
+            "   ----\\---------/    |    \\-----------/----     ",
+            "       |\\       /     |     \\        /|          ",
+            "       | \\     /      |      \\     / |          ",
+            "       |  \\   /       |       \\   /  |          ",
+            "       |   \\ /        |        \\ /   |          ",
+            "       |    X         |         X    |            ",
+            "       |   / \\        |        / \\   |          ",
+            "        \\ /   \\      _|_      /   \\ /           ",
+            "         |     \\    / | \\    /     |            ",
+            "         |      \\  /  |  \\  /      |            ",
+            "         |       \\/   |   \\/       |            ",
+            "          \\       \\   |   /       /             ",
+            "           ~--.    \\  |  /    .--~               ",
+            "               ~----\\ | /----~                   ",
+            "                     \\|/                         "
+          ],
+          "width": 52,
+          "height": 22
+        },
+        "palette": {
+          "primary": "#4e342e",
+          "secondary": "#efebe9",
+          "accent": "#8d6e63"
+        }
+      },
+      {
+        "id": "mondrian-composition",
+        "title": "Composition with Red, Blue, and Yellow",
+        "artist": "Piet Mondrian",
+        "year": 1930,
+        "medium": "painting",
+        "summary": "A geometric abstraction of black lines and primary-color rectangles embodying De Stijl purity.",
+        "description": "Composition with Red, Blue, and Yellow is one of Piet Mondrian's most celebrated paintings and a defining work of the De Stijl movement. Created in 1930, the painting reduces visual reality to its most fundamental elements: straight horizontal and vertical black lines on a white ground, with rectangles of pure primary colors — red, blue, and yellow. The composition is asymmetric yet perfectly balanced, each colored rectangle exerting a different visual weight that is counterbalanced by the surrounding white space and the thickness of the black lines. Mondrian called his approach Neo-Plasticism, believing that by stripping art of all representational content and reducing it to pure relationships of line, color, and form, he could express universal truths about harmony and order. The painting influenced architecture, fashion, graphic design, and popular culture for decades, and remains a touchstone for discussions about abstraction, minimalism, and the boundary between art and design.",
+        "ascii": {
+          "lines": [
+            "||==========||====||=========================||   ",
+            "||          ||    ||                         ||   ",
+            "||          ||    ||                         ||   ",
+            "||  RRRRRR  ||    ||                         ||   ",
+            "||  RRRRRR  ||    ||                         ||   ",
+            "||  RRRRRR  ||    ||                         ||   ",
+            "||  RRRRRR  ||    ||                         ||   ",
+            "||  RRRRRR  ||    ||                         ||   ",
+            "||==========||====||=========================||   ",
+            "||          ||    ||          ||             ||   ",
+            "||          ||    ||          ||    BBBB     ||   ",
+            "||==========||====||==========||    BBBB     ||   ",
+            "||               ||           ||    BBBB     ||   ",
+            "||               ||   YYYY    ||=============||   ",
+            "||               ||   YYYY    ||             ||   ",
+            "||               ||   YYYY    ||             ||   ",
+            "||===============||===========||=============||   "
+          ],
+          "width": 52,
+          "height": 17
+        },
+        "palette": {
+          "primary": "#d32f2f",
+          "secondary": "#1565c0",
+          "accent": "#f9a825"
+        }
+      },
+      {
+        "id": "girl-with-pearl-earring",
+        "title": "Girl with a Pearl Earring",
+        "artist": "Johannes Vermeer",
+        "year": 1665,
+        "medium": "painting",
+        "summary": "A luminous portrait of a girl turning toward the viewer, her pearl earring catching the light against darkness.",
+        "description": "Girl with a Pearl Earring is an oil painting by Dutch Golden Age painter Johannes Vermeer, dated circa 1665. Often called the 'Mona Lisa of the North,' the painting depicts a young woman in three-quarter profile, turning toward the viewer with parted lips and wide, luminous eyes. She wears an exotic blue and gold turban and a large, teardrop-shaped pearl earring that catches the light against the painting's dark, almost black background. The composition is striking in its simplicity — there is no setting, no furniture, no context — only the girl emerging from shadow into soft, diffused light. Vermeer's mastery of light is nowhere more evident than in the way it plays across her face, lips, and the surface of the pearl itself. The identity of the model remains unknown, fueling centuries of speculation and artistic fascination. The painting was restored in 1994, revealing the luminous blue and yellow tones that time had obscured.",
+        "ascii": {
+          "lines": [
+            "              ___________                         ",
+            "           __/     ___    \\__                     ",
+            "         /    ____/   \\__   \\                    ",
+            "        /   /             \\   \\                  ",
+            "       |   /    ________    \\  |                  ",
+            "       |  |   /        \\    | |                   ",
+            "       |  |  |   .  .   |   | |                   ",
+            "       |  |  |    __    |   | |                   ",
+            "       |   \\  \\  \\__/  /   /  |                 ",
+            "       |    \\  \\______/   /   |                  ",
+            "       |     \\     ||    /    |                   ",
+            "        \\     \\    ||   /    /                   ",
+            "         \\     \\   O   /    /                    ",
+            "          \\     \\     /    /                     ",
+            "           \\     \\   /   /                       ",
+            "            ~---------~-~                         "
+          ],
+          "width": 52,
+          "height": 16
+        },
+        "palette": {
+          "primary": "#1a237e",
+          "secondary": "#fdd835",
+          "accent": "#263238"
+        }
+      }
+    ]
+  }
+}

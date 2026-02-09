@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The ASCII Collection — Artwork Gallery</title>
+  <meta name="description" content="A curated exhibition of masterworks reimagined through ASCII art and modern CSS.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+
+  <!-- Modular CSS -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+  <div class="page">
+
+    <!-- ===== Header ===== -->
+    <header class="gallery-header">
+      <h1 class="gallery-header__title">The ASCII Collection</h1>
+      <p class="gallery-header__curator">Curated by Digital Arts Foundation</p>
+      <p class="gallery-header__description">
+        A curated exhibition of masterworks reimagined through the lens of ASCII art and modern web aesthetics.
+      </p>
+    </header>
+
+    <!-- ===== Gallery Grid ===== -->
+    <main class="gallery-main">
+      <div class="artwork-grid" role="list" aria-label="Artwork gallery">
+        <!-- Cards are rendered dynamically by app.js -->
+      </div>
+    </main>
+
+    <!-- ===== Footer ===== -->
+    <footer class="gallery-footer">
+      <p>All artworks rendered in monospaced characters. No images used.</p>
+      <div class="gallery-footer__schema-badge">
+        <span>&#x2713;</span> JSON Schema Validated
+      </div>
+    </footer>
+
+    <!-- ===== Modal Overlay ===== -->
+    <div class="modal-overlay" role="dialog" aria-modal="true" aria-label="Artwork detail">
+      <div class="modal">
+        <button class="modal__close" aria-label="Close detail view">&times;</button>
+        <div class="modal__ascii"></div>
+        <h2 class="modal__title"></h2>
+        <p class="modal__artist"></p>
+        <p class="modal__description"></p>
+        <div class="modal__meta"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Modular JS -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
