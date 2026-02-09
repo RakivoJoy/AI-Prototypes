@@ -63,6 +63,41 @@ Requirements:
 Output ONLY the ASCII art, no explanations, no markdown code blocks.
 Start with the first line of art immediately."""
 
+COLOR_MAP_PROMPT = """Analyze the ASCII art for "{title}" and identify 3 distinct visual regions that should be colored differently.
+
+Consider the artwork's composition and identify:
+1. PRIMARY region: Main subject or background (use "primary" color)
+2. SECONDARY region: Supporting elements or middle-ground (use "secondary" color)
+3. ACCENT region: Highlights, focal points, or details (use "accent" color)
+
+ASCII art (line numbers for reference):
+{ascii_with_numbers}
+
+For each region, specify:
+- Which lines it spans (startLine to endLine, 0-based indexing)
+- Optionally: which columns (startCol to endCol) if it doesn't span the full width
+- Which palette color to use: "primary", "secondary", or "accent"
+
+Format your response EXACTLY as (provide 3-5 regions total):
+REGION:
+  startLine: 0
+  endLine: 5
+  colorKey: primary
+
+REGION:
+  startLine: 6
+  endLine: 12
+  startCol: 10
+  endCol: 50
+  colorKey: secondary
+
+REGION:
+  startLine: 13
+  endLine: 20
+  colorKey: accent
+
+Make sure regions create visual hierarchy and don't all use the same color."""
+
 PALETTE_PROMPT = """Suggest a color palette for: {title} by {artist}
 
 Based on this {medium} from {year}, provide 3 hex colors:
@@ -148,7 +183,8 @@ class ArtworkGenerator:
         }
 
     def generate_ascii_art(self, title: str, artist: str, year: int, medium: str) -> Dict[str, any]:
-        """Generate ASCII art."""
+        """Generate ASCII art with color mapping."""
+        # First, generate the ASCII art
         prompt = ASCII_PROMPT.format(
             title=title,
             artist=artist,
@@ -190,11 +226,104 @@ class ArtworkGenerator:
         if height < 3:
             print(f"⚠️  ASCII too short: {height} lines", file=sys.stderr)
 
+        # Generate color mapping
+        print("   🎨 Generating color regions...")
+        color_map = self.generate_color_map(title, cleaned_lines)
+
         return {
             "lines": cleaned_lines,
             "width": width,
-            "height": height
+            "height": height,
+            "colorMap": color_map
         }
+
+    def generate_color_map(self, title: str, ascii_lines: List[str]) -> List[Dict]:
+        """Generate color region mappings for ASCII art."""
+        # Create numbered ASCII for reference
+        ascii_with_numbers = '\n'.join(
+            f"{i:3d} | {line}" for i, line in enumerate(ascii_lines)
+        )
+
+        prompt = COLOR_MAP_PROMPT.format(
+            title=title,
+            ascii_with_numbers=ascii_with_numbers
+        )
+
+        try:
+            response = self._call_llm(prompt, max_tokens=1000)
+            color_map = self._parse_color_map_response(response, len(ascii_lines))
+
+            if len(color_map) < 2:
+                print(f"⚠️  Only {len(color_map)} color regions generated, expected at least 2", file=sys.stderr)
+
+            return color_map
+        except Exception as e:
+            print(f"⚠️  Failed to generate color map: {e}", file=sys.stderr)
+            # Return a default 3-region color map
+            return self._create_default_color_map(len(ascii_lines))
+
+    def _parse_color_map_response(self, response: str, num_lines: int) -> List[Dict]:
+        """Parse LLM response into color region objects."""
+        regions = []
+        current_region = {}
+
+        for line in response.split('\n'):
+            line = line.strip()
+
+            if line.upper().startswith('REGION:'):
+                # Save previous region if it exists
+                if current_region and 'startLine' in current_region and 'endLine' in current_region:
+                    regions.append(current_region)
+                current_region = {}
+
+            elif ':' in line:
+                key, value = line.split(':', 1)
+                key = key.strip()
+                value = value.strip()
+
+                if key in ['startLine', 'endLine', 'startCol', 'endCol']:
+                    try:
+                        current_region[key] = int(value)
+                    except ValueError:
+                        continue
+                elif key == 'colorKey' and value in ['primary', 'secondary', 'accent']:
+                    current_region['colorKey'] = value
+
+        # Add last region
+        if current_region and 'startLine' in current_region and 'endLine' in current_region:
+            regions.append(current_region)
+
+        # Validate and clamp line numbers
+        valid_regions = []
+        for region in regions:
+            region['startLine'] = max(0, min(region['startLine'], num_lines - 1))
+            region['endLine'] = max(0, min(region['endLine'], num_lines - 1))
+
+            if region['startLine'] <= region['endLine'] and 'colorKey' in region:
+                valid_regions.append(region)
+
+        return valid_regions
+
+    def _create_default_color_map(self, num_lines: int) -> List[Dict]:
+        """Create a default 3-region color map when LLM generation fails."""
+        third = num_lines // 3
+        return [
+            {
+                "startLine": 0,
+                "endLine": third - 1,
+                "colorKey": "primary"
+            },
+            {
+                "startLine": third,
+                "endLine": third * 2 - 1,
+                "colorKey": "secondary"
+            },
+            {
+                "startLine": third * 2,
+                "endLine": num_lines - 1,
+                "colorKey": "accent"
+            }
+        ]
 
     def generate_palette(self, title: str, artist: str, year: int, medium: str) -> Dict[str, str]:
         """Generate color palette."""
@@ -258,7 +387,8 @@ class ArtworkGenerator:
             ascii_art = {
                 "lines": ["[ASCII art placeholder - add manually]"],
                 "width": 40,
-                "height": 1
+                "height": 1,
+                "colorMap": []
             }
         else:
             print("   🖼️  Generating ASCII art...")

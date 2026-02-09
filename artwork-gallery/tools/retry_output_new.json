@@ -1,0 +1,66 @@
+[
+  {
+    "id": "girl-with-a-pearl-earring",
+    "title": "Girl with a Pearl Earring",
+    "artist": "Johannes Vermeer",
+    "year": 1665,
+    "medium": "painting",
+    "summary": "Her gaze holds centuries – a timeless mystery in Delft light.",
+    "description": "Johannes Vermeer’s *Girl with a Pearl Earring* (1665) is arguably his most iconic work, and certainly one of the world's most recognizable paintings. Created during the Dutch Golden Age, a period of unprecedented prosperity and artistic innovation, the painting exemplifies Vermeer’s mastery of light and color—particularly his use of *tenebrism*, a dramatic contrast between light and dark—to create an incredibly realistic and emotionally resonant portrait.  The subject, believed to be Maria,”a maidservant from Delft,” is depicted with a direct, slightly startled gaze that has captivated viewers for generations. Vermeer employed oil paint on a relatively small poplar panel, meticulously layering thin glazes – a technique known as *glazing* – to build up color and achieve the luminous quality of the pearl itself, which appears almost impossibly large and radiant. The composition is deceptively simple; the girl’s head and shoulders are framed against a dark, undefined background, drawing all attention to her face and the exquisite detail of her clothing and jewelry.  The painting's impact lies not just in its technical brilliance but also in its evocative mood—a sense of quiet contemplation and vulnerability. *Girl with a Pearl Earring* has become a cultural icon, endlessly reproduced and referenced across art, film, and popular culture, solidifying Vermeer’s place as one of the greatest painters of all time and ensuring this enigmatic figure continues to hold our collective imagination.",
+    "ascii": {
+      "lines": [
+        "                       _.--\"\"--._",
+        "                    .'          `.",
+        "                   /   O      O   \\",
+        "                  |    \\  ^^  /    |",
+        "                  \\     `----'     /",
+        "                   `. _______ .'",
+        "                     //_____\\\\",
+        "                    (( ____ ))",
+        "                     `------'",
+        "                      || ||",
+        "                      || ||",
+        "                      || ||",
+        "                 .-\"\"--\"\"-.",
+        "                /   O    O  \\",
+        "               |    \\  ^  / |",
+        "               \\      ---     /",
+        "                `. _______ .'",
+        "                  //_____\\\\",
+        "                 (( ____ ))",
+        "                  `------'",
+        "                    || ||",
+        "                    || ||",
+        "                    || ||",
+        "                   _||||_",
+        "                  /______\\"
+      ],
+      "width": 36,
+      "height": 25,
+      "colorMap": [
+        {
+          "startLine": 0,
+          "endLine": 5,
+          "colorKey": "primary"
+        },
+        {
+          "startLine": 6,
+          "endLine": 17,
+          "startCol": 2,
+          "endCol": 50,
+          "colorKey": "secondary"
+        },
+        {
+          "startLine": 18,
+          "endLine": 24,
+          "colorKey": "accent"
+        }
+      ]
+    },
+    "palette": {
+      "primary": "#d0b4a3",
+      "secondary": "#8f97a6",
+      "accent": "#e9c46a"
+    }
+  }
+]

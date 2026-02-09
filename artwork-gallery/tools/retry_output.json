@@ -1,0 +1,63 @@
+[
+  {
+    "id": "girl-with-a-pearl-earring",
+    "title": "Girl with a Pearl Earring",
+    "artist": "Johannes Vermeer",
+    "year": 1665,
+    "medium": "painting",
+    "summary": "A gaze that transcends time – Vermeer's enigmatic masterpiece.",
+    "description": "Johannes Vermeer’s *Girl with a Pearl Earring*, painted in 1665, remains one of the most iconic and beloved portraits in Western art history. Executed during the Dutch Golden Age, a period of unprecedented artistic flourishing fueled by trade and prosperity, the painting exemplifies Vermeer's mastery of light and color—a signature technique he honed through meticulous layering of translucent glazes applied with incredibly fine brushes. This method, known as *verliefde malen* (lovingly painting), allowed him to achieve an unparalleled luminosity, particularly evident in the radiant pearl itself, which seems to glow from within. \n\nThe sitter’s identity remains a mystery, though theories range from a young woman of uncertain social standing to possibly Vermeer's eldest daughter Maria. The painting’s power lies not just in its technical brilliance but also in its captivating ambiguity and the directness of the girl’s gaze – a moment frozen in time that invites endless speculation about her thoughts and feelings.  Vermeer utilized oil paint on a poplar panel, further enhancing the depth and richness of the colors. The composition is deceptively simple, yet profoundly effective, drawing the viewer into the intimate space created by the girl's posture and expression. *Girl with a Pearl Earring* quickly gained recognition for its realism and psychological insight, establishing Vermeer as a leading painter of his era and guaranteeing his place among the greatest masters – an artwork that continues to enthrall audiences centuries later.",
+    "ascii": {
+      "lines": [
+        "_.--\"\"--._",
+        "                             .'          `.",
+        "                            /   O      O   \\",
+        "                           |    \\  ^^  /    |",
+        "                           \\     `----'     /",
+        "                            `. _______ .'",
+        "                              //_____\\\\",
+        "                             (( ____ ))",
+        "                              `------'",
+        "                         _.-\"\"--._       _.--\"\"--._",
+        "                     .'          `.    .'          `.",
+        "                    /   O      O   \\  /   O      O   \\",
+        "                   |    \\  ^^  /    ||    \\  ^^  /    |",
+        "                   \\     `----'     /\\     `----'     /",
+        "                    `. _______ .'  || `. _______ .'",
+        "                      //_____\\\\    || //_____\\\\",
+        "                     (( ____ ))    || (( ____ ))",
+        "                      `------'      ||   `------'",
+        "                                      ||",
+        "                                      ||",
+        "                                      ||",
+        "                          .---.        ||        .---.",
+        "                         /     \\       ||       /     \\",
+        "                        |       |      ||      |       |",
+        "                        \\  _   _  /      ||     \\ _   _ /",
+        "                         `-----'         ||        `-----'",
+        "                                         ||",
+        "                                         ||",
+        "                      .----. .----.      ||      .----. .----.",
+        "                     /      \\      \\    ||    /      \\      \\",
+        "                    |        |       `.  ||  .'        |       |",
+        "                    \\________/         `--\"\"--'         \\________/",
+        "                                         ||",
+        "                                         ||",
+        "                                  .-------.",
+        "                                 /         \\",
+        "                                |           |",
+        "                                \\__________/",
+        "                                    ||",
+        "                                    ||",
+        "                                   ===="
+      ],
+      "width": 66,
+      "height": 41
+    },
+    "palette": {
+      "primary": "#d9b3aa",
+      "secondary": "#4a4a4a",
+      "accent": "#f0e68c"
+    }
+  }
+]

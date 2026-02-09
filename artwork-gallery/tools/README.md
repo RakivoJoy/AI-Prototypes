@@ -52,7 +52,8 @@ The tool will:
 2. Call LM Studio to generate:
    - Summary (10-200 chars)
    - Description (50-2000 chars)
-   - ASCII art (multi-line, colorized)
+   - ASCII art (multi-line with 3-color regions)
+   - Color region mapping (identifies distinct visual areas to apply primary/secondary/accent colors)
    - Color palette (primary, secondary, accent hex codes)
 3. Validate against `../data/schema.json`
 4. Write complete artwork objects to `output.json`
@@ -99,6 +100,24 @@ python generate_artworks.py input.csv output.json --skip-ascii
 - Use `--skip-ascii` and create ASCII art manually
 - Provide more detailed descriptions in the CSV
 
+## How Color Mapping Works
+
+The generator creates **3-color ASCII art** by:
+
+1. **Generating ASCII**: Creates the visual representation using standard ASCII characters
+2. **Analyzing composition**: LLM identifies distinct visual regions in the artwork
+3. **Mapping colors**: Assigns primary/secondary/accent colors to different regions based on:
+   - Main subject vs background
+   - Foreground vs middle-ground vs background
+   - Focal points and highlights
+
+Each color region specifies:
+- Line range (`startLine` to `endLine`)
+- Optional column range for partial-line coloring
+- Color key (`primary`, `secondary`, or `accent`)
+
+If color mapping fails, a default 3-region split (top/middle/bottom) is applied.
+
 ## Advanced: Custom Prompts
 
 Edit prompt templates in `generate_artworks.py`:
@@ -106,6 +125,7 @@ Edit prompt templates in `generate_artworks.py`:
 ```python
 DESCRIPTION_PROMPT = """..."""
 ASCII_PROMPT = """..."""
+COLOR_MAP_PROMPT = """..."""  # Controls how regions are identified
 PALETTE_PROMPT = """..."""
 ```
 
@@ -119,4 +139,6 @@ Generated JSON must match `../data/schema.json`:
 - `ascii.lines`: array of strings (3-60 lines)
 - `ascii.width`: 10-120 characters
 - `ascii.height`: 3-60 lines
+- `ascii.colorMap`: array of color regions (optional, auto-generated)
+  - Each region: `startLine`, `endLine`, optional `startCol`/`endCol`, `colorKey`
 - `palette`: 3 hex colors (`#RRGGBB` format)
