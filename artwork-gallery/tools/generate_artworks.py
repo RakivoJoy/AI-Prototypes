@@ -176,14 +176,19 @@ class ArtworkGenerator:
         while cleaned_lines and not cleaned_lines[-1].strip():
             cleaned_lines.pop()
 
+        # Truncate if too tall
+        if len(cleaned_lines) > 60:
+            print(f"⚠️  ASCII too tall ({len(cleaned_lines)} lines), truncating to 60", file=sys.stderr)
+            cleaned_lines = cleaned_lines[:60]
+
         width = max(len(line) for line in cleaned_lines) if cleaned_lines else 0
         height = len(cleaned_lines)
 
         # Validation
         if not (10 <= width <= 120):
             print(f"⚠️  ASCII width out of range: {width}", file=sys.stderr)
-        if not (3 <= height <= 60):
-            print(f"⚠️  ASCII height out of range: {height}", file=sys.stderr)
+        if height < 3:
+            print(f"⚠️  ASCII too short: {height} lines", file=sys.stderr)
 
         return {
             "lines": cleaned_lines,

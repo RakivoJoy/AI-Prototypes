@@ -7,6 +7,800 @@
     },
     "artworks": [
       {
+        "id": "the-starry-night",
+        "title": "The Starry Night",
+        "artist": "Vincent van Gogh",
+        "year": 1889,
+        "medium": "painting",
+        "summary": "Swirling with emotion, Van Gogh’s “The Starry Night” captures a turbulent beauty under a restless sky.",
+        "description": "Vincent van Gogh's \"The Starry Night,\" painted in 1889 while voluntarily residing at the Saint-Paul-de-Mausole asylum near Saint-Rémy in Provence, France, is arguably his most iconic work and a cornerstone of Post-Impressionism. Created during a period of intense emotional struggle and mental instability, the painting transcends mere observation; it’s a deeply personal expression of Van Gogh's internal landscape.  The scene depicts the view from his asylum window, though significantly altered with imaginative brushstrokes and heightened colors. Noticeably, the cypress tree in the foreground, traditionally associated with cemeteries and mourning, reaches dramatically towards the sky – a potent symbol of both death and aspiration. \n\nVan Gogh employed impasto, applying thick layers of paint directly onto the canvas, creating a textured surface that vibrates with movement. The swirling brushstrokes, particularly prominent in the sky’s luminous stars and crescent moon, contribute to the painting's dynamic energy.  He utilized complementary colors – blues and yellows – to amplify this effect, intensifying the sense of luminosity and unrest.  The village below offers a stark contrast to the turbulent heavens, representing order and human habitation, yet even here, Van Gogh’s hand is evident in the simplified forms. \n\n\"The Starry Night” wasn't immediately appreciated during Van Gogh's lifetime, but its profound emotional impact and innovative technique have solidified its place as a masterpiece. It continues to resonate with viewers today due to its raw honesty, evocative imagery, and exploration of themes such as isolation, spirituality, and the power of nature—factors that cemented its legacy as a pivotal work in Western art history, influencing countless artists who followed and establishing Van Gogh's unique and enduring style.",
+        "ascii": {
+          "lines": [
+            "_.--\"\"--._",
+            "                .'          `.",
+            "               /   O      O   \\",
+            "              |    \\  ^^  /    |",
+            "              \\     `----'     /",
+            "               `. _______ .'",
+            "                 //_____\\\\",
+            "                (( ____ ))",
+            "                 `------'",
+            "             _,-._       _,--\"\"--._",
+            "           .'          `,`          `.",
+            "          /   O      O   \\         _.--\"\"--._",
+            "         |    \\  ^^  /    |       .'          `.",
+            "         \\     `----'     /      /   O      O   \\",
+            "          `. _______ .'        |    \\  ^^  /    |",
+            "            //_____\\\\          \\     `----'     /",
+            "           (( ____ ))           `. _______ .'",
+            "            `------'             //_____\\\\",
+            "                                (( ____ ))",
+            "                                `------'",
+            "                         _,-._       _,--\"\"--._",
+            "                       .'          `,`          `.",
+            "                      /   O      O   \\         _.--\"\"--._",
+            "                     |    \\  ^^  /    |       .'          `.",
+            "                     \\     `----'     /      /   O      O   \\",
+            "                      `. _______ .'        |    \\  ^^  /    |",
+            "                        //_____\\\\          \\     `----'     /",
+            "                       (( ____ ))           `. _______ .'",
+            "                        `------'             //_____\\\\",
+            "                                             (( ____ ))",
+            "                                              `------'",
+            "                  .  *   .       .    *     .   *",
+            "                *   .   *      . *   .   *   .",
+            "            * .   *   . *     . *  . *   . *",
+            "        . *   .   *   . *     . *   . *   . *",
+            "   * .   *   .   *   . *     . *   . *   . *",
+            "*    .   *   .   *   . *     . *   . *   . *",
+            "  *   .   *   .   *   . *     . *   . *   . *",
+            "      *   .   *   . *        . *   .   *",
+            "         .   *   . *          . *   .",
+            "            *   . *            .",
+            "               . *              .",
+            "                  *             ."
+          ],
+          "width": 61,
+          "height": 43
+        },
+        "palette": {
+          "primary": "#2d3437",
+          "secondary": "#a89064",
+          "accent": "#ffffcc"
+        }
+      },
+      {
+        "id": "the-thinker",
+        "title": "The Thinker",
+        "artist": "Auguste Rodin",
+        "year": 1904,
+        "medium": "sculpture",
+        "summary": "Lost in thought – Rodin’s iconic figure embodies humanity's eternal struggle with existence.",
+        "description": "Auguste Rodin’s “The Thinker,” completed in 1904, is arguably the most recognizable sculpture in Western art history. Initially conceived as part of *The Gates of Hell*, a monumental bronze depicting Dante’s *Inferno*, this smaller figure was intended to represent Dante himself, lost in contemplation of the horrors he depicted. Rodin, deeply influenced by Michelangelo and classical Greek sculpture, employed a revolutionary technique for his time – direct carving from solid wax. He meticulously shaped the clay around the wax model, then applied a layer of plaster to create a robust outer shell before the wax was melted away. This process allowed for incredible detail in the musculature, emphasizing the figure's raw power and vulnerability simultaneously. The pose, with the hand dramatically clutching his chin, immediately conveys intense introspection and a profound engagement with philosophical questions. “The Thinker” quickly transcended its initial purpose within *The Gates of Hell*, becoming a universal symbol of human intellect, creativity, and the burden of consciousness. Its popularity fueled artistic trends in the 20th century and continues to inspire contemplation about the nature of thought itself; Rodin’s masterful execution ensured its enduring legacy as a cornerstone of modern sculpture.",
+        "ascii": {
+          "lines": [
+            "_.--\"\"--._",
+            "                             .'          `.",
+            "                            /   O      O   \\",
+            "                           |    \\  ^^  /    |",
+            "                           \\     `----'     /",
+            "                            `. _______ .'",
+            "                              //_____\\\\",
+            "                             (( ____ ))",
+            "                              `------'",
+            "                      .---.     .---.",
+            "                     /     \\   /     \\",
+            "                    |       | |       |",
+            "                    \\     /   \\     /",
+            "                     `---'     `---'",
+            "                        ||      ||",
+            "                        ||      ||",
+            "                       /__\\    /__\\",
+            "                      /    \\  /    \\",
+            "                     |      | |      |",
+            "                     \\______/ \\______/",
+            "                          ||    ||",
+            "                          ||    ||",
+            "                         /__\\  /__\\",
+            "                        /    \\ /    \\",
+            "                       |      | |      |",
+            "                       \\______/ \\______/",
+            "",
+            "                     .--\"\"--.",
+            "                    /        \\",
+            "                   |          |",
+            "                   \\   /\\   /",
+            "                    `-'  `-'",
+            "                      || ||",
+            "                      || ||",
+            "                     /__\\/__\\",
+            "                    /________\\",
+            "                   |          |",
+            "                   \\__________/"
+          ],
+          "width": 45,
+          "height": 38
+        },
+        "palette": {
+          "primary": "#342d2a",
+          "secondary": "#8e7f75",
+          "accent": "#a3869b"
+        }
+      },
+      {
+        "id": "the-great-wave-off-kanagawa",
+        "title": "The Great Wave off Kanagawa",
+        "artist": "Katsushika Hokusai",
+        "year": 1831,
+        "medium": "print",
+        "summary": "A colossal wave threatens a tiny fishing boat – an iconic image of power and vulnerability.",
+        "description": "Katsushika Hokusai’s *The Great Wave off Kanagawa* (c. 1831) is arguably Japan's most recognizable artwork, and a pivotal piece in the history of Western art. Created during the Edo period, a time of relative peace and prosperity under the shogunate, it reflects a fascination with nature’s forces – particularly the ocean – alongside burgeoning artistic influences from European prints like those by J.M.W. Turner. Executed as a woodblock print (ukiyo-e), Hokusai masterfully employed Prussian blue pigment, an expensive import at the time, to achieve the wave's intense colour and dramatic effect. The technique involved carving a design onto pearlescent paper blocks – each block was inked separately and pressed onto subsequent sheets, allowing for multiple versions of the same image.  The composition itself is meticulously constructed; the towering wave dominates, yet the small boats and figures represent humanity’s precarious position within nature's overwhelming power. Its impact on European artists like Claude Monet and Edgar Degas was profound, inspiring Impressionism's focus on capturing fleeting moments of light and movement and demonstrating a new approach to representing natural forms. The print transcends its immediate subject matter, becoming a universal symbol of resilience, the sublime, and the relationship between humanity and the elements. It remains a testament to Hokusai’s innovative spirit and his ability to elevate everyday scenes into enduring works of art.",
+        "ascii": {
+          "lines": [
+            "/\\",
+            "         /  \\",
+            "        /    \\",
+            "       /      \\",
+            "      /________\\",
+            "     |   ||   |",
+            "     |   ||   |",
+            "     |___||___|",
+            "    / / || \\ \\",
+            "   / /  ||  \\ \\",
+            "  / /   ||   \\ \\",
+            " / /    ||    \\ \\",
+            "/_/_____||_____\\_",
+            "      ||",
+            "      ||",
+            "      ||",
+            "      ||",
+            "     ====",
+            "    ======",
+            "   ========",
+            "  ==========",
+            " =============",
+            "==============="
+          ],
+          "width": 17,
+          "height": 23
+        },
+        "palette": {
+          "primary": "#386641",
+          "secondary": "#a9b78f",
+          "accent": "#ffcba4"
+        }
+      },
+      {
+        "id": "girl-with-a-pearl-earring",
+        "title": "Girl with a Pearl Earring",
+        "artist": "Johannes Vermeer",
+        "year": 1665,
+        "medium": "painting",
+        "summary": "A gaze that transcends time – Vermeer's enigmatic masterpiece.",
+        "description": "Johannes Vermeer’s *Girl with a Pearl Earring*, painted in 1665, remains one of the most iconic and beloved portraits in Western art history. Executed during the Dutch Golden Age, a period of unprecedented artistic flourishing fueled by trade and prosperity, the painting exemplifies Vermeer's mastery of light and color—a signature technique he honed through meticulous layering of translucent glazes applied with incredibly fine brushes. This method, known as *verliefde malen* (lovingly painting), allowed him to achieve an unparalleled luminosity, particularly evident in the radiant pearl itself, which seems to glow from within. \n\nThe sitter’s identity remains a mystery, though theories range from a young woman of uncertain social standing to possibly Vermeer's eldest daughter Maria. The painting’s power lies not just in its technical brilliance but also in its captivating ambiguity and the directness of the girl’s gaze – a moment frozen in time that invites endless speculation about her thoughts and feelings.  Vermeer utilized oil paint on a poplar panel, further enhancing the depth and richness of the colors. The composition is deceptively simple, yet profoundly effective, drawing the viewer into the intimate space created by the girl's posture and expression. *Girl with a Pearl Earring* quickly gained recognition for its realism and psychological insight, establishing Vermeer as a leading painter of his era and guaranteeing his place among the greatest masters – an artwork that continues to enthrall audiences centuries later.",
+        "ascii": {
+          "lines": [
+            "_.--\"\"--._",
+            "                             .'          `.",
+            "                            /   O      O   \\",
+            "                           |    \\  ^^  /    |",
+            "                           \\     `----'     /",
+            "                            `. _______ .'",
+            "                              //_____\\\\",
+            "                             (( ____ ))",
+            "                              `------'",
+            "                         _.-\"\"--._       _.--\"\"--._",
+            "                     .'          `.    .'          `.",
+            "                    /   O      O   \\  /   O      O   \\",
+            "                   |    \\  ^^  /    ||    \\  ^^  /    |",
+            "                   \\     `----'     /\\     `----'     /",
+            "                    `. _______ .'  || `. _______ .'",
+            "                      //_____\\\\    || //_____\\\\",
+            "                     (( ____ ))    || (( ____ ))",
+            "                      `------'      ||   `------'",
+            "                                      ||",
+            "                                      ||",
+            "                                      ||",
+            "                          .---.        ||        .---.",
+            "                         /     \\       ||       /     \\",
+            "                        |       |      ||      |       |",
+            "                        \\  _   _  /      ||     \\ _   _ /",
+            "                         `-----'         ||        `-----'",
+            "                                         ||",
+            "                                         ||",
+            "                      .----. .----.      ||      .----. .----.",
+            "                     /      \\      \\    ||    /      \\      \\",
+            "                    |        |       `.  ||  .'        |       |",
+            "                    \\________/         `--\"\"--'         \\________/",
+            "                                         ||",
+            "                                         ||",
+            "                                  .-------.",
+            "                                 /         \\",
+            "                                |           |",
+            "                                \\__________/",
+            "                                    ||",
+            "                                    ||",
+            "                                   ===="
+          ],
+          "width": 66,
+          "height": 41
+        },
+        "palette": {
+          "primary": "#d9b3aa",
+          "secondary": "#4a4a4a",
+          "accent": "#f0e68c"
+        }
+      },
+      {
+        "id": "the-persistence-of-memory",
+        "title": "The Persistence of Memory",
+        "artist": "Salvador Dalí",
+        "year": 1931,
+        "medium": "painting",
+        "summary": "Time melts away in this surreal dreamscape – a timeless masterpiece.",
+        "description": "Salvador Dalí’s *The Persistence of Memory* (1931) is arguably his most iconic work, and a cornerstone of Surrealism. Painted during a period of intense personal exploration for the artist, it emerged from a fascination with Freudian psychoanalysis and its influence on the subconscious mind. The painting depicts a desolate coastal scene dominated by melting pocket watches – a deliberate distortion representing the fluidity of time, rather than its rigid measurement. Dalí employed meticulous techniques, characteristic of his meticulous realism, to render these illogical elements with startling clarity.  The ants crawling over one watch symbolize decay and mortality, while the amorphous figure resembling a self-portrait suggests the artist's own anxieties about time and memory. Created in 1931, it immediately captivated audiences with its unsettling imagery and challenged conventional perceptions of reality. Its impact on art history is profound; *The Persistence of Memory* has become synonymous with Surrealism and continues to inspire artists and viewers alike, prompting contemplation on the subjective nature of experience and the instability of temporal perception. The painting’s influence extends beyond fine art, permeating popular culture and solidifying Dalí's place as a visionary pioneer.",
+        "ascii": {
+          "lines": [
+            "_.--\"\"--._",
+            "                              .'          `.",
+            "                             /   O      O   \\",
+            "                            |    \\  ^^  /    |",
+            "                            \\     `----'     /",
+            "                             `. _______ .'",
+            "                               || ||",
+            "                               || ||",
+            "                              ========",
+            "                           .--\"\"--.    .--\"\"--.",
+            "                          /        \\  /        \\",
+            "                         |          | |          |",
+            "                        /   ------   \\ /   ------   \\",
+            "                       |   |      |   |   |      |   |",
+            "                      /     -----     \\ /     -----     \\",
+            "                     |     |      |     |     |      |   |",
+            "                    /______v_______\\/__\\______v_______\\__|",
+            "                   |_______________________________|",
+            "                  /                                 \\",
+            "                 /    . . . . . . . . . . . . . . . \\",
+            "                |   . . . . . . . . . . . . . . . .  |",
+            "               /   . . . . . . . . . . . . . . . .  \\",
+            "              |   . . . . . . . . . . . . . . . .  |",
+            "             /________________________________________\\",
+            "            /                                          \\",
+            "           |    Time melts, reality bends...          |",
+            "          /_____________________________________________\\",
+            "         /                                               \\",
+            "        |       .-\"\"-.     .-\"\"-.                      |",
+            "        \\      /      \\   /      \\                     /",
+            "         `.   |        | |        |                    /",
+            "           `-._|________|_|________|_                   /",
+            "              `--.__..--' `--.__..--'`                  /",
+            "                       ||    ||                        /",
+            "                       ||    ||                       /",
+            "                      ====  ====                      /"
+          ],
+          "width": 58,
+          "height": 36
+        },
+        "palette": {
+          "primary": "#d8c5ca",
+          "secondary": "#4a3b37",
+          "accent": "#ffc0cb"
+        }
+      },
+      {
+        "id": "the-kiss",
+        "title": "The Kiss",
+        "artist": "Gustav Klimt",
+        "year": 1908,
+        "medium": "painting",
+        "summary": "Lost in golden embrace – Klimt’s iconic ‘The Kiss’ transcends a simple kiss to embody timeless love and desire.",
+        "description": "Gustav Klimt's \"The Kiss,\" completed in 1908, is arguably his most celebrated masterpiece and a cornerstone of the Art Nouveau movement. Painted during Klimt’s “Golden Phase,” the artwork reflects a fascination with Byzantine mosaics and decorative arts, heavily influenced by his time spent in Austria and his exposure to works like Ravenna's shimmering mosaics. The painting depicts an elderly couple enveloped in a swirling, opulent embrace, their bodies rendered in intricate patterns of gold leaf, silver, and vibrant jewel tones – a technique Klimt perfected during this period. The man’s robe is adorned with rectangular motifs, while the woman’s features are rounded and floral, symbolizing fertility and nurturing. \n\nKlimt employed tempera on canvas, meticulously layering these materials to build up incredible depth and shimmering textures. The use of gold leaf wasn't merely decorative; it was a deliberate choice reflecting spiritual yearning and evoking a sense of divine union – mirroring the couple’s intimate connection.  “The Kiss” caused considerable controversy upon its first exhibition in 1908, with some critics condemning its apparent lack of narrative or recognizable figures. However, its potent symbolism and arresting visual language quickly captivated audiences. Today, it remains a universally recognized symbol of romantic love, celebrated for its beauty, emotional intensity, and innovative use of color and texture. Its impact extends beyond the art world, permeating popular culture as an emblem of passionate connection and enduring affection. The painting's success cemented Klimt’s position as one of the most important artists of his generation and continues to inspire awe and admiration over a century later.",
+        "ascii": {
+          "lines": [
+            "_.--\"\"--._",
+            "        .'          `.",
+            "       /   O      O   \\",
+            "      |    \\  ^^  /    |",
+            "      \\     `----'     /",
+            "       `. _______ .'",
+            "         //_____\\\\",
+            "        (( ____ ))",
+            "         `------'",
+            "           || ||",
+            "           || ||",
+            "          /__||__\\",
+            "         /________\\",
+            "        /__________\\",
+            "       /____________\\",
+            "      /______________\\",
+            "     /________________\\",
+            "    /__________________\\",
+            "   /____________________\\",
+            "  /______/   \\______\\",
+            " /______/     \\______\\",
+            "/______/       \\______\\",
+            "|      |         |      |",
+            "|      |         |      |",
+            " \\______/       \\______/",
+            "  \\______________/",
+            "   \\______________\\",
+            "    `--------------'"
+          ],
+          "width": 25,
+          "height": 28
+        },
+        "palette": {
+          "primary": "#d9ac83",
+          "secondary": "#4a2e1c",
+          "accent": "#f5deb3"
+        }
+      },
+      {
+        "id": "the-birth-of-venus",
+        "title": "The Birth of Venus",
+        "artist": "Sandro Botticelli",
+        "year": 1486,
+        "medium": "painting",
+        "summary": "Botticelli’s *The Birth of Venus* captures a moment of divine beauty and nascent life – an iconic masterpiece!",
+        "description": "Sandro Botticelli's *The Birth of Venus*, completed in 1486, stands as one of the most recognizable paintings in Western art history. Commissioned likely by the Medici family of Florence, it depicts the goddess Venus emerging from a seashell, gently blown ashore by Zephyr and Aura – the west wind and his companion. The painting reflects the burgeoning interest in classical mythology within the Italian Renaissance, fueled by rediscovered texts and a desire to emulate the grandeur of ancient Greece and Rome. Botticelli employed tempera on canvas, a technique favored for its luminous quality and ability to retain detail, particularly evident in Venus’s delicate skin tones and the flowing drapery. Note the use of linear perspective, subtly applied which contributes to the painting's otherworldly feel.  Unlike many contemporary works that prioritized realism, Botticelli embraced a more stylized and decorative approach, prioritizing elegance and symbolic representation over photographic accuracy. The composition itself is complex – Venus’s pose is heavily influenced by classical contrapposto, while the figures surrounding her are rendered with a serene grace. *The Birth of Venus* profoundly impacted subsequent generations of artists, establishing Botticelli as a key figure in the Early Renaissance movement and cementing his place as an icon of beauty and artistic innovation. Its influence can be seen in countless depictions of mythological subjects throughout art history. It remains a powerful testament to the enduring appeal of classical ideals and Botticelli’s unparalleled ability to translate them onto canvas.",
+        "ascii": {
+          "lines": [
+            "_.--\"\"--._",
+            "                             .'          `.",
+            "                            /   O      O   \\",
+            "                           |    \\  ^^  /    |",
+            "                           \\     `----'     /",
+            "                            `. _______ .'",
+            "                              //_____\\\\",
+            "                             (( ____ ))",
+            "                              `------'",
+            "                         _.-\"\"--._",
+            "                      _.--\"\" _.--\"\"--.",
+            "                    .'          `.         `.",
+            "                   /   O      O   \\        \\",
+            "                  |    \\  ^^  /    |       |",
+            "                  \\     `----'     /       /",
+            "                   `. _______ .'        /",
+            "                     //_____\\\\      ,'",
+            "                    (( ____ ))     /",
+            "                     `------'    /",
+            "                                /",
+            "                              /",
+            "                             /",
+            "                            /",
+            "                           /",
+            "                          /",
+            "                         /",
+            "                        /",
+            "                       /",
+            "                      /",
+            "                     /",
+            "                    /",
+            "                   /",
+            "                  /",
+            "                 /",
+            "                /",
+            "               /",
+            "              /",
+            "             /",
+            "            /",
+            "           /",
+            "          /",
+            "         /",
+            "        /",
+            "       /",
+            "      /",
+            "     /",
+            "    /",
+            "   /"
+          ],
+          "width": 45,
+          "height": 48
+        },
+        "palette": {
+          "primary": "#d9b3aa",
+          "secondary": "#4a8ca0",
+          "accent": "#ffc6ce"
+        }
+      },
+      {
+        "id": "the-starry-night",
+        "title": "The Starry Night",
+        "artist": "Vincent van Gogh",
+        "year": 1889,
+        "medium": "painting",
+        "summary": "Swirling with emotion, Van Gogh’s “The Starry Night” captures a turbulent beauty under a restless sky.",
+        "description": "Vincent van Gogh's \"The Starry Night,\" painted in 1889 while voluntarily residing at the Saint-Paul-de-Mausole asylum near Saint-Rémy in Provence, France, is arguably his most iconic work and a cornerstone of Post-Impressionism. Created during a period of intense emotional struggle and mental instability, the painting transcends mere observation; it’s a deeply personal expression of Van Gogh's internal landscape.  The scene depicts the view from his asylum window, though significantly altered with imaginative brushstrokes and heightened colors. Noticeably, the cypress tree in the foreground, traditionally associated with cemeteries and mourning, reaches dramatically towards the sky – a potent symbol of both death and aspiration. \n\nVan Gogh employed impasto, applying thick layers of paint directly onto the canvas, creating a textured surface that vibrates with movement. The swirling brushstrokes, particularly prominent in the sky’s luminous stars and crescent moon, contribute to the painting's dynamic energy.  He utilized complementary colors – blues and yellows – to amplify this effect, intensifying the sense of luminosity and unrest.  The village below offers a stark contrast to the turbulent heavens, representing order and human habitation, yet even here, Van Gogh’s hand is evident in the simplified forms. \n\n\"The Starry Night” wasn't immediately appreciated during Van Gogh's lifetime, but its profound emotional impact and innovative technique have solidified its place as a masterpiece. It continues to resonate with viewers today due to its raw honesty, evocative imagery, and exploration of themes such as isolation, spirituality, and the power of nature—factors that cemented its legacy as a pivotal work in Western art history, influencing countless artists who followed and establishing Van Gogh's unique and enduring style.",
+        "ascii": {
+          "lines": [
+            "_.--\"\"--._",
+            "                .'          `.",
+            "               /   O      O   \\",
+            "              |    \\  ^^  /    |",
+            "              \\     `----'     /",
+            "               `. _______ .'",
+            "                 //_____\\\\",
+            "                (( ____ ))",
+            "                 `------'",
+            "             _,-._       _,--\"\"--._",
+            "           .'          `,`          `.",
+            "          /   O      O   \\         _.--\"\"--._",
+            "         |    \\  ^^  /    |       .'          `.",
+            "         \\     `----'     /      /   O      O   \\",
+            "          `. _______ .'        |    \\  ^^  /    |",
+            "            //_____\\\\          \\     `----'     /",
+            "           (( ____ ))           `. _______ .'",
+            "            `------'             //_____\\\\",
+            "                                (( ____ ))",
+            "                                `------'",
+            "                         _,-._       _,--\"\"--._",
+            "                       .'          `,`          `.",
+            "                      /   O      O   \\         _.--\"\"--._",
+            "                     |    \\  ^^  /    |       .'          `.",
+            "                     \\     `----'     /      /   O      O   \\",
+            "                      `. _______ .'        |    \\  ^^  /    |",
+            "                        //_____\\\\          \\     `----'     /",
+            "                       (( ____ ))           `. _______ .'",
+            "                        `------'             //_____\\\\",
+            "                                             (( ____ ))",
+            "                                              `------'",
+            "                  .  *   .       .    *     .   *",
+            "                *   .   *      . *   .   *   .",
+            "            * .   *   . *     . *  . *   . *",
+            "        . *   .   *   . *     . *   . *   . *",
+            "   * .   *   .   *   . *     . *   . *   . *",
+            "*    .   *   .   *   . *     . *   . *   . *",
+            "  *   .   *   .   *   . *     . *   . *   . *",
+            "      *   .   *   . *        . *   .   *",
+            "         .   *   . *          . *   .",
+            "            *   . *            .",
+            "               . *              .",
+            "                  *             ."
+          ],
+          "width": 61,
+          "height": 43
+        },
+        "palette": {
+          "primary": "#2d3437",
+          "secondary": "#a89064",
+          "accent": "#ffffcc"
+        }
+      },
+      {
+        "id": "the-thinker",
+        "title": "The Thinker",
+        "artist": "Auguste Rodin",
+        "year": 1904,
+        "medium": "sculpture",
+        "summary": "Lost in thought – Rodin’s iconic figure embodies humanity's eternal struggle with existence.",
+        "description": "Auguste Rodin’s “The Thinker,” completed in 1904, is arguably the most recognizable sculpture in Western art history. Initially conceived as part of *The Gates of Hell*, a monumental bronze depicting Dante’s *Inferno*, this smaller figure was intended to represent Dante himself, lost in contemplation of the horrors he depicted. Rodin, deeply influenced by Michelangelo and classical Greek sculpture, employed a revolutionary technique for his time – direct carving from solid wax. He meticulously shaped the clay around the wax model, then applied a layer of plaster to create a robust outer shell before the wax was melted away. This process allowed for incredible detail in the musculature, emphasizing the figure's raw power and vulnerability simultaneously. The pose, with the hand dramatically clutching his chin, immediately conveys intense introspection and a profound engagement with philosophical questions. “The Thinker” quickly transcended its initial purpose within *The Gates of Hell*, becoming a universal symbol of human intellect, creativity, and the burden of consciousness. Its popularity fueled artistic trends in the 20th century and continues to inspire contemplation about the nature of thought itself; Rodin’s masterful execution ensured its enduring legacy as a cornerstone of modern sculpture.",
+        "ascii": {
+          "lines": [
+            "_.--\"\"--._",
+            "                             .'          `.",
+            "                            /   O      O   \\",
+            "                           |    \\  ^^  /    |",
+            "                           \\     `----'     /",
+            "                            `. _______ .'",
+            "                              //_____\\\\",
+            "                             (( ____ ))",
+            "                              `------'",
+            "                      .---.     .---.",
+            "                     /     \\   /     \\",
+            "                    |       | |       |",
+            "                    \\     /   \\     /",
+            "                     `---'     `---'",
+            "                        ||      ||",
+            "                        ||      ||",
+            "                       /__\\    /__\\",
+            "                      /    \\  /    \\",
+            "                     |      | |      |",
+            "                     \\______/ \\______/",
+            "                          ||    ||",
+            "                          ||    ||",
+            "                         /__\\  /__\\",
+            "                        /    \\ /    \\",
+            "                       |      | |      |",
+            "                       \\______/ \\______/",
+            "",
+            "                     .--\"\"--.",
+            "                    /        \\",
+            "                   |          |",
+            "                   \\   /\\   /",
+            "                    `-'  `-'",
+            "                      || ||",
+            "                      || ||",
+            "                     /__\\/__\\",
+            "                    /________\\",
+            "                   |          |",
+            "                   \\__________/"
+          ],
+          "width": 45,
+          "height": 38
+        },
+        "palette": {
+          "primary": "#342d2a",
+          "secondary": "#8e7f75",
+          "accent": "#a3869b"
+        }
+      },
+      {
+        "id": "the-great-wave-off-kanagawa",
+        "title": "The Great Wave off Kanagawa",
+        "artist": "Katsushika Hokusai",
+        "year": 1831,
+        "medium": "print",
+        "summary": "A colossal wave threatens a tiny fishing boat – an iconic image of power and vulnerability.",
+        "description": "Katsushika Hokusai’s *The Great Wave off Kanagawa* (c. 1831) is arguably Japan's most recognizable artwork, and a pivotal piece in the history of Western art. Created during the Edo period, a time of relative peace and prosperity under the shogunate, it reflects a fascination with nature’s forces – particularly the ocean – alongside burgeoning artistic influences from European prints like those by J.M.W. Turner. Executed as a woodblock print (ukiyo-e), Hokusai masterfully employed Prussian blue pigment, an expensive import at the time, to achieve the wave's intense colour and dramatic effect. The technique involved carving a design onto pearlescent paper blocks – each block was inked separately and pressed onto subsequent sheets, allowing for multiple versions of the same image.  The composition itself is meticulously constructed; the towering wave dominates, yet the small boats and figures represent humanity’s precarious position within nature's overwhelming power. Its impact on European artists like Claude Monet and Edgar Degas was profound, inspiring Impressionism's focus on capturing fleeting moments of light and movement and demonstrating a new approach to representing natural forms. The print transcends its immediate subject matter, becoming a universal symbol of resilience, the sublime, and the relationship between humanity and the elements. It remains a testament to Hokusai’s innovative spirit and his ability to elevate everyday scenes into enduring works of art.",
+        "ascii": {
+          "lines": [
+            "/\\",
+            "         /  \\",
+            "        /    \\",
+            "       /      \\",
+            "      /________\\",
+            "     |   ||   |",
+            "     |   ||   |",
+            "     |___||___|",
+            "    / / || \\ \\",
+            "   / /  ||  \\ \\",
+            "  / /   ||   \\ \\",
+            " / /    ||    \\ \\",
+            "/_/_____||_____\\_",
+            "      ||",
+            "      ||",
+            "      ||",
+            "      ||",
+            "     ====",
+            "    ======",
+            "   ========",
+            "  ==========",
+            " =============",
+            "==============="
+          ],
+          "width": 17,
+          "height": 23
+        },
+        "palette": {
+          "primary": "#386641",
+          "secondary": "#a9b78f",
+          "accent": "#ffcba4"
+        }
+      },
+      {
+        "id": "girl-with-a-pearl-earring",
+        "title": "Girl with a Pearl Earring",
+        "artist": "Johannes Vermeer",
+        "year": 1665,
+        "medium": "painting",
+        "summary": "A gaze that transcends time – Vermeer's enigmatic masterpiece.",
+        "description": "Johannes Vermeer’s *Girl with a Pearl Earring*, painted in 1665, remains one of the most iconic and beloved portraits in Western art history. Executed during the Dutch Golden Age, a period of unprecedented artistic flourishing fueled by trade and prosperity, the painting exemplifies Vermeer's mastery of light and color—a signature technique he honed through meticulous layering of translucent glazes applied with incredibly fine brushes. This method, known as *verliefde malen* (lovingly painting), allowed him to achieve an unparalleled luminosity, particularly evident in the radiant pearl itself, which seems to glow from within. \n\nThe sitter’s identity remains a mystery, though theories range from a young woman of uncertain social standing to possibly Vermeer's eldest daughter Maria. The painting’s power lies not just in its technical brilliance but also in its captivating ambiguity and the directness of the girl’s gaze – a moment frozen in time that invites endless speculation about her thoughts and feelings.  Vermeer utilized oil paint on a poplar panel, further enhancing the depth and richness of the colors. The composition is deceptively simple, yet profoundly effective, drawing the viewer into the intimate space created by the girl's posture and expression. *Girl with a Pearl Earring* quickly gained recognition for its realism and psychological insight, establishing Vermeer as a leading painter of his era and guaranteeing his place among the greatest masters – an artwork that continues to enthrall audiences centuries later.",
+        "ascii": {
+          "lines": [
+            "_.--\"\"--._",
+            "                             .'          `.",
+            "                            /   O      O   \\",
+            "                           |    \\  ^^  /    |",
+            "                           \\     `----'     /",
+            "                            `. _______ .'",
+            "                              //_____\\\\",
+            "                             (( ____ ))",
+            "                              `------'",
+            "                         _.-\"\"--._       _.--\"\"--._",
+            "                     .'          `.    .'          `.",
+            "                    /   O      O   \\  /   O      O   \\",
+            "                   |    \\  ^^  /    ||    \\  ^^  /    |",
+            "                   \\     `----'     /\\     `----'     /",
+            "                    `. _______ .'  || `. _______ .'",
+            "                      //_____\\\\    || //_____\\\\",
+            "                     (( ____ ))    || (( ____ ))",
+            "                      `------'      ||   `------'",
+            "                                      ||",
+            "                                      ||",
+            "                                      ||",
+            "                          .---.        ||        .---.",
+            "                         /     \\       ||       /     \\",
+            "                        |       |      ||      |       |",
+            "                        \\  _   _  /      ||     \\ _   _ /",
+            "                         `-----'         ||        `-----'",
+            "                                         ||",
+            "                                         ||",
+            "                      .----. .----.      ||      .----. .----.",
+            "                     /      \\      \\    ||    /      \\      \\",
+            "                    |        |       `.  ||  .'        |       |",
+            "                    \\________/         `--\"\"--'         \\________/",
+            "                                         ||",
+            "                                         ||",
+            "                                  .-------.",
+            "                                 /         \\",
+            "                                |           |",
+            "                                \\__________/",
+            "                                    ||",
+            "                                    ||",
+            "                                   ===="
+          ],
+          "width": 66,
+          "height": 41
+        },
+        "palette": {
+          "primary": "#d9b3aa",
+          "secondary": "#4a4a4a",
+          "accent": "#f0e68c"
+        }
+      },
+      {
+        "id": "the-persistence-of-memory",
+        "title": "The Persistence of Memory",
+        "artist": "Salvador Dalí",
+        "year": 1931,
+        "medium": "painting",
+        "summary": "Time melts away in this surreal dreamscape – a timeless masterpiece.",
+        "description": "Salvador Dalí’s *The Persistence of Memory* (1931) is arguably his most iconic work, and a cornerstone of Surrealism. Painted during a period of intense personal exploration for the artist, it emerged from a fascination with Freudian psychoanalysis and its influence on the subconscious mind. The painting depicts a desolate coastal scene dominated by melting pocket watches – a deliberate distortion representing the fluidity of time, rather than its rigid measurement. Dalí employed meticulous techniques, characteristic of his meticulous realism, to render these illogical elements with startling clarity.  The ants crawling over one watch symbolize decay and mortality, while the amorphous figure resembling a self-portrait suggests the artist's own anxieties about time and memory. Created in 1931, it immediately captivated audiences with its unsettling imagery and challenged conventional perceptions of reality. Its impact on art history is profound; *The Persistence of Memory* has become synonymous with Surrealism and continues to inspire artists and viewers alike, prompting contemplation on the subjective nature of experience and the instability of temporal perception. The painting’s influence extends beyond fine art, permeating popular culture and solidifying Dalí's place as a visionary pioneer.",
+        "ascii": {
+          "lines": [
+            "_.--\"\"--._",
+            "                              .'          `.",
+            "                             /   O      O   \\",
+            "                            |    \\  ^^  /    |",
+            "                            \\     `----'     /",
+            "                             `. _______ .'",
+            "                               || ||",
+            "                               || ||",
+            "                              ========",
+            "                           .--\"\"--.    .--\"\"--.",
+            "                          /        \\  /        \\",
+            "                         |          | |          |",
+            "                        /   ------   \\ /   ------   \\",
+            "                       |   |      |   |   |      |   |",
+            "                      /     -----     \\ /     -----     \\",
+            "                     |     |      |     |     |      |   |",
+            "                    /______v_______\\/__\\______v_______\\__|",
+            "                   |_______________________________|",
+            "                  /                                 \\",
+            "                 /    . . . . . . . . . . . . . . . \\",
+            "                |   . . . . . . . . . . . . . . . .  |",
+            "               /   . . . . . . . . . . . . . . . .  \\",
+            "              |   . . . . . . . . . . . . . . . .  |",
+            "             /________________________________________\\",
+            "            /                                          \\",
+            "           |    Time melts, reality bends...          |",
+            "          /_____________________________________________\\",
+            "         /                                               \\",
+            "        |       .-\"\"-.     .-\"\"-.                      |",
+            "        \\      /      \\   /      \\                     /",
+            "         `.   |        | |        |                    /",
+            "           `-._|________|_|________|_                   /",
+            "              `--.__..--' `--.__..--'`                  /",
+            "                       ||    ||                        /",
+            "                       ||    ||                       /",
+            "                      ====  ====                      /"
+          ],
+          "width": 58,
+          "height": 36
+        },
+        "palette": {
+          "primary": "#d8c5ca",
+          "secondary": "#4a3b37",
+          "accent": "#ffc0cb"
+        }
+      },
+      {
+        "id": "the-kiss",
+        "title": "The Kiss",
+        "artist": "Gustav Klimt",
+        "year": 1908,
+        "medium": "painting",
+        "summary": "Lost in golden embrace – Klimt’s iconic ‘The Kiss’ transcends a simple kiss to embody timeless love and desire.",
+        "description": "Gustav Klimt's \"The Kiss,\" completed in 1908, is arguably his most celebrated masterpiece and a cornerstone of the Art Nouveau movement. Painted during Klimt’s “Golden Phase,” the artwork reflects a fascination with Byzantine mosaics and decorative arts, heavily influenced by his time spent in Austria and his exposure to works like Ravenna's shimmering mosaics. The painting depicts an elderly couple enveloped in a swirling, opulent embrace, their bodies rendered in intricate patterns of gold leaf, silver, and vibrant jewel tones – a technique Klimt perfected during this period. The man’s robe is adorned with rectangular motifs, while the woman’s features are rounded and floral, symbolizing fertility and nurturing. \n\nKlimt employed tempera on canvas, meticulously layering these materials to build up incredible depth and shimmering textures. The use of gold leaf wasn't merely decorative; it was a deliberate choice reflecting spiritual yearning and evoking a sense of divine union – mirroring the couple’s intimate connection.  “The Kiss” caused considerable controversy upon its first exhibition in 1908, with some critics condemning its apparent lack of narrative or recognizable figures. However, its potent symbolism and arresting visual language quickly captivated audiences. Today, it remains a universally recognized symbol of romantic love, celebrated for its beauty, emotional intensity, and innovative use of color and texture. Its impact extends beyond the art world, permeating popular culture as an emblem of passionate connection and enduring affection. The painting's success cemented Klimt’s position as one of the most important artists of his generation and continues to inspire awe and admiration over a century later.",
+        "ascii": {
+          "lines": [
+            "_.--\"\"--._",
+            "        .'          `.",
+            "       /   O      O   \\",
+            "      |    \\  ^^  /    |",
+            "      \\     `----'     /",
+            "       `. _______ .'",
+            "         //_____\\\\",
+            "        (( ____ ))",
+            "         `------'",
+            "           || ||",
+            "           || ||",
+            "          /__||__\\",
+            "         /________\\",
+            "        /__________\\",
+            "       /____________\\",
+            "      /______________\\",
+            "     /________________\\",
+            "    /__________________\\",
+            "   /____________________\\",
+            "  /______/   \\______\\",
+            " /______/     \\______\\",
+            "/______/       \\______\\",
+            "|      |         |      |",
+            "|      |         |      |",
+            " \\______/       \\______/",
+            "  \\______________/",
+            "   \\______________\\",
+            "    `--------------'"
+          ],
+          "width": 25,
+          "height": 28
+        },
+        "palette": {
+          "primary": "#d9ac83",
+          "secondary": "#4a2e1c",
+          "accent": "#f5deb3"
+        }
+      },
+      {
+        "id": "the-birth-of-venus",
+        "title": "The Birth of Venus",
+        "artist": "Sandro Botticelli",
+        "year": 1486,
+        "medium": "painting",
+        "summary": "Botticelli’s *The Birth of Venus* captures a moment of divine beauty and nascent life – an iconic masterpiece!",
+        "description": "Sandro Botticelli's *The Birth of Venus*, completed in 1486, stands as one of the most recognizable paintings in Western art history. Commissioned likely by the Medici family of Florence, it depicts the goddess Venus emerging from a seashell, gently blown ashore by Zephyr and Aura – the west wind and his companion. The painting reflects the burgeoning interest in classical mythology within the Italian Renaissance, fueled by rediscovered texts and a desire to emulate the grandeur of ancient Greece and Rome. Botticelli employed tempera on canvas, a technique favored for its luminous quality and ability to retain detail, particularly evident in Venus’s delicate skin tones and the flowing drapery. Note the use of linear perspective, subtly applied which contributes to the painting's otherworldly feel.  Unlike many contemporary works that prioritized realism, Botticelli embraced a more stylized and decorative approach, prioritizing elegance and symbolic representation over photographic accuracy. The composition itself is complex – Venus’s pose is heavily influenced by classical contrapposto, while the figures surrounding her are rendered with a serene grace. *The Birth of Venus* profoundly impacted subsequent generations of artists, establishing Botticelli as a key figure in the Early Renaissance movement and cementing his place as an icon of beauty and artistic innovation. Its influence can be seen in countless depictions of mythological subjects throughout art history. It remains a powerful testament to the enduring appeal of classical ideals and Botticelli’s unparalleled ability to translate them onto canvas.",
+        "ascii": {
+          "lines": [
+            "_.--\"\"--._",
+            "                             .'          `.",
+            "                            /   O      O   \\",
+            "                           |    \\  ^^  /    |",
+            "                           \\     `----'     /",
+            "                            `. _______ .'",
+            "                              //_____\\\\",
+            "                             (( ____ ))",
+            "                              `------'",
+            "                         _.-\"\"--._",
+            "                      _.--\"\" _.--\"\"--.",
+            "                    .'          `.         `.",
+            "                   /   O      O   \\        \\",
+            "                  |    \\  ^^  /    |       |",
+            "                  \\     `----'     /       /",
+            "                   `. _______ .'        /",
+            "                     //_____\\\\      ,'",
+            "                    (( ____ ))     /",
+            "                     `------'    /",
+            "                                /",
+            "                              /",
+            "                             /",
+            "                            /",
+            "                           /",
+            "                          /",
+            "                         /",
+            "                        /",
+            "                       /",
+            "                      /",
+            "                     /",
+            "                    /",
+            "                   /",
+            "                  /",
+            "                 /",
+            "                /",
+            "               /",
+            "              /",
+            "             /",
+            "            /",
+            "           /",
+            "          /",
+            "         /",
+            "        /",
+            "       /",
+            "      /",
+            "     /",
+            "    /",
+            "   /"
+          ],
+          "width": 45,
+          "height": 48
+        },
+        "palette": {
+          "primary": "#d9b3aa",
+          "secondary": "#4a8ca0",
+          "accent": "#ffc6ce"
+        }
+      },
+      {
         "id": "starry-night",
         "title": "The Starry Night",
         "artist": "Vincent van Gogh",
@@ -35,17 +829,77 @@
           "width": 52,
           "height": 15,
           "colorMap": [
-            {"startLine": 0, "endLine": 0, "startCol": 18, "endCol": 19, "colorKey": "secondary"},
-            {"startLine": 0, "endLine": 0, "startCol": 23, "endCol": 24, "colorKey": "secondary"},
-            {"startLine": 0, "endLine": 0, "startCol": 32, "endCol": 33, "colorKey": "secondary"},
-            {"startLine": 0, "endLine": 0, "startCol": 38, "endCol": 39, "colorKey": "secondary"},
-            {"startLine": 0, "endLine": 0, "startCol": 44, "endCol": 45, "colorKey": "secondary"},
-            {"startLine": 1, "endLine": 6, "colorKey": "primary"},
-            {"startLine": 3, "endLine": 3, "startCol": 22, "endCol": 23, "colorKey": "secondary"},
-            {"startLine": 4, "endLine": 4, "startCol": 21, "endCol": 26, "colorKey": "secondary"},
-            {"startLine": 7, "endLine": 7, "colorKey": "primary"},
-            {"startLine": 8, "endLine": 14, "colorKey": "accent"},
-            {"startLine": 11, "endLine": 11, "startCol": 33, "endCol": 34, "colorKey": "secondary"}
+            {
+              "startLine": 0,
+              "endLine": 0,
+              "startCol": 18,
+              "endCol": 19,
+              "colorKey": "secondary"
+            },
+            {
+              "startLine": 0,
+              "endLine": 0,
+              "startCol": 23,
+              "endCol": 24,
+              "colorKey": "secondary"
+            },
+            {
+              "startLine": 0,
+              "endLine": 0,
+              "startCol": 32,
+              "endCol": 33,
+              "colorKey": "secondary"
+            },
+            {
+              "startLine": 0,
+              "endLine": 0,
+              "startCol": 38,
+              "endCol": 39,
+              "colorKey": "secondary"
+            },
+            {
+              "startLine": 0,
+              "endLine": 0,
+              "startCol": 44,
+              "endCol": 45,
+              "colorKey": "secondary"
+            },
+            {
+              "startLine": 1,
+              "endLine": 6,
+              "colorKey": "primary"
+            },
+            {
+              "startLine": 3,
+              "endLine": 3,
+              "startCol": 22,
+              "endCol": 23,
+              "colorKey": "secondary"
+            },
+            {
+              "startLine": 4,
+              "endLine": 4,
+              "startCol": 21,
+              "endCol": 26,
+              "colorKey": "secondary"
+            },
+            {
+              "startLine": 7,
+              "endLine": 7,
+              "colorKey": "primary"
+            },
+            {
+              "startLine": 8,
+              "endLine": 14,
+              "colorKey": "accent"
+            },
+            {
+              "startLine": 11,
+              "endLine": 11,
+              "startCol": 33,
+              "endCol": 34,
+              "colorKey": "secondary"
+            }
           ]
         },
         "palette": {
@@ -86,16 +940,70 @@
           "width": 52,
           "height": 18,
           "colorMap": [
-            {"startLine": 1, "endLine": 3, "colorKey": "secondary"},
-            {"startLine": 4, "endLine": 11, "colorKey": "primary"},
-            {"startLine": 4, "endLine": 4, "startCol": 39, "endCol": 47, "colorKey": "secondary"},
-            {"startLine": 5, "endLine": 5, "startCol": 17, "endCol": 33, "colorKey": "secondary"},
-            {"startLine": 6, "endLine": 6, "startCol": 20, "endCol": 40, "colorKey": "secondary"},
-            {"startLine": 7, "endLine": 7, "startCol": 15, "endCol": 28, "colorKey": "secondary"},
-            {"startLine": 8, "endLine": 8, "startCol": 20, "endCol": 35, "colorKey": "secondary"},
-            {"startLine": 9, "endLine": 9, "startCol": 24, "endCol": 44, "colorKey": "secondary"},
-            {"startLine": 12, "endLine": 13, "colorKey": "accent"},
-            {"startLine": 14, "endLine": 17, "startCol": 0, "endCol": 20, "color": "#8d6e63"}
+            {
+              "startLine": 1,
+              "endLine": 3,
+              "colorKey": "secondary"
+            },
+            {
+              "startLine": 4,
+              "endLine": 11,
+              "colorKey": "primary"
+            },
+            {
+              "startLine": 4,
+              "endLine": 4,
+              "startCol": 39,
+              "endCol": 47,
+              "colorKey": "secondary"
+            },
+            {
+              "startLine": 5,
+              "endLine": 5,
+              "startCol": 17,
+              "endCol": 33,
+              "colorKey": "secondary"
+            },
+            {
+              "startLine": 6,
+              "endLine": 6,
+              "startCol": 20,
+              "endCol": 40,
+              "colorKey": "secondary"
+            },
+            {
+              "startLine": 7,
+              "endLine": 7,
+              "startCol": 15,
+              "endCol": 28,
+              "colorKey": "secondary"
+            },
+            {
+              "startLine": 8,
+              "endLine": 8,
+              "startCol": 20,
+              "endCol": 35,
+              "colorKey": "secondary"
+            },
+            {
+              "startLine": 9,
+              "endLine": 9,
+              "startCol": 24,
+              "endCol": 44,
+              "colorKey": "secondary"
+            },
+            {
+              "startLine": 12,
+              "endLine": 13,
+              "colorKey": "accent"
+            },
+            {
+              "startLine": 14,
+              "endLine": 17,
+              "startCol": 0,
+              "endCol": 20,
+              "color": "#8d6e63"
+            }
           ]
         },
         "palette": {
@@ -134,11 +1042,39 @@
           "width": 52,
           "height": 16,
           "colorMap": [
-            {"startLine": 0, "endLine": 4, "startCol": 0, "endCol": 17, "colorKey": "secondary"},
-            {"startLine": 0, "endLine": 4, "startCol": 29, "endCol": 52, "colorKey": "secondary"},
-            {"startLine": 5, "endLine": 9, "startCol": 15, "endCol": 30, "colorKey": "accent"},
-            {"startLine": 10, "endLine": 15, "colorKey": "primary"},
-            {"startLine": 12, "endLine": 12, "startCol": 11, "endCol": 24, "color": "#8d6e63"}
+            {
+              "startLine": 0,
+              "endLine": 4,
+              "startCol": 0,
+              "endCol": 17,
+              "colorKey": "secondary"
+            },
+            {
+              "startLine": 0,
+              "endLine": 4,
+              "startCol": 29,
+              "endCol": 52,
+              "colorKey": "secondary"
+            },
+            {
+              "startLine": 5,
+              "endLine": 9,
+              "startCol": 15,
+              "endCol": 30,
+              "colorKey": "accent"
+            },
+            {
+              "startLine": 10,
+              "endLine": 15,
+              "colorKey": "primary"
+            },
+            {
+              "startLine": 12,
+              "endLine": 12,
+              "startCol": 11,
+              "endCol": 24,
+              "color": "#8d6e63"
+            }
           ]
         },
         "palette": {
@@ -183,12 +1119,42 @@
           "width": 52,
           "height": 22,
           "colorMap": [
-            {"startLine": 0, "endLine": 1, "colorKey": "primary"},
-            {"startLine": 2, "endLine": 6, "startCol": 20, "endCol": 32, "colorKey": "accent"},
-            {"startLine": 7, "endLine": 7, "colorKey": "primary"},
-            {"startLine": 8, "endLine": 21, "colorKey": "accent"},
-            {"startLine": 2, "endLine": 21, "startCol": 0, "endCol": 20, "colorKey": "primary"},
-            {"startLine": 2, "endLine": 21, "startCol": 32, "endCol": 52, "colorKey": "primary"}
+            {
+              "startLine": 0,
+              "endLine": 1,
+              "colorKey": "primary"
+            },
+            {
+              "startLine": 2,
+              "endLine": 6,
+              "startCol": 20,
+              "endCol": 32,
+              "colorKey": "accent"
+            },
+            {
+              "startLine": 7,
+              "endLine": 7,
+              "colorKey": "primary"
+            },
+            {
+              "startLine": 8,
+              "endLine": 21,
+              "colorKey": "accent"
+            },
+            {
+              "startLine": 2,
+              "endLine": 21,
+              "startCol": 0,
+              "endCol": 20,
+              "colorKey": "primary"
+            },
+            {
+              "startLine": 2,
+              "endLine": 21,
+              "startCol": 32,
+              "endCol": 52,
+              "colorKey": "primary"
+            }
           ]
         },
         "palette": {
@@ -228,9 +1194,27 @@
           "width": 52,
           "height": 17,
           "colorMap": [
-            {"startLine": 3, "endLine": 7, "startCol": 4, "endCol": 10, "colorKey": "primary"},
-            {"startLine": 10, "endLine": 12, "startCol": 36, "endCol": 40, "colorKey": "secondary"},
-            {"startLine": 13, "endLine": 15, "startCol": 22, "endCol": 26, "colorKey": "accent"}
+            {
+              "startLine": 3,
+              "endLine": 7,
+              "startCol": 4,
+              "endCol": 10,
+              "colorKey": "primary"
+            },
+            {
+              "startLine": 10,
+              "endLine": 12,
+              "startCol": 36,
+              "endCol": 40,
+              "colorKey": "secondary"
+            },
+            {
+              "startLine": 13,
+              "endLine": 15,
+              "startCol": 22,
+              "endCol": 26,
+              "colorKey": "accent"
+            }
           ]
         },
         "palette": {
@@ -269,10 +1253,32 @@
           "width": 52,
           "height": 16,
           "colorMap": [
-            {"startLine": 0, "endLine": 4, "colorKey": "primary"},
-            {"startLine": 1, "endLine": 3, "startCol": 18, "endCol": 27, "colorKey": "secondary"},
-            {"startLine": 5, "endLine": 10, "startCol": 10, "endCol": 32, "colorKey": "accent"},
-            {"startLine": 12, "endLine": 12, "startCol": 19, "endCol": 20, "color": "#e8eaf6"}
+            {
+              "startLine": 0,
+              "endLine": 4,
+              "colorKey": "primary"
+            },
+            {
+              "startLine": 1,
+              "endLine": 3,
+              "startCol": 18,
+              "endCol": 27,
+              "colorKey": "secondary"
+            },
+            {
+              "startLine": 5,
+              "endLine": 10,
+              "startCol": 10,
+              "endCol": 32,
+              "colorKey": "accent"
+            },
+            {
+              "startLine": 12,
+              "endLine": 12,
+              "startCol": 19,
+              "endCol": 20,
+              "color": "#e8eaf6"
+            }
           ]
         },
         "palette": {
