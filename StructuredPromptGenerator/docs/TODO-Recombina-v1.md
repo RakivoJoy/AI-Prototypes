@@ -43,7 +43,7 @@ All project files belong inside `StructuredPromptGenerator/`, including document
 - For a one-based concept index `i` (1–8), its first Primo uses A[i], B[i], C[i], D[i]; its second uses A[i], B[i], C[i+8], D[i+8]. Candidate ordering in the combined JSON follows these same two groups of eight.
 - Export each source entry once. Do not remove distinct source entries merely because their generated text happens to match.
 - Group files under `artifacts/` by date and hour. Files saved during the same hour share the same folder; do not create a separate folder per run.
-- Retain timestamps in every filename. Use one shared UTC save timestamp for the combined JSON and its four text exports so consumers can identify the matching set. Layout: `artifacts/YYYY-MM-DD-HH/primo-<timestamp>.json` and `artwork-element-A-<timestamp>.txt` (likewise B/C/D), with the folder date/hour also in UTC. Retain the existing UTC filename format including microseconds and the `Z` suffix.
+- Prepend one shared UTC timestamp (`YYYYMMDDTHHMMSS`) to every file in a set. Example names are `20261128T221242-primo.json` and `20261128T221242-artwork-element-A.txt` (likewise B/C/D). Additional sets in the same second get a shared suffix such as `_002`.
 - Capture the save timestamp once for the set, so a write crossing an hour boundary cannot split its five related files across folders. Preserve previous files using exclusive creation rather than overwriting.
 
 ## Approved CLI workflow and text format

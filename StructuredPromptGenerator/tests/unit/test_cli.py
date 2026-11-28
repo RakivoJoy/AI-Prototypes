@@ -26,7 +26,7 @@ def test_cli_saves_timestamped_json(scratch_path, monkeypatch, capsys):
     assert cli.main() == 0
 
     [saved] = (scratch_path / "artifacts").glob("*/*.json")
-    assert re.fullmatch(r"concepts-\d{8}T\d{12}Z\.json", saved.name)
+    assert re.fullmatch(r"\d{8}T\d{6}-concepts\.json", saved.name)
     assert json.loads(saved.read_text(encoding="utf-8")) == output
     captured = capsys.readouterr()
     assert json.loads(captured.out) == output
@@ -63,9 +63,10 @@ def test_primo_command_saves_complete_json_and_automatic_exports(
 
     assert cli.main() == 0
 
-    [saved] = (scratch_path / "artifacts").glob("*/primo-*.json")
+    [saved] = (scratch_path / "artifacts").glob("*/*-primo.json")
     assert re.fullmatch(r"\d{4}-\d{2}-\d{2}-\d{2}", saved.parent.name)
-    timestamp = saved.stem.removeprefix("primo-")
+    timestamp = saved.stem.removesuffix("-primo")
+    assert re.fullmatch(r"\d{8}T\d{6}", timestamp)
     output = json.loads(saved.read_text("utf-8"))
     assert json.loads(capsys.readouterr().out) == output
     assert len(requests) == 9
@@ -73,7 +74,7 @@ def test_primo_command_saves_complete_json_and_automatic_exports(
     assert all(r["reasoning_effort"] == "medium" for r in requests[1:])
     lines = {}
     for letter, count in zip("ABCD", (8, 8, 16, 16)):
-        path = saved.parent / f"artwork-element-{letter}-{timestamp}.txt"
+        path = saved.parent / f"{timestamp}-artwork-element-{letter}.txt"
         raw = path.read_bytes()
         assert not raw.startswith(b"\xef\xbb\xbf")
         assert raw.endswith(b"\n") and b"\r" not in raw
@@ -120,7 +121,7 @@ def test_offline_export_needs_no_model_and_preserves_source(
     assert str(source) in captured.err
     assert all(
         path.read_bytes().startswith("Ångström 水\n".encode())
-        for path in (scratch_path / "artifacts").glob("*/artwork-element-A-*.txt")
+        for path in (scratch_path / "artifacts").glob("*/*-artwork-element-A.txt")
     )
 
 

@@ -40,7 +40,7 @@ uv run --locked python -m src.cli primo tests/fixtures/concepts-input.json --mod
 Export the four text files again from a saved Primo JSON, without LM Studio or model configuration:
 
 ```powershell
-uv run --locked python -m src.cli export artifacts/2026-11-28-12/primo-20261128T120000000000Z.json
+uv run --locked python -m src.cli export artifacts/2026-11-28-12/20261128T123456-primo.json
 ```
 
 Replace the example path with your saved file. Offline export preserves that JSON and saves a fresh set of text files under the current UTC hour. Both workflows use the same export logic. A/B each have eight concept lines; C/D each have sixteen style lines. C/D lines 1–8 align with A/B lines 1–8, and C/D lines 9–16 align with those same A/B lines for the second styles. Files contain UTF-8 text without a BOM, one element per line, with embedded line breaks converted to spaces and a final newline.
@@ -60,14 +60,14 @@ For example, a completed run produces:
 
 ```text
 artifacts/2026-11-28-12/
-  primo-20261128T123456123456Z.json
-  artwork-element-A-20261128T123456123456Z.txt
-  artwork-element-B-20261128T123456123456Z.txt
-  artwork-element-C-20261128T123456123456Z.txt
-  artwork-element-D-20261128T123456123456Z.txt
+  20261128T123456-primo.json
+  20261128T123456-artwork-element-A.txt
+  20261128T123456-artwork-element-B.txt
+  20261128T123456-artwork-element-C.txt
+  20261128T123456-artwork-element-D.txt
 ```
 
-Folders and timestamps use UTC. Saves during the same hour share a folder; each saved set gets one timestamp with microseconds. Existing files are never overwritten. Validation failures return a nonzero exit code without saving a completed batch. Ordinary write failures remove only files created by that save; generation JSON is written last. File sets are not transactions against process crashes, so inspect leftover files after an interrupted process. There is no retry/resume mechanism; rerunning generation makes new model calls. Offline export only recreates the text files.
+Folders and timestamps use UTC. Saves during the same hour share a folder. Each set starts with the same timestamp to the second, so its files sort together. Additional saves in the same second use a shared suffix such as `20261128T123456_002`. Existing files are never overwritten. Validation failures return a nonzero exit code without saving a completed batch. Ordinary write failures remove only files created by that save; generation JSON is written last. File sets are not transactions against process crashes, so inspect leftover files after an interrupted process. There is no retry/resume mechanism; rerunning generation makes new model calls. Offline export only recreates the text files.
 
 Try the concepts stage with the synthetic news fixture:
 
@@ -117,7 +117,7 @@ uv run --locked pytest tests/integration -k quality -s
 Remove-Item Env:RECOMBINA_EVALUATE
 ```
 
-The evaluation uses the synthetic news fixture, generates the complete pipeline, then runs the standalone styles call for each of the same eight originating concepts with the same `balanced` preference. It records input and prompt/schema SHA-256 versions, model ID and supplied configuration, request settings, raw outputs, structural completion counts, and C/D word counts in `artifacts/<UTC-hour>/evaluation-<timestamp>.json`. Failures retain partial evidence. It does not log credentials or use private inputs. Compare successful/attempted structural calls separately from creative quality; one run is a smoke comparison, not statistically reliable evidence of improvement.
+The evaluation uses the synthetic news fixture, generates the complete pipeline, then runs the standalone styles call for each of the same eight originating concepts with the same `balanced` preference. It records input and prompt/schema SHA-256 versions, model ID and supplied configuration, request settings, raw outputs, structural completion counts, and C/D word counts in `artifacts/<UTC-hour>/<timestamp>-evaluation.json`. Failures retain partial evidence. It does not log credentials or use private inputs. Compare successful/attempted structural calls separately from creative quality; one run is a smoke comparison, not statistically reliable evidence of improvement.
 
 Word counts use whitespace-separated tokens: C/D target 40–50 words (A also targets 40–50, B 30–50). Review both baseline and pipeline outputs using the same rubric, recording passed/reviewed counts and concrete issues in the report's `human_review` fields:
 

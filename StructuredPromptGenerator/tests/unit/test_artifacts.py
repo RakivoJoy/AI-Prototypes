@@ -33,18 +33,25 @@ def test_same_hour_shares_folder_and_different_hours_do_not(scratch_path):
     assert first[0] != second[0]
 
 
-def test_collision_never_overwrites_or_deletes_prior_artifacts(
-    scratch_path, primo_document
-):
+def test_same_second_saves_sort_in_separate_groups(scratch_path, primo_document):
     moment = datetime(2026, 11, 28, 12, tzinfo=UTC)
     original = save_artifacts(
         primo_document, task="primo", root=scratch_path, saved_at=moment
     )
     contents = {p: p.read_bytes() for p in original}
 
-    with pytest.raises(FileExistsError):
-        save_artifacts(primo_document, task="primo", root=scratch_path, saved_at=moment)
+    second = save_artifacts(
+        primo_document, task="export", root=scratch_path, saved_at=moment
+    )
 
+    assert {p.name for p in original} == {
+        "20261128T120000-primo.json",
+        *(f"20261128T120000-artwork-element-{letter}.txt" for letter in "ABCD"),
+    }
+    assert {p.name for p in second} == {
+        f"20261128T120000_002-artwork-element-{letter}.txt" for letter in "ABCD"
+    }
+    assert max(original) < min(second)
     assert {p: p.read_bytes() for p in original} == contents
 
 
@@ -56,7 +63,7 @@ def test_mid_write_failure_removes_only_new_files(
     old.write_text("old", encoding="utf-8")
 
     def failing_open(path, *args, **kwargs):
-        if path.name.startswith("artwork-element-C"):
+        if path.name.endswith("-artwork-element-C.txt"):
             raise OSError("simulated disk failure")
         return original_open(path, *args, **kwargs)
 
@@ -68,19 +75,19 @@ def test_mid_write_failure_removes_only_new_files(
     assert [p for p in scratch_path.rglob("*") if p.is_file()] == [old]
 
 
-def test_late_collision_preserves_existing_file_and_cleans_new_files(
-    scratch_path, primo_document
-):
+def test_existing_partial_group_reserves_its_prefix(scratch_path, primo_document):
     moment = datetime(2026, 11, 28, 12, tzinfo=UTC)
     directory = scratch_path / "2026-11-28-12"
     directory.mkdir()
-    prior = directory / "artwork-element-C-20261128T120000000000Z.txt"
+    prior = directory / "20261128T120000-artwork-element-C.txt"
     prior.write_bytes(b"previous output")
 
-    with pytest.raises(FileExistsError):
-        save_artifacts(primo_document, task="primo", root=scratch_path, saved_at=moment)
+    paths = save_artifacts(
+        primo_document, task="primo", root=scratch_path, saved_at=moment
+    )
 
-    assert list(directory.iterdir()) == [prior]
+    assert all(p.name.startswith("20261128T120000_002-") for p in paths)
+    assert set(directory.iterdir()) == {prior, *paths}
     assert prior.read_bytes() == b"previous output"
 
 

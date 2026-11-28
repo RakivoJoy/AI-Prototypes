@@ -39,7 +39,7 @@ def test_quality_comparison_records_versions_settings_counts_and_baseline(
     run()
 
     assert len(requests) == 17
-    [saved] = (scratch_path / "artifacts").glob("*/evaluation-*.json")
+    [saved] = (scratch_path / "artifacts").glob("*/*-evaluation.json")
     report = json.loads(saved.read_text("utf-8"))
     assert len(report["pipeline"]["primos"]) == 16
     assert len(report["baseline_styles"]) == 16
@@ -68,7 +68,7 @@ def test_quality_comparison_retains_failure_evidence(
     with pytest.raises(GenerationError):
         run()
 
-    [saved] = (scratch_path / "artifacts").glob("*/evaluation-*.json")
+    [saved] = (scratch_path / "artifacts").glob("*/*-evaluation.json")
     report = json.loads(saved.read_text("utf-8"))
     assert report["structural_completion"]["pipeline"] == {"passed": 0, "attempted": 1}
     assert report["error"] == "simulated invalid response"

@@ -2,7 +2,6 @@
 
 import json
 import os
-from datetime import UTC, datetime
 from functools import partial
 from hashlib import sha256
 
@@ -136,11 +135,5 @@ def test_primo_quality_against_standalone_styles_baseline():
     finally:
         report["baseline_styles"] = baseline
         # Retain partial/failure evidence too, exclusively in ignored artifacts.
-        moment = datetime.now(UTC)
-        folder = ROOT / "artifacts" / moment.strftime("%Y-%m-%d-%H")
-        folder.mkdir(parents=True, exist_ok=True)
-        path = folder / f"evaluation-{moment.strftime('%Y%m%dT%H%M%S%fZ')}.json"
-        with path.open("x", encoding="utf-8", newline="\n") as target:
-            json.dump(report, target, indent=2, ensure_ascii=False)
-            target.write("\n")
+        [path] = save_artifacts(report, task="evaluation", root=ROOT / "artifacts")
         print(f"Evaluation evidence: {path}")
