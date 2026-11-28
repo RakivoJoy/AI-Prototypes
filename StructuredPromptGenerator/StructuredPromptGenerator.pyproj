@@ -4,24 +4,33 @@
     <SchemaVersion>2.0</SchemaVersion>
     <ProjectGuid>93e993fd-6f48-4825-ba60-903d24ffe527</ProjectGuid>
     <ProjectHome>.</ProjectHome>
-    <StartupFile>StructuredPromptGenerator.py</StartupFile>
-    <SearchPath>
-    </SearchPath>
+    <StartupFile>src\cli.py</StartupFile>
+    <SearchPath>.</SearchPath>
     <WorkingDirectory>.</WorkingDirectory>
     <OutputPath>.</OutputPath>
     <Name>StructuredPromptGenerator</Name>
     <RootNamespace>StructuredPromptGenerator</RootNamespace>
+    <TestFramework>pytest</TestFramework>
+    <UnitTestPattern>test*.py</UnitTestPattern>
+    <UnitTestRootDirectory>.</UnitTestRootDirectory>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
     <DebugSymbols>true</DebugSymbols>
     <EnableUnmanagedDebugging>false</EnableUnmanagedDebugging>
+    <InterpreterPath>$(MSBuildProjectDirectory)\.venv\Scripts\python.exe</InterpreterPath>
+    <CommandLineArguments>concepts tests/fixtures/concepts-input.json --model qwen3.5-4b-instruct</CommandLineArguments>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
     <DebugSymbols>true</DebugSymbols>
     <EnableUnmanagedDebugging>false</EnableUnmanagedDebugging>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="StructuredPromptGenerator.py" />
+    <Compile Include="src\cli.py" />
+    <Compile Include="src\generation.py" />
+    <Compile Include="src\lm_studio.py" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="src\" />
   </ItemGroup>
   <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\Python Tools\Microsoft.PythonTools.targets" />
   <!-- Uncomment the CoreCompile target to enable the Build command in
