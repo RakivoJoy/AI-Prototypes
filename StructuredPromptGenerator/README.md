@@ -1,29 +1,80 @@
-# Python AI project starter
+﻿# Structured Prompt Generator
 
-Copy this directory's `README.md`, `AGENTS.md`, and `.gitignore` into the new repository root. Update this README with the project's purpose and example usage as you implement the first workflow.
+Generate purpose-specific prompts for other AI tools and large language models using a local LLM served by LM Studio. Generated output will be structured JSON that follows the schema selected for the task.
 
-## Set up the project
+## Project status
 
-Install `uv`, then run these commands from the new repository root. Python 3.12 is the starter's example version. Check your required libraries and deployment environment before settling on a version. [uv installation](https://docs.astral.sh/uv/getting-started/installation/)
+This project is in its initial planning stage. The Visual Studio Python project exists, but `StructuredPromptGenerator.py` is currently empty. Model calls, prompt selection, JSON validation, and input handling are not implemented yet.
+
+System prompts and JSON schemas will be supplied as the first generation workflows are defined. The `prompts/` and `schemas/` folders contain documentation placeholders for those files.
+
+## Intended workflow
+
+1. Select a system prompt and its matching JSON schema for the desired output.
+2. Optionally provide seed input, such as a topic, description, constraints, or starting idea.
+3. If the input is empty, have the local LLM generate a random idea within the selected system prompt's instructions.
+4. Send the generation request to the local model through LM Studio.
+5. Parse the response as JSON and validate it against the selected schema.
+6. Make the validated result available for use with another AI tool or LLM.
+
+Here, **seed input** means starting content supplied by the user. It does not mean a numeric random seed or imply reproducible model output. The exact behavior of random generation will be defined with the first system prompts.
+
+## System prompts and schemas
+
+Each generation task will have two complementary parts:
+
+- A **system prompt** describes what to generate: its purpose, context, constraints, and content requirements.
+- A **JSON schema** defines the output structure: its fields, types, required values, and other validation rules.
+
+Use matching filenames to make each pair easy to identify. For example, a future task named `example-task` would use `prompts/example-task.md` and `schemas/example-task.schema.json`. These example files have not been created; the actual task definitions are still to come.
+
+Valid JSON alone does not guarantee schema compliance, and schema compliance alone does not guarantee a useful prompt. Both structural validation and output-quality evaluation will be needed as the workflows are implemented.
+
+## Repository layout
 
 ```text
-uv init --package --python 3.12 --vcs none
-uv add --dev pytest ruff
+StructuredPromptGenerator/
+|-- README.md                         # Project purpose, workflow, and setup status
+|-- AGENTS.md                         # Instructions for AI-assisted development
+|-- StructuredPromptGenerator.slnx    # Visual Studio solution
+|-- StructuredPromptGenerator.pyproj  # Visual Studio Python project
+|-- StructuredPromptGenerator.py      # Empty entry point
+|-- prompts/
+|   `-- README.md                     # System prompt placeholder and conventions
+|-- schemas/
+|   `-- README.md                     # JSON schema placeholder and conventions
+`-- docs/
+    `-- ICE-BACKLOG.md                # Backlog template
 ```
 
-`uv init` creates `pyproject.toml`, `.python-version`, and a package under `src/`. `uv add` creates the environment and resolves the dependencies. Commit `pyproject.toml`, `.python-version`, and `uv.lock`. [uv project setup](https://docs.astral.sh/uv/concepts/projects/init/) · [uv locking and syncing](https://docs.astral.sh/uv/concepts/projects/sync/)
+## Local setup
 
-Replace the generated example with one workflow you can run locally. Add a first behavior test in `tests/` before enabling the pytest check. For a model-backed feature, a fake response lets you check parsing and error handling without credentials. [pytest integration practices](https://docs.pytest.org/en/stable/explanation/goodpractices.html)
+The intended runtime is Python with a local LLM available through LM Studio. The Python version, dependency tooling, model, and connection settings have not been selected yet.
 
-## Verify changes
+To prepare for implementation:
 
-Once a test exists, run these commands locally and in pull-request CI. `--locked` requires the committed lockfile to match `pyproject.toml`. [uv locking and syncing](https://docs.astral.sh/uv/concepts/projects/sync/) · [uv in GitHub Actions](https://docs.astral.sh/uv/guides/integration/github/)
+1. Install LM Studio and obtain a model suitable for your hardware and generation tasks.
+2. Load the model and start its local server in LM Studio.
+3. Open `StructuredPromptGenerator.slnx` in Visual Studio with Python support, or open this directory in your preferred editor.
+
+There is no runnable generation command yet. Python installation steps, dependencies, LM Studio connection settings, and an end-to-end example will be documented when the first workflow is implemented.
+
+Keep credentials in environment variables or a secret store if authentication is needed. Keep downloaded models, private inputs, and generated results out of Git. The existing `.gitignore` reserves `models/local/`, `data/local/`, and `artifacts/` for those local files.
+
+## Verification
+
+No automated tests, Ruff configuration, or `pyproject.toml` exist yet. Documentation and placeholder files can be checked for whitespace errors with:
 
 ```text
-uv sync --locked
-uv run --locked ruff check src tests
-uv run --locked ruff format --check src tests
-uv run --locked pytest tests
+git diff --check
 ```
 
-Keep small sanitized test fixtures in `tests/fixtures/` when needed. Use `data/local/` and `models/local/` for local data and model files, and `artifacts/` or `checkpoints/` for generated output. Add a versioned evaluation set when the first model-backed feature has a quality target. Record its metric and baseline so an updated model or prompt can be compared against the same cases.
+When application behavior is added, use deterministic pytest tests with a fake model client for input handling, JSON parsing, and schema validation. Live LM Studio calls should remain opt-in. Record the model, generation settings, prompt/schema versions, evaluation cases, and baseline metric when comparing output quality.
+
+## Next steps
+
+- Add the initial system prompts and matching JSON schemas.
+- Define the seeded-input and empty-input behavior for the first task.
+- Select the Python version and minimal dependencies.
+- Implement one end-to-end generation workflow with schema validation.
+- Add automated tests and document verified setup and usage commands.
