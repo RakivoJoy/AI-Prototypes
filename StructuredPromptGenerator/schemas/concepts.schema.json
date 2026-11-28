@@ -1,0 +1,254 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Recombina Canvas v0.2 — concepts",
+  "type": "object",
+  "properties": {
+    "concepts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "idea": {
+            "type": "string",
+            "minLength": 1
+          },
+          "news_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "maxItems": 8
+          },
+          "news_connection": {
+            "type": "string",
+            "enum": [
+              "explicit",
+              "symbolic"
+            ]
+          },
+          "themes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 2,
+            "maxItems": 5
+          },
+          "A": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string",
+                "minLength": 1
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "organic",
+                    "geometric",
+                    "figurative",
+                    "abstract",
+                    "architectural",
+                    "botanical",
+                    "animal",
+                    "human",
+                    "object",
+                    "landscape",
+                    "sparse",
+                    "dense",
+                    "layered",
+                    "rhythmic",
+                    "symmetrical",
+                    "asymmetrical",
+                    "restrained",
+                    "intense",
+                    "delicate",
+                    "monumental",
+                    "playful",
+                    "solemn",
+                    "hopeful",
+                    "ambiguous",
+                    "tactile",
+                    "smooth",
+                    "graphic",
+                    "atmospheric",
+                    "high_contrast",
+                    "low_contrast"
+                  ]
+                },
+                "minItems": 2,
+                "maxItems": 5
+              },
+              "avoid_tags": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "organic",
+                    "geometric",
+                    "figurative",
+                    "abstract",
+                    "architectural",
+                    "botanical",
+                    "animal",
+                    "human",
+                    "object",
+                    "landscape",
+                    "sparse",
+                    "dense",
+                    "layered",
+                    "rhythmic",
+                    "symmetrical",
+                    "asymmetrical",
+                    "restrained",
+                    "intense",
+                    "delicate",
+                    "monumental",
+                    "playful",
+                    "solemn",
+                    "hopeful",
+                    "ambiguous",
+                    "tactile",
+                    "smooth",
+                    "graphic",
+                    "atmospheric",
+                    "high_contrast",
+                    "low_contrast"
+                  ]
+                },
+                "minItems": 0,
+                "maxItems": 3
+              }
+            },
+            "required": [
+              "text",
+              "tags",
+              "avoid_tags"
+            ],
+            "additionalProperties": false
+          },
+          "B": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string",
+                "minLength": 1
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "organic",
+                    "geometric",
+                    "figurative",
+                    "abstract",
+                    "architectural",
+                    "botanical",
+                    "animal",
+                    "human",
+                    "object",
+                    "landscape",
+                    "sparse",
+                    "dense",
+                    "layered",
+                    "rhythmic",
+                    "symmetrical",
+                    "asymmetrical",
+                    "restrained",
+                    "intense",
+                    "delicate",
+                    "monumental",
+                    "playful",
+                    "solemn",
+                    "hopeful",
+                    "ambiguous",
+                    "tactile",
+                    "smooth",
+                    "graphic",
+                    "atmospheric",
+                    "high_contrast",
+                    "low_contrast"
+                  ]
+                },
+                "minItems": 2,
+                "maxItems": 5
+              },
+              "avoid_tags": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "organic",
+                    "geometric",
+                    "figurative",
+                    "abstract",
+                    "architectural",
+                    "botanical",
+                    "animal",
+                    "human",
+                    "object",
+                    "landscape",
+                    "sparse",
+                    "dense",
+                    "layered",
+                    "rhythmic",
+                    "symmetrical",
+                    "asymmetrical",
+                    "restrained",
+                    "intense",
+                    "delicate",
+                    "monumental",
+                    "playful",
+                    "solemn",
+                    "hopeful",
+                    "ambiguous",
+                    "tactile",
+                    "smooth",
+                    "graphic",
+                    "atmospheric",
+                    "high_contrast",
+                    "low_contrast"
+                  ]
+                },
+                "minItems": 0,
+                "maxItems": 3
+              }
+            },
+            "required": [
+              "text",
+              "tags",
+              "avoid_tags"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "title",
+          "idea",
+          "news_ids",
+          "news_connection",
+          "themes",
+          "A",
+          "B"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 8,
+      "maxItems": 8
+    }
+  },
+  "required": [
+    "concepts"
+  ],
+  "additionalProperties": false
+}
