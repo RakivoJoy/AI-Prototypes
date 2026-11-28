@@ -33,13 +33,13 @@ Try the concepts stage with the synthetic news fixture:
 
 ```powershell
 $env:LM_STUDIO_MODEL = 'qwen3.5-4b-instruct'
-uv run --locked python -m src.StructuredPromptGenerator concepts tests/fixtures/concepts-input.json
+uv run --locked python -m src.cli concepts tests/fixtures/concepts-input.json
 ```
 
 The script saves each successful result under `artifacts/` with a UTC timestamp in the filename. It reports the saved path on stderr and writes the same JSON to stdout. To request styles, copy one object from the returned `concepts` array into the `concept` field of a new JSON file. You can also set `style_direction` to `balanced`, `traditional`, or `experimental` in that file. Run:
 
 ```powershell
-uv run --locked python -m src.StructuredPromptGenerator styles path/to/style-input.json
+uv run --locked python -m src.cli styles path/to/style-input.json
 ```
 
 Schema validation checks the output structure, including item counts and allowed tags. The concepts stage also checks that each returned news ID was supplied. Creative quality, word counts, and adherence to the A/B/C/D writing boundaries require separate evaluation.

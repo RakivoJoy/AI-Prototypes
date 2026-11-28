@@ -4,7 +4,7 @@ import json
 import re
 import sys
 
-from src import StructuredPromptGenerator as cli
+from src import cli
 
 
 def test_cli_saves_timestamped_json(tmp_path, monkeypatch, capsys):

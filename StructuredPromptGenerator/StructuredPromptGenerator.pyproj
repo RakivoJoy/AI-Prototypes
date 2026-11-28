@@ -4,7 +4,7 @@
     <SchemaVersion>2.0</SchemaVersion>
     <ProjectGuid>93e993fd-6f48-4825-ba60-903d24ffe527</ProjectGuid>
     <ProjectHome>.</ProjectHome>
-    <StartupFile>src\StructuredPromptGenerator.py</StartupFile>
+    <StartupFile>src\cli.py</StartupFile>
     <SearchPath>.</SearchPath>
     <WorkingDirectory>.</WorkingDirectory>
     <OutputPath>.</OutputPath>
@@ -22,7 +22,7 @@
     <EnableUnmanagedDebugging>false</EnableUnmanagedDebugging>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="src\StructuredPromptGenerator.py" />
+    <Compile Include="src\cli.py" />
     <Compile Include="src\generation.py" />
     <Compile Include="src\lm_studio.py" />
   </ItemGroup>
