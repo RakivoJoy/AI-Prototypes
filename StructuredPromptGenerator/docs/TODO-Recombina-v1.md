@@ -66,8 +66,8 @@ Score each factor from 1 to 10 using the evidence available at triage.
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | RC-01 | Confirm Primo and combined JSON contract | 10 | 8 | 7 | 560 | Done |
 | RC-02 | Generate complete A/B/C/D Primo candidates | 10 | 8 | 6 | 480 | Done |
-| RC-03 | Export A/B/C/D as line-oriented text | 9 | 9 | 8 | 648 | In progress |
-| RC-04 | Connect the workflow to CLI and artifact saving | 9 | 8 | 7 | 504 | Blocked |
+| RC-03 | Export A/B/C/D as line-oriented text | 9 | 9 | 8 | 648 | Done |
+| RC-04 | Connect the workflow to CLI and artifact saving | 9 | 8 | 7 | 504 | In progress |
 | RC-05 | Verify the complete workflow and document usage | 8 | 8 | 7 | 448 | Blocked |
 
 Use **Ready** for work that can start, **In progress** for active work, **Blocked** when a dependency prevents progress, **Later** for deferred work, and **Done** only after acceptance criteria have been verified. Approval is recorded. Items remain blocked only by their implementation dependencies; RC-01 is complete. Suggested dependency order after approval: RC-01, RC-02, RC-03, RC-04, RC-05.
@@ -121,16 +121,16 @@ Dependencies: RC-01 and approval of the proposed text format. The export-row dec
 
 **Acceptance criteria**
 
-- [ ] Write and run failing tests first for the approved row counts, ordering, and text format.
-- [ ] Produce four text exports using the timestamped naming convention, with exactly eight lines each for A/B and sixteen each for C/D.
-- [ ] Verify C/D lines 1–8 align with A/B lines 1–8 for the first styles, and C/D lines 9–16 align with those same A/B lines for the second styles. Reconstruct and verify all sixteen original Primos using the documented index rule.
-- [ ] Each exported element occupies exactly one physical line. Test embedded LF, CRLF, and CR plus non-ASCII text against the approved normalization/encoding rules.
-- [ ] Verify row-to-source mapping with distinct A/B/C/D fixture values. Preserve repeated text when it represents separate entries under the approved policy; do not silently deduplicate.
-- [ ] Validate the input before export and fail clearly for missing or invalid elements and references. Do not silently skip malformed entries or produce misleading row alignment.
-- [ ] Test final-newline and blank-line behavior explicitly. Export does not change the source JSON or lose its tags and provenance.
+- [x] Write and run failing tests first for the approved row counts, ordering, and text format.
+- [x] Produce four text contents with exactly eight lines each for A/B and sixteen each for C/D. RC-04 verifies timestamped filenames and UTF-8 file encoding.
+- [x] Verify C/D lines 1–8 align with A/B lines 1–8 for the first styles, and C/D lines 9–16 align with those same A/B lines for the second styles. Reconstruct and verify all sixteen original Primos using the documented index rule.
+- [x] Each exported element occupies exactly one physical line. Test embedded LF, CRLF, and CR plus non-ASCII text against the approved normalization/encoding rules.
+- [x] Verify row-to-source mapping with distinct A/B/C/D fixture values. Preserve repeated text when it represents separate entries under the approved policy; do not silently deduplicate.
+- [x] Validate the input before export and fail clearly for missing or invalid elements and references. Do not silently skip malformed entries or produce misleading row alignment.
+- [x] Test final-newline and blank-line behavior explicitly. Export does not change the source JSON or lose its tags and provenance.
 
 **Completion**  
-Not started. Record line-count, content, encoding checks, and implementation commit here.
+Verified: eight export tests pass after an initial failing test run. They reconstruct all sixteen Primos from 8/8/16/16 lines and cover Unicode, CR/LF/CRLF and other line separators, final newlines, duplicate source text, invalid input, and canonical JSON preservation. Filename/byte encoding checks are completed with RC-04 file writing. Commit: RC-03.
 
 ### RC-04 Connect the workflow to CLI and artifact saving
 
