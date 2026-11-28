@@ -18,7 +18,7 @@
     <DebugSymbols>true</DebugSymbols>
     <EnableUnmanagedDebugging>false</EnableUnmanagedDebugging>
     <InterpreterPath>$(MSBuildProjectDirectory)\.venv\Scripts\python.exe</InterpreterPath>
-    <CommandLineArguments>primo tests/fixtures/concepts-input.json --model qwen3.5-4b-instruct</CommandLineArguments>
+    <CommandLineArguments>primo tests/fixtures/concepts-input.json</CommandLineArguments>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
     <DebugSymbols>true</DebugSymbols>

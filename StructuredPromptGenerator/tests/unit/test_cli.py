@@ -9,10 +9,16 @@ import xml.etree.ElementTree as ET
 import pytest
 
 from src import cli
-from src.generation import ROOT
+from src.generation import ROOT, GenerationError
 from src.primo import assemble_prompt
 
 
+@pytest.fixture
+def loaded_fake_model(monkeypatch):
+    monkeypatch.setattr(cli, "loaded_model_ids", lambda **kwargs: ["other", "fake"])
+
+
+@pytest.mark.usefixtures("loaded_fake_model")
 def test_cli_saves_timestamped_json(scratch_path, monkeypatch, capsys):
     seed = scratch_path / "seed.json"
     seed.write_text("{}", encoding="utf-8")
@@ -34,6 +40,7 @@ def test_cli_saves_timestamped_json(scratch_path, monkeypatch, capsys):
     assert str(saved) in captured.err
 
 
+@pytest.mark.usefixtures("loaded_fake_model")
 def test_primo_command_saves_complete_json_and_automatic_exports(
     scratch_path, monkeypatch, capsys, primo_document, fake_studio
 ):
@@ -151,6 +158,9 @@ def test_offline_export_needs_no_model_and_preserves_source(
     source.write_text(json.dumps(primo_document), encoding="utf-8")
     original = source.read_bytes()
     monkeypatch.delenv("LM_STUDIO_MODEL", raising=False)
+    monkeypatch.setattr(
+        cli, "loaded_model_ids", lambda **kwargs: pytest.fail("model discovery called")
+    )
     monkeypatch.setattr(cli, "ARTIFACTS_DIR", scratch_path / "artifacts")
     monkeypatch.setattr(
         cli, "request_completion", lambda *a, **kw: pytest.fail("model called")
@@ -190,8 +200,11 @@ def test_f5_arguments_run_full_generation_with_exports(
     project = ET.parse(ROOT / "StructuredPromptGenerator.pyproj")
     arguments = project.find(".//{*}CommandLineArguments").text
     argv = shlex.split(arguments)
+    assert "--model" not in argv
     argv[1] = str(ROOT / argv[1])
     send, requests = fake_studio
+    monkeypatch.setenv("LM_STUDIO_MODEL", "old-qwen")
+    monkeypatch.setattr(cli, "loaded_model_ids", lambda **kwargs: ["gemma-4-12b"])
     monkeypatch.setattr(cli, "ARTIFACTS_DIR", scratch_path / "artifacts")
     monkeypatch.setattr(
         cli, "request_completion", lambda request, **kwargs: send(request)
@@ -201,19 +214,43 @@ def test_f5_arguments_run_full_generation_with_exports(
     assert cli.main() == 0
 
     assert len(requests) == 9
+    assert {request["model"] for request in requests} == {"gemma-4-12b"}
     assert len(list((scratch_path / "artifacts").glob("*/*.json"))) == 2
     assert len(list((scratch_path / "artifacts").glob("*/*.txt"))) == 4
     [metadata_path] = (scratch_path / "artifacts").glob("*/*-metadata.json")
     metadata = json.loads(metadata_path.read_text("utf-8"))
     assert metadata["completion_tokens"] is None
+    assert metadata["requested_model"] == "gemma-4-12b"
 
 
+@pytest.mark.parametrize(
+    ("loaded", "args", "error"),
+    [
+        ([], [], "No language model is loaded"),
+        (["gemma", "qwen"], [], "Multiple language models are loaded"),
+        (["gemma"], ["--model", "qwen"], "Requested model is not loaded"),
+    ],
+)
+def test_cli_rejects_model_selection_before_inference(
+    scratch_path, monkeypatch, capsys, loaded, args, error
+):
+    seed = scratch_path / "seed.json"
+    seed.write_text("{}", encoding="utf-8")
+    monkeypatch.setattr(sys, "argv", ["generator", "concepts", str(seed), *args])
+    monkeypatch.setattr(cli, "loaded_model_ids", lambda **kwargs: loaded)
+    monkeypatch.setattr(
+        cli, "request_completion", lambda *a, **kw: pytest.fail("inference called")
+    )
+
+    assert cli.main() == 1
+    assert error in capsys.readouterr().err
+
+
+@pytest.mark.usefixtures("loaded_fake_model")
 @pytest.mark.parametrize("failure", ["generation", "saving"])
 def test_cli_failure_reports_error_without_success_output(
     scratch_path, monkeypatch, capsys, primo_document, failure
 ):
-    from src.generation import GenerationError
-
     seed = scratch_path / "seed.json"
     seed.write_text("{}", encoding="utf-8")
     monkeypatch.setattr(

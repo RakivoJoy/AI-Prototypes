@@ -21,20 +21,22 @@ Install Python 3.12 or later and uv. From this project folder, run:
 uv sync --locked
 ```
 
-Start the LM Studio local server and load a model that supports structured output. The script defaults to `http://127.0.0.1:1234/v1`. Choose the model ID shown in LM Studio and pass it as `--model` or set `LM_STUDIO_MODEL`. Set `LM_STUDIO_BASE_URL` (or pass `--base-url`) if you use a different local address. Set `LM_STUDIO_API_TOKEN` in the environment if server authentication is enabled.
+Start the local server in LM Studio 0.4.0 or later and load a model that supports structured output. The script defaults to `http://127.0.0.1:1234/v1`. Set `LM_STUDIO_BASE_URL` (or pass `--base-url`) if you use a different local address. Set `LM_STUDIO_API_TOKEN` in the environment if server authentication is enabled.
+
+F5 and the CLI select the only loaded language model before starting generation. If no language model is loaded, load one in LM Studio. If multiple language model instances are loaded, pass `--model` with the loaded instance ID listed in the error. `LM_STUDIO_MODEL` is only used to opt into the integration tests. The app discovers loaded instances through the [native LM Studio model list](https://lmstudio.ai/docs/developer/rest/list). For server-side enforcement if a model is unloaded during a run, turn off **Just in Time Model Loading** in [LM Studio server settings](https://lmstudio.ai/docs/developer/core/server/settings).
 
 ## Run from Visual Studio
 
-After `uv sync --locked`, open the Python project in Visual Studio, select the **Debug** configuration, and press **F5** with LM Studio running. The project launches the complete Primo workflow with the synthetic news fixture and `qwen3.5-4b-instruct`, using the project's `.venv` interpreter. One concepts call and eight styles calls produce sixteen Primo candidates. Every successful run automatically saves the combined JSON, generation metadata, and four text exports under `artifacts/YYYY-MM-DD-HH/` (UTC), with a shared timestamp in their filenames.
+After `uv sync --locked`, open the Python project in Visual Studio, select the **Debug** configuration, and press **F5** with LM Studio running. The project launches the complete Primo workflow with the synthetic news fixture and the loaded model, using the project's `.venv` interpreter. One concepts call and eight styles calls produce sixteen Primo candidates. Every successful run automatically saves the combined JSON, generation metadata, and four text exports under `artifacts/YYYY-MM-DD-HH/` (UTC), with a shared timestamp in their filenames.
 
-To try another model or input, change **Project Properties → Debug → Script Arguments**. You can remove `--model` from those arguments if you provide `LM_STUDIO_MODEL` in the debug environment. Use a model served by an endpoint that supports JSON Schema structured output.
+To switch models for F5, change the loaded model in LM Studio. To change the input or select among loaded instances, edit **Project Properties → Debug → Script Arguments**.
 
 ## Generate JSON from the terminal
 
 Generate all sixteen original Primo descriptions and their text exports:
 
 ```powershell
-uv run --locked python -m src.cli primo tests/fixtures/concepts-input.json --model qwen3.5-4b-instruct
+uv run --locked python -m src.cli primo tests/fixtures/concepts-input.json
 ```
 
 Export the four text files again from a saved Primo JSON, without LM Studio or model configuration:
@@ -86,7 +88,6 @@ Folders and timestamps use UTC. Saves during the same hour share a folder. Each 
 Try the concepts stage with the synthetic news fixture:
 
 ```powershell
-$env:LM_STUDIO_MODEL = 'qwen3.5-4b-instruct'
 uv run --locked python -m src.cli concepts tests/fixtures/concepts-input.json
 ```
 

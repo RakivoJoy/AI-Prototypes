@@ -70,6 +70,7 @@ Score each factor from 1 to 10 using the evidence available at triage.
 | RC-04 | Connect the workflow to CLI and artifact saving | 9 | 8 | 7 | 504 | In progress |
 | RC-05 | Verify the complete workflow and document usage | 8 | 8 | 7 | 448 | In progress |
 | RC-06 | Record model settings and generation timings | 8 | 9 | 8 | 576 | Done |
+| RC-07 | Use the loaded LM Studio model | 9 | 9 | 8 | 648 | Done |
 
 Use **Ready** for work that can start, **In progress** for active work, **Blocked** when a dependency prevents progress, **Later** for deferred work, and **Done** only after acceptance criteria have been verified. Approval is recorded. RC-01 through RC-03 are complete; RC-04 and RC-05 have pending manual/live checks. Implementation follows this dependency order: RC-01, RC-02, RC-03, RC-04, RC-05.
 
@@ -188,6 +189,20 @@ Save run metadata beside the generated artifacts using the same timestamp prefix
 **Completion**
 
 Verified with offline CLI tests for standalone generation, all nine Primo requests, F5 arguments, and offline export. These tests also compare file statistics to the saved bytes and verify the behavior when completion counts are missing.
+
+### RC-07 Use the loaded LM Studio model
+
+Remove the fixed F5 model and discover loaded instances before generation.
+
+**Acceptance criteria**
+
+- [x] F5 and the CLI select the sole loaded language model without requiring a model argument.
+- [x] An explicit model ID must already be loaded. An empty or ambiguous selection fails before inference.
+- [x] Offline export makes no model discovery or completion requests.
+
+**Completion**
+
+Verified offline using a mocked LM Studio model list and the Visual Studio launch arguments.
 
 ## Outside this delivery
 

@@ -12,7 +12,7 @@ from time import perf_counter
 
 from src.artifacts import save_artifacts
 from src.generation import PROMPTS, ROOT, GenerationError, JsonObject, generate
-from src.lm_studio import request_completion
+from src.lm_studio import loaded_model_ids, request_completion
 from src.primo import generate_primo
 
 ARTIFACTS_DIR = ROOT / "artifacts"
@@ -61,7 +61,7 @@ def main() -> int:
     parser.add_argument(
         "input", type=Path, help="Seed JSON, or a saved Primo JSON for export"
     )
-    parser.add_argument("--model", default=os.environ.get("LM_STUDIO_MODEL"))
+    parser.add_argument("--model", help="ID of an already loaded LM Studio model")
     parser.add_argument(
         "--concept-reasoning",
         default="none",
@@ -83,8 +83,6 @@ def main() -> int:
         default=os.environ.get("LM_STUDIO_BASE_URL", "http://127.0.0.1:1234/v1"),
     )
     args = parser.parse_args()
-    if args.task != "export" and not args.model:
-        parser.error("provide --model or set LM_STUDIO_MODEL")
 
     # Accept the optional UTF-8 byte order mark emitted by some Windows editors.
     try:
@@ -94,16 +92,37 @@ def main() -> int:
         return 1
 
     # Bind connection settings here so generation can accept a fake transport in tests.
+    connection = {
+        "base_url": args.base_url,
+        "token": os.environ.get("LM_STUDIO_API_TOKEN"),
+    }
     transport = partial(
         request_completion,
-        base_url=args.base_url,
-        token=os.environ.get("LM_STUDIO_API_TOKEN"),
+        **connection,
     )
     calls: list[JsonObject] = []
     send = partial(_record_completion, send=transport, calls=calls)
     try:
         metadata = None
         if args.task != "export":
+            models = loaded_model_ids(**connection)
+            model = args.model
+            if model is not None:
+                if model not in models:
+                    raise GenerationError(
+                        "Requested model is not loaded in LM Studio. Load it there first."
+                    )
+            elif not models:
+                raise GenerationError(
+                    "No language model is loaded. Load one in LM Studio."
+                )
+            elif len(models) > 1:
+                raise GenerationError(
+                    "Multiple language models are loaded. Pass --model with a loaded ID: "
+                    + ", ".join(models)
+                )
+            else:
+                model = models[0]
             started_at = datetime.now(UTC)
             started = perf_counter()
         if args.task == "export":
@@ -111,7 +130,7 @@ def main() -> int:
         elif args.task == "primo":
             output = generate_primo(
                 seed,
-                model=args.model,
+                model=model,
                 send=send,
                 concept_reasoning=args.concept_reasoning,
                 style_reasoning=args.style_reasoning,
@@ -124,7 +143,7 @@ def main() -> int:
                 else args.style_reasoning
             )
             output = generate(
-                args.task, seed, model=args.model, send=send, reasoning_effort=reasoning
+                args.task, seed, model=model, send=send, reasoning_effort=reasoning
             )
         if args.task != "export":
             completion_tokens = [
@@ -136,7 +155,7 @@ def main() -> int:
                 "version": 1,
                 "task": args.task,
                 "started_at_utc": started_at.isoformat(),
-                "requested_model": args.model,
+                "requested_model": model,
                 "elapsed_seconds": perf_counter() - started,
                 "completion_tokens": (
                     sum(completion_tokens)
