@@ -1,80 +1,62 @@
-﻿# Structured Prompt Generator
+# Structured Prompt Generator
 
-Generate purpose-specific prompts for other AI tools and large language models using a local LLM served by LM Studio. Generated output will be structured JSON that follows the schema selected for the task.
+Generate structured prompts for other AI tools using a local language model served by LM Studio. The first workflow uses the Recombina Canvas v0.2 system prompts and JSON schemas.
 
-## Project status
+## Recombina Canvas
 
-This project is in its initial planning stage. The Visual Studio Python project exists, but `StructuredPromptGenerator.py` is currently empty. Model calls, prompt selection, JSON validation, and input handling are not implemented yet.
+1. **Concepts** takes 4–8 positive news stories and generates exactly eight concepts. Each concept links back to the source news IDs and pairs **A** (subject and composition) with **B** (tone and presence).
+2. **Styles** takes one originating concept and generates exactly two styles. Each style pairs **C** (surface and paint handling) with **D** (color and light). The supplied concept remains the basis for both styles.
 
-System prompts and JSON schemas will be supplied as the first generation workflows are defined. The `prompts/` and `schemas/` folders contain documentation placeholders for those files.
+The script sends the selected system prompt from `prompts/` and response schema from `schemas/` to LM Studio. It validates the returned JSON locally before printing it. The batch and generation-job schemas describe later stages such as storing IDs and composing or recombining image prompts.
 
-## Intended workflow
+Each call currently requires input. A concepts request with no news is rejected because the concept prompt needs real input news IDs. The general idea of random generation without input is deferred until there is an explicit contract for it.
 
-1. Select a system prompt and its matching JSON schema for the desired output.
-2. Optionally provide seed input, such as a topic, description, constraints, or starting idea.
-3. If the input is empty, have the local LLM generate a random idea within the selected system prompt's instructions.
-4. Send the generation request to the local model through LM Studio.
-5. Parse the response as JSON and validate it against the selected schema.
-6. Make the validated result available for use with another AI tool or LLM.
+## Set up
 
-Here, **seed input** means starting content supplied by the user. It does not mean a numeric random seed or imply reproducible model output. The exact behavior of random generation will be defined with the first system prompts.
+Install Python 3.12 or later and uv. From this project folder, run:
 
-## System prompts and schemas
-
-Each generation task will have two complementary parts:
-
-- A **system prompt** describes what to generate: its purpose, context, constraints, and content requirements.
-- A **JSON schema** defines the output structure: its fields, types, required values, and other validation rules.
-
-Use matching filenames to make each pair easy to identify. For example, a future task named `example-task` would use `prompts/example-task.md` and `schemas/example-task.schema.json`. These example files have not been created; the actual task definitions are still to come.
-
-Valid JSON alone does not guarantee schema compliance, and schema compliance alone does not guarantee a useful prompt. Both structural validation and output-quality evaluation will be needed as the workflows are implemented.
-
-## Repository layout
-
-```text
-StructuredPromptGenerator/
-|-- README.md                         # Project purpose, workflow, and setup status
-|-- AGENTS.md                         # Instructions for AI-assisted development
-|-- StructuredPromptGenerator.slnx    # Visual Studio solution
-|-- StructuredPromptGenerator.pyproj  # Visual Studio Python project
-|-- StructuredPromptGenerator.py      # Empty entry point
-|-- prompts/
-|   `-- README.md                     # System prompt placeholder and conventions
-|-- schemas/
-|   `-- README.md                     # JSON schema placeholder and conventions
-`-- docs/
-    `-- ICE-BACKLOG.md                # Backlog template
+```powershell
+uv sync --locked
 ```
 
-## Local setup
+Start the LM Studio local server and load a model that supports structured output. The script defaults to `http://127.0.0.1:1234/v1`. Choose the model ID shown in LM Studio and pass it as `--model` or set `LM_STUDIO_MODEL`. Set `LM_STUDIO_BASE_URL` (or pass `--base-url`) if you use a different local address. Set `LM_STUDIO_API_TOKEN` in the environment if server authentication is enabled.
 
-The intended runtime is Python with a local LLM available through LM Studio. The Python version, dependency tooling, model, and connection settings have not been selected yet.
+## Generate JSON
 
-To prepare for implementation:
+Try the concepts stage with the synthetic news fixture:
 
-1. Install LM Studio and obtain a model suitable for your hardware and generation tasks.
-2. Load the model and start its local server in LM Studio.
-3. Open `StructuredPromptGenerator.slnx` in Visual Studio with Python support, or open this directory in your preferred editor.
-
-There is no runnable generation command yet. Python installation steps, dependencies, LM Studio connection settings, and an end-to-end example will be documented when the first workflow is implemented.
-
-Keep credentials in environment variables or a secret store if authentication is needed. Keep downloaded models, private inputs, and generated results out of Git. The existing `.gitignore` reserves `models/local/`, `data/local/`, and `artifacts/` for those local files.
-
-## Verification
-
-No automated tests, Ruff configuration, or `pyproject.toml` exist yet. Documentation and placeholder files can be checked for whitespace errors with:
-
-```text
-git diff --check
+```powershell
+$env:LM_STUDIO_MODEL = 'qwen3.5-4b-instruct'
+uv run --locked python StructuredPromptGenerator.py concepts tests/fixtures/concepts-input.json
 ```
 
-When application behavior is added, use deterministic pytest tests with a fake model client for input handling, JSON parsing, and schema validation. Live LM Studio calls should remain opt-in. Record the model, generation settings, prompt/schema versions, evaluation cases, and baseline metric when comparing output quality.
+The script writes the validated JSON object to stdout. To request styles, copy one object from the returned `concepts` array into the `concept` field of a new JSON file. You can also set `style_direction` to `balanced`, `traditional`, or `experimental` in that file. Run:
 
-## Next steps
+```powershell
+uv run --locked python StructuredPromptGenerator.py styles path/to/style-input.json
+```
 
-- Add the initial system prompts and matching JSON schemas.
-- Define the seeded-input and empty-input behavior for the first task.
-- Select the Python version and minimal dependencies.
-- Implement one end-to-end generation workflow with schema validation.
-- Add automated tests and document verified setup and usage commands.
+Schema validation checks the output structure, including item counts and allowed tags. The concepts stage also checks that each returned news ID was supplied. Creative quality, word counts, and adherence to the A/B/C/D writing boundaries require separate evaluation.
+
+## Verify changes
+
+The default test suite uses fake LM Studio responses and works offline once dependencies are installed.
+
+```powershell
+uv run --locked ruff check .
+uv run --locked ruff format --check .
+uv run --locked pytest
+```
+
+To run the live integration test, select a loaded model and explicitly target the integration directory:
+
+```powershell
+$env:LM_STUDIO_MODEL = 'qwen3.5-4b-instruct'
+uv run --locked pytest tests/integration
+```
+
+The live test generates concepts from the synthetic fixture and then generates styles from the first concept. It skips when no model is configured and can fail if LM Studio is unavailable or the model produces invalid output. This smoke test checks structural success and news-ID grounding. It does not establish an output-quality baseline.
+
+Requests use temperature `0.3`, a limit of `4096` completion tokens, and `reasoning_effort: "none"` so models that support the setting reserve the completion budget for the structured response.
+
+Keep private inputs in `data/local/` and generated results in `artifacts/`. Both are ignored by Git.
