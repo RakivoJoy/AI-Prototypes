@@ -127,12 +127,22 @@ def main() -> int:
                 args.task, seed, model=args.model, send=send, reasoning_effort=reasoning
             )
         if args.task != "export":
+            completion_tokens = [
+                call["usage"]["completion_tokens"]
+                for call in calls
+                if "completion_tokens" in call.get("usage", {})
+            ]
             metadata = {
                 "version": 1,
                 "task": args.task,
                 "started_at_utc": started_at.isoformat(),
                 "requested_model": args.model,
                 "elapsed_seconds": perf_counter() - started,
+                "completion_tokens": (
+                    sum(completion_tokens)
+                    if calls and len(completion_tokens) == len(calls)
+                    else None
+                ),
                 "calls": calls,
             }
         paths = save_artifacts(

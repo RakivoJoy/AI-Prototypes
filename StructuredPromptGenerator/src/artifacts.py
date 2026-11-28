@@ -34,10 +34,6 @@ def save_artifacts(
     timestamp = moment.strftime("%Y%m%dT%H%M%S")
     directory = root / moment.strftime("%Y-%m-%d-%H")
     files = {f"artwork-element-{letter}.txt": text for letter, text in texts.items()}
-    if metadata is not None:
-        files["metadata.json"] = (
-            json.dumps(metadata, indent=2, ensure_ascii=False) + "\n"
-        )
     if task != "export":
         files[f"{task}.json"] = (
             json.dumps(document, indent=2, ensure_ascii=False) + "\n"
@@ -53,12 +49,29 @@ def save_artifacts(
             continue
         try:
             if not any(directory.glob(f"{prefix}-*")):
-                return _write_files(directory, prefix, files)
+                return _write_files(directory, prefix, files, metadata)
         finally:
             reservation.rmdir()
 
 
-def _write_files(directory: Path, prefix: str, files: dict[str, str]) -> list[Path]:
+def _write_files(
+    directory: Path,
+    prefix: str,
+    files: dict[str, str],
+    metadata: JsonObject | None,
+) -> list[Path]:
+    if metadata is not None:
+        output_files = {}
+        for name, content in files.items():
+            size = len(content.encode("utf-8"))
+            output_files[f"{prefix}-{name}"] = {
+                "bytes": size,
+                "estimated_tokens": (size + 3) // 4,
+            }
+        metadata_json = json.dumps(
+            {**metadata, "output_files": output_files}, indent=2, ensure_ascii=False
+        )
+        files = {"metadata.json": metadata_json + "\n", **files}
     created = []
     try:
         for name, content in files.items():

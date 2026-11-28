@@ -182,11 +182,12 @@ Save run metadata beside the generated artifacts using the same timestamp prefix
 
 - [x] Successful CLI generation saves total elapsed time, model ID, and per-call timing and request settings.
 - [x] Capture the server-reported model and token counts when available. Keep prompts and credentials out of metadata.
+- [x] Record the total completion token count when every call reports it, and list the byte sizes and token estimates for the generated files.
 - [x] Preserve the generated JSON contract and offline export behavior.
 
 **Completion**
 
-Verified with offline CLI tests for standalone generation, all nine Primo requests, F5 arguments, and offline export.
+Verified with offline CLI tests for standalone generation, all nine Primo requests, F5 arguments, and offline export. These tests also compare file statistics to the saved bytes and verify the behavior when completion counts are missing.
 
 ## Outside this delivery
 

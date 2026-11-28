@@ -81,6 +81,18 @@ def test_primo_command_saves_complete_json_and_automatic_exports(
     )
     assert metadata["task"] == "primo"
     assert metadata["elapsed_seconds"] == 20
+    assert metadata["completion_tokens"] == 180
+    payload_files = {
+        path.name: path.read_bytes()
+        for path in saved.parent.iterdir()
+        if not path.name.endswith("-metadata.json")
+    }
+    assert set(metadata["output_files"]) == set(payload_files)
+    for name, data in payload_files.items():
+        assert metadata["output_files"][name] == {
+            "bytes": len(data),
+            "estimated_tokens": (len(data) + 3) // 4,
+        }
     assert [call["stage"] for call in metadata["calls"]] == ["concepts"] + [
         "styles"
     ] * 8
@@ -185,6 +197,9 @@ def test_f5_arguments_run_full_generation_with_exports(
     assert len(requests) == 9
     assert len(list((scratch_path / "artifacts").glob("*/*.json"))) == 2
     assert len(list((scratch_path / "artifacts").glob("*/*.txt"))) == 4
+    [metadata_path] = (scratch_path / "artifacts").glob("*/*-metadata.json")
+    metadata = json.loads(metadata_path.read_text("utf-8"))
+    assert metadata["completion_tokens"] is None
 
 
 @pytest.mark.parametrize("failure", ["generation", "saving"])

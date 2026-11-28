@@ -78,6 +78,8 @@ Successful `concepts`, `styles`, and `primo` runs save a separate `<prefix>-meta
 | `stream` | Whether the server sends the completion incrementally. |
 | `response_format` | The requested output format, currently JSON Schema. |
 
+The run's `completion_tokens` adds the counts reported by LM Studio. It is `null` when any call lacks a completion count. `output_files` lists the generated JSON and each text export by filename with its exact UTF-8 byte size and a rough token estimate (one token per four bytes, rounded up). The estimates include the text and formatting written by the CLI and can differ from counts produced by a model tokenizer.
+
 Folders and timestamps use UTC. Saves during the same hour share a folder. Each set starts with the same timestamp to the second, so its files sort together. Additional saves in the same second use a shared suffix such as `20261128T123456_002`. Existing files are never overwritten. Validation failures return a nonzero exit code without saving a completed batch. Ordinary write failures remove only files created by that save; generation JSON is written last. File sets are not transactions against process crashes, so inspect leftover files after an interrupted process. There is no retry/resume mechanism; rerunning generation makes new model calls. Offline export only recreates the text files.
 
 Try the concepts stage with the synthetic news fixture:
