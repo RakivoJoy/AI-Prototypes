@@ -49,6 +49,7 @@ Do not introduce additional frameworks, libraries or dependencies unless they pr
 ## Git and backlog
 
 - Work on a focused non-`main` branch and reuse it for related work. For new, distinct work, run `git fetch origin main`, then `git switch --no-track -c <branch> origin/main`.
+- Make atomic commits as each coherent change is ready. Keep its implementation and required tests together, and split independent tooling, behavior, and documentation changes where each commit can stand on its own. Review the staged diff and explain the purpose of each commit in its message.
 - Changes reach `main` through a reviewed pull request. Before publishing or syncing, check `git status --short --branch` and `git branch -vv`. The upstream must be the same-named branch on `origin`, or unset before first publication. Remove a mismatched upstream before proceeding. On first publication use `git push --set-upstream origin HEAD:refs/heads/<branch>` and use `main` as the PR base.
 - For tracked work, handle one backlog item at a time. Review the staged diff and commit the implementation and its backlog update together with the item ID. Check only verified criteria and mark the item **In progress** while a required check is pending.
 - Append your own commits with AI-assisted-by: [YOUR_NAME]
@@ -63,6 +64,9 @@ Use these branch naming conventions:
 When creating a backlog, use the [ICE backlog template](docs/templates/ICE-BACKLOG.md) for scoring, status, and acceptance criteria. Follow the format of an existing backlog when updating it.
 
 ## Python and verification
+
+- Use test-driven development (TDD) for behavior changes. Write and run a failing test first, implement the smallest change that passes it, then refactor with the tests passing.
+- Keep live LM Studio integration tests separate and opt-in. The default test suite must run without a model or network access.
 
 - Use the Python version and dependency tooling declared by the project. Keep source under `src/` and tests under `tests/`. Give public functions meaningful type hints and docstrings where the contract needs explanation. Validate data at external boundaries.
 - Keep data preparation, model calls, and application decisions easy to exercise independently. Prefer simple functions and explicit dependencies. Extract reusable notebook logic into Python modules when another entry point or test needs it.
