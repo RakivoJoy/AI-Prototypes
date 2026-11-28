@@ -1,0 +1,24 @@
+# Python environment, caches, and build output
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Local configuration
+.env
+.env.*
+!.env.example
+
+# Local AI inputs and generated output
+.ipynb_checkpoints/
+/data/local/
+/models/local/
+/artifacts/
+/checkpoints/
