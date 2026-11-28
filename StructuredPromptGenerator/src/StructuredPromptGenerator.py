@@ -4,15 +4,18 @@ import argparse
 import json
 import os
 import sys
+from datetime import UTC, datetime
 from functools import partial
 from pathlib import Path
 
-from src.generation import PROMPTS, GenerationError, generate
+from src.generation import PROMPTS, ROOT, GenerationError, generate
 from src.lm_studio import request_completion
+
+ARTIFACTS_DIR = ROOT / "artifacts"
 
 
 def main() -> int:
-    """Generate structured JSON from one input file and write it to stdout."""
+    """Save timestamped JSON and write the same document to stdout."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("task", choices=PROMPTS)
     parser.add_argument("input", type=Path, help="JSON file containing the seed input")
@@ -40,11 +43,19 @@ def main() -> int:
     )
     try:
         output = generate(args.task, seed, model=args.model, send=send)
+        document = json.dumps(output, indent=2)
+        ARTIFACTS_DIR.mkdir(parents=True, exist_ok=True)
+        # UTC sorts consistently across time zones. Exclusive creation protects prior runs.
+        timestamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%S%fZ")
+        destination = ARTIFACTS_DIR / f"{args.task}-{timestamp}.json"
+        with destination.open("x", encoding="utf-8") as artifact:
+            artifact.write(document + "\n")
     except (GenerationError, OSError) as error:
         print(error, file=sys.stderr)
         return 1
     # Keep stdout usable as JSON input to the next tool. Errors go to stderr.
-    print(json.dumps(output, indent=2))
+    print(f"Saved {destination}", file=sys.stderr)
+    print(document)
     return 0
 
 

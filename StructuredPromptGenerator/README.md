@@ -21,19 +21,25 @@ uv sync --locked
 
 Start the LM Studio local server and load a model that supports structured output. The script defaults to `http://127.0.0.1:1234/v1`. Choose the model ID shown in LM Studio and pass it as `--model` or set `LM_STUDIO_MODEL`. Set `LM_STUDIO_BASE_URL` (or pass `--base-url`) if you use a different local address. Set `LM_STUDIO_API_TOKEN` in the environment if server authentication is enabled.
 
-## Generate JSON
+## Run from Visual Studio
+
+After `uv sync --locked`, open the Python project in Visual Studio, select the **Debug** configuration, and press **F5** with LM Studio running. The project launches the concepts stage with the synthetic news fixture and `qwen3.5-4b-instruct`, using the project's `.venv` interpreter. Each successful run saves a new timestamped JSON file in `artifacts/`.
+
+To try another model or input, change **Project Properties → Debug → Script Arguments**. You can remove `--model` from those arguments if you provide `LM_STUDIO_MODEL` in the debug environment. Use a model served by an endpoint that supports JSON Schema structured output.
+
+## Generate JSON from the terminal
 
 Try the concepts stage with the synthetic news fixture:
 
 ```powershell
 $env:LM_STUDIO_MODEL = 'qwen3.5-4b-instruct'
-uv run --locked python StructuredPromptGenerator.py concepts tests/fixtures/concepts-input.json
+uv run --locked python -m src.StructuredPromptGenerator concepts tests/fixtures/concepts-input.json
 ```
 
-The script writes the validated JSON object to stdout. To request styles, copy one object from the returned `concepts` array into the `concept` field of a new JSON file. You can also set `style_direction` to `balanced`, `traditional`, or `experimental` in that file. Run:
+The script saves each successful result under `artifacts/` with a UTC timestamp in the filename. It reports the saved path on stderr and writes the same JSON to stdout. To request styles, copy one object from the returned `concepts` array into the `concept` field of a new JSON file. You can also set `style_direction` to `balanced`, `traditional`, or `experimental` in that file. Run:
 
 ```powershell
-uv run --locked python StructuredPromptGenerator.py styles path/to/style-input.json
+uv run --locked python -m src.StructuredPromptGenerator styles path/to/style-input.json
 ```
 
 Schema validation checks the output structure, including item counts and allowed tags. The concepts stage also checks that each returned news ID was supplied. Creative quality, word counts, and adherence to the A/B/C/D writing boundaries require separate evaluation.
