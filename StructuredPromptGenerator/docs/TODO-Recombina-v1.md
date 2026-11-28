@@ -1,0 +1,177 @@
+# Recombina v1: Primo candidates and element exports
+
+Produce the requested 8 + 8 Primo artwork candidates with complete A/B/C/D elements, preserve the generated data together in one JSON file, and export each element type to a line-oriented text file for other programs.
+
+**Approval: Draft, ready for user review.** Requirements clarified below are recorded; approval of this backlog is still required before implementation. The backlog's `v1` name identifies this delivery; the existing Recombina Canvas contracts use schema version `0.2`.
+
+## Evidence and current behavior
+
+- Compared local `main` (`7ae1e14`) with `feature/ABCD-Recombina` (`cf565f6`). No remote fetch was needed for this local comparison.
+- This branch adds `03-element-refinement.system.txt`, `04-publication-text.system.txt`, and the element, publication-text, and published-artwork schemas. It also updates agent commit instructions. The concepts and styles prompts/schemas are unchanged from `main`.
+- `src/generation.py` already supports a concepts call producing exactly eight A/B pairs and a styles call producing exactly two C/D pairs for one originating concept. The current CLI runs one stage at a time; the README describes manually copying a concept into styles input.
+- `src/cli.py` saves each stage's JSON separately in `artifacts/` and prints the same document to stdout. It does not orchestrate a complete batch or export text files.
+- `batch.schema.json` already supports application-assigned concept/style IDs, style-to-concept references, news, and draft/ready status. It permits incomplete counts, so schema validation alone does not establish a complete Primo batch.
+- `generation-job.schema.json` names Primo, Secondo, and Terzo, but does not explain the requested 8 + 8 grouping. The published-artwork schema requires publication text, image-generation metadata, and an image path; those values must not be invented for prompt candidates.
+- The project uses Python >=3.12, uv, jsonschema, pytest, and Ruff. No additional dependency is currently justified. Unit tests use fake completions; the opt-in integration test exercises styles for the first concept only.
+- This plan follows [the existing ICE template](ICE-BACKLOG.md). The `docs/templates/ICE-BACKLOG.md` path in `AGENTS.md` does not exist; correcting that reference is outside this delivery.
+
+## Confirmed methodology and scope
+
+The user has defined Primo and limited this delivery to Primo. The accompanying [Recombina Canvas context](RECOMBINA_CANVAS.md) describes the baseline as eight concepts, two originally associated styles per concept, and sixteen complete Primo descriptions. Both original styles produce Primo candidates; neither is a mutation of the other. These counts match the existing concepts and styles response contracts.
+
+Every candidate has exactly four elements, ordered A, B, C, D:
+
+| Element | Responsibility | Exclude |
+| --- | --- | --- |
+| A: Subject & Composition | Subjects, objects, symbolism, spatial arrangement, framing, visual structure | Palette, lighting, material, emotional tone |
+| B: Tone & Presence | Emotional atmosphere, conceptual attitude, energy, expressive presence | Specific objects, layout, palette, lighting, technique |
+| C: Surface & Paint Handling | Medium, material, texture, mark-making, rendering technique | Subject, composition, emotional narrative, palette, lighting |
+| D: Color & Light | Palette, color relationships, illumination, contrast, tonal values | Subject, layout, emotional narrative, material technique |
+
+A + B form the Concept; C + D form the Style. Keep these boundaries strict with limited natural-language flexibility. Each element must work independently for future recombination. Both traditional and experimental media are valid; C is not restricted to literal painting.
+
+**Primo (0%)** preserves the original Concept and its originally associated Style, with all four elements unchanged. Future percentages count changed element slots relative to reference DNA: one slot is Secondo (25%), two are Terzo (50%). An intact-pair crossover is a distinct lineage operation even when two slots differ. These future operations explain the methodology only; do not implement them, genetic breeding, or fictional artists as prerequisites.
+
+Assemble each complete prompt deterministically from unchanged A/B/C/D prose in that order. Titles, news references, URLs, and compatibility tags remain metadata. Do not use another LLM call to rewrite the assembled prompt. The immediate output is descriptions and assembled prompts for human inspection, without image generation or publication. Refinement and publication-text generation are outside this Primo delivery.
+
+All project files belong inside `StructuredPromptGenerator/`, including documentation, source, tests, and ignored generated artifacts; do not add project files to the monorepo root.
+
+## Confirmed export ordering and artifact grouping
+
+- A and B each contain eight lines, one per concept in concept order. Do not repeat those lines for the second style.
+- C and D each contain sixteen lines. Lines 1–8 contain each concept's first original style in concept order, aligned with A/B lines 1–8. Lines 9–16 contain each concept's second original style in the same concept order.
+- For a one-based concept index `i` (1–8), its first Primo uses A[i], B[i], C[i], D[i]; its second uses A[i], B[i], C[i+8], D[i+8]. Candidate ordering in the combined JSON follows these same two groups of eight.
+- Export each source entry once. Do not remove distinct source entries merely because their generated text happens to match.
+- Group files under `artifacts/` by date and hour. Files saved during the same hour share the same folder; do not create a separate folder per run.
+- Retain timestamps in every filename. Use one shared UTC save timestamp for the combined JSON and its four text exports so consumers can identify the matching set. Layout: `artifacts/YYYY-MM-DD-HH/primo-<timestamp>.json` and `artwork-element-A-<timestamp>.txt` (likewise B/C/D), with the folder date/hour also in UTC. Retain the existing UTC filename format including microseconds and the `Z` suffix.
+- Capture the save timestamp once for the set, so a write crossing an hour boundary cannot split its five related files across folders. Preserve previous files using exclusive creation rather than overwriting.
+
+## CLI workflow and text format for approval
+
+- **Default generation/F5:** Generate the full Primo batch, save the combined JSON, and automatically export all four text files. Export requires no separate invocation or opt-in flag. Update the Visual Studio Debug arguments to select this complete workflow rather than concepts-only generation.
+- **Separate offline export:** Also provide a command accepting an existing combined JSON file. Validate it and write the four text exports without model configuration or LM Studio access. Reuse the same export transformation as automatic generation. Save the new exports under the current UTC date/hour with a fresh shared timestamp; preserve the input JSON and prior outputs. Report the source JSON and saved paths on stderr.
+- **Text format proposed for backlog approval:** Only element text, UTF-8 without a BOM, one physical line per element, embedded line breaks converted to spaces, no labels or blank separator lines, and a final newline. Canonical element text remains unchanged in JSON; normalization applies only to text exports.
+
+## Prioritization
+
+Score each factor from 1 to 10 using the evidence available at triage.
+
+- **Impact** measures contribution to the complete Primo and export workflow: 1 is small, 10 is major.
+- **Confidence** measures evidence supporting impact and effort: 1 is an early hypothesis, 10 is strong evidence.
+- **Ease** measures straightforwardness including effort, risk, and dependencies: 1 is hardest, 10 is easiest.
+
+**ICE = Impact × Confidence × Ease.** Review higher-scoring open items first while respecting dependencies. Scores are provisional until the open decisions are resolved.
+
+| ID | Backlog item | Impact | Confidence | Ease | ICE | Status |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| RC-01 | Confirm Primo and combined JSON contract | 10 | 8 | 7 | 560 | Blocked |
+| RC-02 | Generate complete A/B/C/D Primo candidates | 10 | 8 | 6 | 480 | Blocked |
+| RC-03 | Export A/B/C/D as line-oriented text | 9 | 9 | 8 | 648 | Blocked |
+| RC-04 | Connect the workflow to CLI and artifact saving | 9 | 8 | 7 | 504 | Blocked |
+| RC-05 | Verify the complete workflow and document usage | 8 | 8 | 7 | 448 | Blocked |
+
+Use **Ready** for work that can start, **In progress** for active work, **Blocked** when a dependency prevents progress, **Later** for deferred work, and **Done** only after acceptance criteria have been verified. All items are currently blocked by backlog approval and, where applicable, their implementation dependencies. Suggested dependency order after approval: RC-01, RC-02, RC-03, RC-04, RC-05.
+
+## Backlog items
+
+### RC-01 Confirm Primo and combined JSON contract
+
+Translate the approved Primo definition into an explicit data contract before orchestration is implemented. Prefer the existing batch schema when it fits. Add or change a contract only where needed to represent candidates, their grouping, and provenance. Keep prompt candidates separate from published-artwork records that require image-generation facts.
+
+Dependencies: backlog approval. Primo semantics, baseline counts, grouping, export row policy, UTC clock basis, and automatic plus offline export workflows are confirmed.
+
+**Acceptance criteria**
+
+- [ ] Document the approved meaning of Primo, the exact 8 + 8 grouping, and the rule that maps every candidate to its A/B/C/D sources.
+- [ ] Represent sixteen original pairings from eight concepts and two styles per concept. Each candidate has exactly one A/B/C/D, preserves their original values, and uses a style associated with its own concept. Do not invent a competing schema; surface any required contract extension for review.
+- [ ] Define the single combined JSON document, its stable ordering, application-assigned IDs and relationships, and how consumers locate each candidate's elements without guessing.
+- [ ] Preserve news references, concept metadata, style metadata, element text, tags, and avoid_tags. Do not fabricate publication titles, image paths, seeds, or workflow IDs.
+- [ ] Add a sanitized complete fixture that demonstrates the approved counts and both groups, with an explicit fixture version for later evaluation.
+- [ ] Validate the fixture against the chosen schema and test application-level invariants, including counts, unique IDs, valid references, and the approved grouping rules. Invalid examples fail deterministically.
+- [ ] Read and update the relevant prompt/schema README files together with any contract changes; preserve the separate concepts and styles response contracts unless an approved rule requires a change.
+
+**Completion**  
+Not started. Record the approved decisions, fixture version, verification, and commit here.
+
+### RC-02 Generate complete A/B/C/D Primo candidates
+
+Connect concept generation to style generation using the existing validated model-call function and an explicit injected transport. Keep orchestration separate from CLI, HTTP configuration, and file writing. Reuse the originating A/B unchanged when attaching its C/D styles according to RC-01.
+
+Dependencies: RC-01. The confirmed baseline uses one concepts call followed by eight styles calls. Start with sequential calls; concurrency, retries, and resume support need demonstrated benefit and are not required by this draft.
+
+**Acceptance criteria**
+
+- [ ] Write and run failing offline tests first for the approved orchestration behavior, then implement the smallest passing change.
+- [ ] A valid news input produces the approved two groups of eight complete candidates, with exact source relationships and deterministic ordering verified using distinguishable fake responses.
+- [ ] Every styles request receives its intended originating concept, preserves that concept's A/B, and uses the existing C/D system prompt and response schema.
+- [ ] Assemble each prompt deterministically from A, B, C, and D in that order without modifying their text. Keep metadata out of the prompt and test exact assembly without a model. No extra LLM rewrite call is made.
+- [ ] Keep model choice explicit and reasoning mode configurable per call, as described in the methodology context. Document defaults and test setting propagation with a fake transport; do not hard-code a particular model as a prerequisite.
+- [ ] Assign IDs in application code and validate the complete result against RC-01, including news grounding and cross-references.
+- [ ] Reject invalid news before any model call. A failed or invalid style response reports failure and never returns an incomplete batch as successful.
+- [ ] Existing standalone concepts and styles behavior remains covered by passing tests. Any approved style-direction behavior is passed explicitly and tested.
+
+**Completion**  
+Not started. Record test results and implementation commit here.
+
+### RC-03 Export A/B/C/D as line-oriented text
+
+Transform validated combined JSON into four timestamped text files with the base names `artwork-element-A`, `artwork-element-B`, `artwork-element-C`, and `artwork-element-D`. The export transformation must be usable without LM Studio. Keep formatting separate from model calls and artifact-directory decisions.
+
+Dependencies: RC-01 and approval of the proposed text format. The export-row decision is confirmed. RC-02 is not needed to develop this item against the sanitized fixture.
+
+**Acceptance criteria**
+
+- [ ] Write and run failing tests first for the approved row counts, ordering, and text format.
+- [ ] Produce four text exports using the timestamped naming convention, with exactly eight lines each for A/B and sixteen each for C/D.
+- [ ] Verify C/D lines 1–8 align with A/B lines 1–8 for the first styles, and C/D lines 9–16 align with those same A/B lines for the second styles. Reconstruct and verify all sixteen original Primos using the documented index rule.
+- [ ] Each exported element occupies exactly one physical line. Test embedded LF, CRLF, and CR plus non-ASCII text against the approved normalization/encoding rules.
+- [ ] Verify row-to-source mapping with distinct A/B/C/D fixture values. Preserve repeated text when it represents separate entries under the approved policy; do not silently deduplicate.
+- [ ] Validate the input before export and fail clearly for missing or invalid elements and references. Do not silently skip malformed entries or produce misleading row alignment.
+- [ ] Test final-newline and blank-line behavior explicitly. Export does not change the source JSON or lose its tags and provenance.
+
+**Completion**  
+Not started. Record line-count, content, encoding checks, and implementation commit here.
+
+### RC-04 Connect the workflow to CLI and artifact saving
+
+Expose the approved full workflow through the existing CLI and save the combined JSON together with its four exports. Reuse current model/environment configuration and error conventions. Resolve run isolation and failure behavior without introducing a storage framework.
+
+Dependencies: RC-02, RC-03, and backlog approval. Files share UTC date/hour directories under ignored `artifacts/`, with timestamps distinguishing each saved set.
+
+**Acceptance criteria**
+
+- [ ] Add failing CLI tests using fake model responses and temporary output directories before implementing new behavior.
+- [ ] The generation command accepts news input and existing model connection settings, runs the complete workflow, and saves one combined JSON document and the four text exports automatically in the approved layout, without requiring a separate export invocation or flag.
+- [ ] Use the approved clock basis for date/hour directories and timestamped filenames. One save timestamp determines all five filenames and their shared folder. Test two saves within an hour, saves in different hours, and a set whose writes cross an hour boundary.
+- [ ] Preserve prior runs. Test destination collisions and file-write failures; errors return a nonzero exit code and do not present incomplete output as a successful completed run.
+- [ ] Keep stdout machine-readable for the combined JSON and report saved paths/errors on stderr, consistently with the existing CLI.
+- [ ] Expose complete descriptions and deterministically assembled prompts for human inspection; do not invoke ComfyUI, render images, or publish automatically.
+- [ ] Provide an offline export command for an existing combined JSON file. It neither requires model configuration nor contacts LM Studio, and rejects invalid input before creating exports. Test with model environment variables absent and a transport that fails if called.
+- [ ] Offline export creates four files using a fresh shared UTC timestamp and the current hour folder, leaves the source JSON unchanged, and reports its source and output paths. Test repeated exports and preservation of previous files.
+- [ ] Update `StructuredPromptGenerator.pyproj` Debug arguments so F5 runs full Primo generation with automatic text export using the existing synthetic news fixture. Document the arguments and verify their CLI behavior with fake completions; record the manual Visual Studio smoke check.
+- [ ] Keep generated results under ignored artifact storage. No generated private input or model output is committed.
+
+**Completion**  
+Not started. Record CLI/file-failure verification and implementation commit here.
+
+### RC-05 Verify the complete workflow and document usage
+
+Close the delivery with complete offline regression coverage, an opt-in live check, and reproducible quality evaluation. Schema success establishes structure; creative quality and separation of A/B/C/D responsibilities need their own review. Implementation tests belong with RC-01 through RC-04 rather than being postponed to this item.
+
+Dependencies: RC-01 through RC-04. Any live run requires an explicitly configured local model. A pending required live or quality check keeps this item In progress.
+
+**Acceptance criteria**
+
+- [ ] An offline end-to-end test exercises the real orchestration, validation, and exports with a fake transport, verifying all candidates, source mappings, and files rather than only their existence.
+- [ ] Extend opt-in LM Studio coverage to the complete approved workflow. Default tests still run without a model, server, or network.
+- [ ] Evaluate C/D output against the current standalone styles workflow using the same versioned sanitized input and recorded model ID, available model configuration, system prompt/schema revisions, temperature, token budget, and reasoning setting. Keep generated evaluation output in ignored artifact storage.
+- [ ] Record structural completion rate and a documented review rubric for word-count compliance, A/B/C/D boundary adherence, style differentiation, and concept compatibility. Record the baseline and full-workflow results separately; do not claim a quality improvement from schema checks alone.
+- [ ] Update the project root README with the approved Primo definition, full generation command, automatic F5 export, JSON structure, UTC file layout, row counts/order, text normalization, failure behavior, and separate offline export command. Document actual verified commands and limitations.
+- [ ] Run `uv run --locked ruff check .`, `uv run --locked ruff format --check .`, and the full default suite with `uv run --locked pytest`. Record any live checks that cannot run and leave their criteria unchecked.
+
+**Completion**  
+Not started. Record verification results, evaluation metadata, limitations, and implementation commit here.
+
+## Outside this delivery
+
+Element refinement, publication-text generation, publication records, image rendering, Secondo/Terzo mutation, intact-pair crossover, genetic breeding, fictional artists, compatibility ranking, UI/gallery work, parallel model calls, and resume/retry mechanisms are not scheduled. Future recombination must distinguish intact-pair operations from individual-element changes in lineage metadata, but implementing that machinery is not a prerequisite for Primo.
