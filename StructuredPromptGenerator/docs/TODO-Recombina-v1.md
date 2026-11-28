@@ -140,19 +140,19 @@ Dependencies: RC-02, RC-03, and backlog approval. Files share UTC date/hour dire
 
 **Acceptance criteria**
 
-- [ ] Add failing CLI tests using fake model responses and temporary output directories before implementing new behavior.
-- [ ] The generation command accepts news input and existing model connection settings, runs the complete workflow, and saves one combined JSON document and the four text exports automatically in the approved layout, without requiring a separate export invocation or flag.
-- [ ] Use the approved clock basis for date/hour directories and timestamped filenames. One save timestamp determines all five filenames and their shared folder. Test two saves within an hour, saves in different hours, and a set whose writes cross an hour boundary.
-- [ ] Preserve prior runs. Test destination collisions and file-write failures; errors return a nonzero exit code and do not present incomplete output as a successful completed run.
-- [ ] Keep stdout machine-readable for the combined JSON and report saved paths/errors on stderr, consistently with the existing CLI.
-- [ ] Expose complete descriptions and deterministically assembled prompts for human inspection; do not invoke ComfyUI, render images, or publish automatically.
-- [ ] Provide an offline export command for an existing combined JSON file. It neither requires model configuration nor contacts LM Studio, and rejects invalid input before creating exports. Test with model environment variables absent and a transport that fails if called.
-- [ ] Offline export creates four files using a fresh shared UTC timestamp and the current hour folder, leaves the source JSON unchanged, and reports its source and output paths. Test repeated exports and preservation of previous files.
+- [x] Add failing CLI tests using fake model responses and temporary output directories before implementing new behavior.
+- [x] The generation command accepts news input and existing model connection settings, runs the complete workflow, and saves one combined JSON document and the four text exports automatically in the approved layout, without requiring a separate export invocation or flag.
+- [x] Use the approved clock basis for date/hour directories and timestamped filenames. One save timestamp determines all five filenames and their shared folder. Test two saves within an hour, saves in different hours, and a set whose writes cross an hour boundary.
+- [x] Preserve prior runs. Test destination collisions and file-write failures; errors return a nonzero exit code and do not present incomplete output as a successful completed run.
+- [x] Keep stdout machine-readable for the combined JSON and report saved paths/errors on stderr, consistently with the existing CLI.
+- [x] Expose complete descriptions and deterministically assembled prompts for human inspection; do not invoke ComfyUI, render images, or publish automatically.
+- [x] Provide an offline export command for an existing combined JSON file. It neither requires model configuration nor contacts LM Studio, and rejects invalid input before creating exports. Test with model environment variables absent and a transport that fails if called.
+- [x] Offline export creates four files using a fresh shared UTC timestamp and the current hour folder, leaves the source JSON unchanged, and reports its source and output paths. Test repeated exports and preservation of previous files.
 - [ ] Update `StructuredPromptGenerator.pyproj` Debug arguments so F5 runs full Primo generation with automatic text export using the existing synthetic news fixture. Document the arguments and verify their CLI behavior with fake completions; record the manual Visual Studio smoke check.
-- [ ] Keep generated results under ignored artifact storage. No generated private input or model output is committed.
+- [x] Keep generated results under ignored artifact storage. No generated private input or model output is committed.
 
 **Completion**  
-Not started. Record CLI/file-failure verification and implementation commit here.
+Implemented and verified with 12 CLI/storage tests after the initial failing test run: real nine-call CLI path, actual F5 project arguments with fake completions, automatic and repeated offline exports, UTF-8 bytes, UTC grouping, shared timestamps, collisions, and cleanup. Manual F5 in Visual Studio with LM Studio has not run; the combined F5/manual-smoke criterion remains pending and this item stays In progress. Commit: RC-04.
 
 ### RC-05 Verify the complete workflow and document usage
 

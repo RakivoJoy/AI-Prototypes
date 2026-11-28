@@ -4,28 +4,45 @@ import argparse
 import json
 import os
 import sys
-from datetime import UTC, datetime
 from functools import partial
 from pathlib import Path
 
+from src.artifacts import save_artifacts
 from src.generation import PROMPTS, ROOT, GenerationError, generate
 from src.lm_studio import request_completion
+from src.primo import generate_primo
 
 ARTIFACTS_DIR = ROOT / "artifacts"
 
 
 def main() -> int:
-    """Save timestamped JSON and write the same document to stdout."""
+    """Generate JSON and automatic Primo exports, or export saved JSON offline."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("task", choices=PROMPTS)
+    parser.add_argument("task", choices=[*PROMPTS, "primo", "export"])
     parser.add_argument("input", type=Path, help="JSON file containing the seed input")
     parser.add_argument("--model", default=os.environ.get("LM_STUDIO_MODEL"))
+    parser.add_argument(
+        "--concept-reasoning",
+        default="none",
+        help="LM Studio reasoning effort for concepts",
+    )
+    parser.add_argument(
+        "--style-reasoning",
+        default="none",
+        help="LM Studio reasoning effort for styles",
+    )
+    parser.add_argument(
+        "--style-direction",
+        default="balanced",
+        choices=["balanced", "traditional", "experimental"],
+        help="Style preference for the full Primo workflow",
+    )
     parser.add_argument(
         "--base-url",
         default=os.environ.get("LM_STUDIO_BASE_URL", "http://127.0.0.1:1234/v1"),
     )
     args = parser.parse_args()
-    if not args.model:
+    if args.task != "export" and not args.model:
         parser.error("provide --model or set LM_STUDIO_MODEL")
 
     # Accept the optional UTF-8 byte order mark emitted by some Windows editors.
@@ -42,20 +59,37 @@ def main() -> int:
         token=os.environ.get("LM_STUDIO_API_TOKEN"),
     )
     try:
-        output = generate(args.task, seed, model=args.model, send=send)
-        document = json.dumps(output, indent=2)
-        ARTIFACTS_DIR.mkdir(parents=True, exist_ok=True)
-        # UTC sorts consistently across time zones. Exclusive creation protects prior runs.
-        timestamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%S%fZ")
-        destination = ARTIFACTS_DIR / f"{args.task}-{timestamp}.json"
-        with destination.open("x", encoding="utf-8") as artifact:
-            artifact.write(document + "\n")
-    except (GenerationError, OSError) as error:
+        if args.task == "export":
+            output = seed
+        elif args.task == "primo":
+            output = generate_primo(
+                seed,
+                model=args.model,
+                send=send,
+                concept_reasoning=args.concept_reasoning,
+                style_reasoning=args.style_reasoning,
+                style_direction=args.style_direction,
+            )
+        else:
+            reasoning = (
+                args.concept_reasoning
+                if args.task == "concepts"
+                else args.style_reasoning
+            )
+            output = generate(
+                args.task, seed, model=args.model, send=send, reasoning_effort=reasoning
+            )
+        paths = save_artifacts(output, task=args.task, root=ARTIFACTS_DIR)
+    except (GenerationError, OSError, UnicodeError) as error:
         print(error, file=sys.stderr)
         return 1
     # Keep stdout usable as JSON input to the next tool. Errors go to stderr.
-    print(f"Saved {destination}", file=sys.stderr)
-    print(document)
+    if args.task == "export":
+        print(f"Exported from {args.input}", file=sys.stderr)
+    for path in paths:
+        print(f"Saved {path}", file=sys.stderr)
+    if args.task != "export":
+        print(json.dumps(output, indent=2, ensure_ascii=False))
     return 0
 
 

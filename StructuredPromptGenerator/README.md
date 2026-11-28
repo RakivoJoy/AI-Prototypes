@@ -23,11 +23,27 @@ Start the LM Studio local server and load a model that supports structured outpu
 
 ## Run from Visual Studio
 
-After `uv sync --locked`, open the Python project in Visual Studio, select the **Debug** configuration, and press **F5** with LM Studio running. The project launches the concepts stage with the synthetic news fixture and `qwen3.5-4b-instruct`, using the project's `.venv` interpreter. Each successful run saves a new timestamped JSON file in `artifacts/`.
+After `uv sync --locked`, open the Python project in Visual Studio, select the **Debug** configuration, and press **F5** with LM Studio running. The project launches the complete Primo workflow with the synthetic news fixture and `qwen3.5-4b-instruct`, using the project's `.venv` interpreter. One concepts call and eight styles calls produce sixteen Primo candidates. Every successful run automatically saves the combined JSON and four text exports under `artifacts/YYYY-MM-DD-HH/` (UTC), with a shared timestamp in their filenames.
 
 To try another model or input, change **Project Properties → Debug → Script Arguments**. You can remove `--model` from those arguments if you provide `LM_STUDIO_MODEL` in the debug environment. Use a model served by an endpoint that supports JSON Schema structured output.
 
 ## Generate JSON from the terminal
+
+Generate all sixteen original Primo descriptions and their text exports:
+
+```powershell
+uv run --locked python -m src.cli primo tests/fixtures/concepts-input.json --model qwen3.5-4b-instruct
+```
+
+Export the four text files again from a saved Primo JSON, without LM Studio or model configuration:
+
+```powershell
+uv run --locked python -m src.cli export artifacts/2026-11-28-12/primo-20261128T120000000000Z.json
+```
+
+Replace the example path with your saved file. Offline export preserves that JSON and saves a fresh set of text files under the current UTC hour. Both workflows use the same export logic. A/B each have eight concept lines; C/D each have sixteen style lines. C/D lines 1–8 align with A/B lines 1–8, and C/D lines 9–16 align with those same A/B lines for the second styles. Files contain UTF-8 text without a BOM, one element per line, with embedded line breaks converted to spaces and a final newline.
+
+The existing standalone stages remain available.
 
 Try the concepts stage with the synthetic news fixture:
 
@@ -36,7 +52,7 @@ $env:LM_STUDIO_MODEL = 'qwen3.5-4b-instruct'
 uv run --locked python -m src.cli concepts tests/fixtures/concepts-input.json
 ```
 
-The script saves each successful result under `artifacts/` with a UTC timestamp in the filename. It reports the saved path on stderr and writes the same JSON to stdout. To request styles, copy one object from the returned `concepts` array into the `concept` field of a new JSON file. You can also set `style_direction` to `balanced`, `traditional`, or `experimental` in that file. Run:
+The script saves each successful result under `artifacts/YYYY-MM-DD-HH/` with a UTC timestamp in the filename. It reports saved paths on stderr and writes generated JSON to stdout; offline export writes only path diagnostics to stderr. To request styles, copy one object from the returned `concepts` array into the `concept` field of a new JSON file. You can also set `style_direction` to `balanced`, `traditional`, or `experimental` in that file. Run:
 
 ```powershell
 uv run --locked python -m src.cli styles path/to/style-input.json

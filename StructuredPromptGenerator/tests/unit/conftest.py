@@ -2,10 +2,19 @@
 
 import copy
 import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import pytest
 
 from src.generation import ROOT
+
+
+@pytest.fixture
+def scratch_path():
+    # Give IDE and shell runs independent, writable temporary directories.
+    with TemporaryDirectory(prefix="structured-prompt-test-") as directory:
+        yield Path(directory)
 
 
 @pytest.fixture

@@ -2,20 +2,15 @@
 
 import json
 import re
+import shlex
 import sys
-from pathlib import Path
-from tempfile import TemporaryDirectory
+import xml.etree.ElementTree as ET
 
 import pytest
 
 from src import cli
-
-
-@pytest.fixture
-def scratch_path():
-    # Give each run its own directory so IDE and shell runs can use different identities.
-    with TemporaryDirectory(prefix="structured-prompt-test-") as directory:
-        yield Path(directory)
+from src.generation import ROOT
+from src.primo import assemble_prompt
 
 
 def test_cli_saves_timestamped_json(scratch_path, monkeypatch, capsys):
@@ -30,9 +25,164 @@ def test_cli_saves_timestamped_json(scratch_path, monkeypatch, capsys):
 
     assert cli.main() == 0
 
-    [saved] = (scratch_path / "artifacts").glob("*.json")
+    [saved] = (scratch_path / "artifacts").glob("*/*.json")
     assert re.fullmatch(r"concepts-\d{8}T\d{12}Z\.json", saved.name)
     assert json.loads(saved.read_text(encoding="utf-8")) == output
     captured = capsys.readouterr()
     assert json.loads(captured.out) == output
     assert str(saved) in captured.err
+
+
+def test_primo_command_saves_complete_json_and_automatic_exports(
+    scratch_path, monkeypatch, capsys, primo_document, fake_studio
+):
+    send, requests = fake_studio
+    seed = scratch_path / "seed.json"
+    seed.write_text(
+        json.dumps({"news": primo_document["batch"]["news"]}), encoding="utf-8"
+    )
+    monkeypatch.setattr(cli, "ARTIFACTS_DIR", scratch_path / "artifacts")
+    monkeypatch.setattr(
+        cli, "request_completion", lambda payload, **kwargs: send(payload)
+    )
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "generator",
+            "primo",
+            str(seed),
+            "--model",
+            "fake",
+            "--concept-reasoning",
+            "low",
+            "--style-reasoning",
+            "medium",
+        ],
+    )
+
+    assert cli.main() == 0
+
+    [saved] = (scratch_path / "artifacts").glob("*/primo-*.json")
+    assert re.fullmatch(r"\d{4}-\d{2}-\d{2}-\d{2}", saved.parent.name)
+    timestamp = saved.stem.removeprefix("primo-")
+    output = json.loads(saved.read_text("utf-8"))
+    assert json.loads(capsys.readouterr().out) == output
+    assert len(requests) == 9
+    assert requests[0]["reasoning_effort"] == "low"
+    assert all(r["reasoning_effort"] == "medium" for r in requests[1:])
+    lines = {}
+    for letter, count in zip("ABCD", (8, 8, 16, 16)):
+        path = saved.parent / f"artwork-element-{letter}-{timestamp}.txt"
+        raw = path.read_bytes()
+        assert not raw.startswith(b"\xef\xbb\xbf")
+        assert raw.endswith(b"\n") and b"\r" not in raw
+        lines[letter] = raw.decode("utf-8").splitlines()
+        assert len(lines[letter]) == count
+    for index, candidate in enumerate(output["primos"]):
+        assert candidate["prompt"] == " ".join(
+            [
+                lines["A"][index % 8],
+                lines["B"][index % 8],
+                lines["C"][index],
+                lines["D"][index],
+            ]
+        )
+
+
+def test_offline_export_needs_no_model_and_preserves_source(
+    scratch_path, monkeypatch, capsys, primo_document
+):
+    batch = primo_document["batch"]
+    batch["concepts"][0]["A"]["text"] = "Ångström 水"
+    for index in (0, 8):
+        primo_document["primos"][index]["prompt"] = assemble_prompt(
+            batch["concepts"][0], batch["styles"][index]
+        )
+    source = scratch_path / "existing.json"
+    source.write_text(json.dumps(primo_document), encoding="utf-8")
+    original = source.read_bytes()
+    monkeypatch.delenv("LM_STUDIO_MODEL", raising=False)
+    monkeypatch.setattr(cli, "ARTIFACTS_DIR", scratch_path / "artifacts")
+    monkeypatch.setattr(
+        cli, "request_completion", lambda *a, **kw: pytest.fail("model called")
+    )
+    monkeypatch.setattr(sys, "argv", ["generator", "export", str(source)])
+
+    assert cli.main() == 0
+    assert cli.main() == 0
+
+    assert source.read_bytes() == original
+    assert len(list((scratch_path / "artifacts").glob("*/*.txt"))) == 8
+    assert not list((scratch_path / "artifacts").glob("*/*.json"))
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    assert str(source) in captured.err
+    assert all(
+        path.read_bytes().startswith("Ångström 水\n".encode())
+        for path in (scratch_path / "artifacts").glob("*/artwork-element-A-*.txt")
+    )
+
+
+def test_invalid_offline_json_creates_no_artifacts(scratch_path, monkeypatch, capsys):
+    source = scratch_path / "bad.json"
+    source.write_text("{}", encoding="utf-8")
+    monkeypatch.setattr(cli, "ARTIFACTS_DIR", scratch_path / "artifacts")
+    monkeypatch.setattr(sys, "argv", ["generator", "export", str(source)])
+
+    assert cli.main() == 1
+
+    assert not (scratch_path / "artifacts").exists()
+    assert capsys.readouterr().out == ""
+
+
+def test_f5_arguments_run_full_generation_with_exports(
+    scratch_path, monkeypatch, fake_studio
+):
+    project = ET.parse(ROOT / "StructuredPromptGenerator.pyproj")
+    arguments = project.find(".//{*}CommandLineArguments").text
+    argv = shlex.split(arguments)
+    argv[1] = str(ROOT / argv[1])
+    send, requests = fake_studio
+    monkeypatch.setattr(cli, "ARTIFACTS_DIR", scratch_path / "artifacts")
+    monkeypatch.setattr(
+        cli, "request_completion", lambda request, **kwargs: send(request)
+    )
+    monkeypatch.setattr(sys, "argv", ["generator", *argv])
+
+    assert cli.main() == 0
+
+    assert len(requests) == 9
+    assert len(list((scratch_path / "artifacts").glob("*/*.json"))) == 1
+    assert len(list((scratch_path / "artifacts").glob("*/*.txt"))) == 4
+
+
+@pytest.mark.parametrize("failure", ["generation", "saving"])
+def test_cli_failure_reports_error_without_success_output(
+    scratch_path, monkeypatch, capsys, primo_document, failure
+):
+    from src.generation import GenerationError
+
+    seed = scratch_path / "seed.json"
+    seed.write_text("{}", encoding="utf-8")
+    monkeypatch.setattr(
+        sys, "argv", ["generator", "primo", str(seed), "--model", "fake"]
+    )
+    monkeypatch.setattr(cli, "ARTIFACTS_DIR", scratch_path / "artifacts")
+
+    def fail(*args, **kwargs):
+        if failure == "generation":
+            raise GenerationError("simulated model failure")
+        raise OSError("simulated write failure")
+
+    if failure == "generation":
+        monkeypatch.setattr(cli, "generate_primo", fail)
+    else:
+        monkeypatch.setattr(cli, "generate_primo", lambda *a, **kw: primo_document)
+        monkeypatch.setattr(cli, "save_artifacts", fail)
+
+    assert cli.main() == 1
+
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    assert "simulated" in captured.err and "Saved" not in captured.err
