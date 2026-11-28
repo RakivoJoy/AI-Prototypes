@@ -4,6 +4,7 @@ import argparse
 import json
 import os
 import sys
+import tomllib
 from collections.abc import Callable
 from datetime import UTC, datetime
 from functools import partial
@@ -11,11 +12,99 @@ from pathlib import Path
 from time import perf_counter
 
 from src.artifacts import save_artifacts
-from src.generation import PROMPTS, ROOT, GenerationError, JsonObject, generate
-from src.lm_studio import loaded_model_ids, request_completion
+from src.generation import (
+    PROMPTS,
+    ROOT,
+    GenerationError,
+    JsonObject,
+    ModelFailure,
+    generate,
+    validate_seed,
+)
+from src.lm_studio import load_model, loaded_model_ids, request_completion
 from src.primo import generate_primo
 
 ARTIFACTS_DIR = ROOT / "artifacts"
+CONFIG_PATH = ROOT / "config.toml"
+
+
+def _fallback_model() -> str:
+    try:
+        with CONFIG_PATH.open("rb") as config:
+            settings = tomllib.load(config)
+    except (OSError, UnicodeError, tomllib.TOMLDecodeError) as error:
+        raise GenerationError(
+            f"Could not read fallback configuration at {CONFIG_PATH}"
+        ) from error
+    server = settings.get("lm_studio")
+    model = server.get("fallback_model") if isinstance(server, dict) else None
+    if not isinstance(model, str) or not model.strip():
+        raise GenerationError(f"Set lm_studio.fallback_model in {CONFIG_PATH}")
+    return model.strip()
+
+
+def _generate_with_fallback(
+    args: argparse.Namespace,
+    seed: JsonObject,
+    calls: list[JsonObject],
+    connection: dict[str, str | None],
+) -> tuple[JsonObject, str, JsonObject | None]:
+    transport = partial(request_completion, **connection)
+    send = partial(_record_completion, send=transport, calls=calls)
+    task = "concepts" if args.task == "primo" else args.task
+    reasoning = args.concept_reasoning if task == "concepts" else args.style_reasoning
+    if not reasoning.strip() or (
+        args.task == "primo" and not args.style_reasoning.strip()
+    ):
+        raise GenerationError("Reasoning effort must not be blank")
+    if args.task == "primo":
+        run = partial(
+            generate_primo,
+            seed,
+            send=send,
+            concept_reasoning=args.concept_reasoning,
+            style_reasoning=args.style_reasoning,
+            style_direction=args.style_direction,
+        )
+    else:
+        run = partial(generate, task, seed, send=send, reasoning_effort=reasoning)
+    models = loaded_model_ids(**connection)
+    if args.model is not None:
+        if args.model not in models:
+            raise GenerationError(
+                "Requested model is not loaded in LM Studio. Load it there first."
+            )
+        return run(model=args.model), args.model, None
+    if len(models) > 1:
+        raise GenerationError(
+            "Multiple language models are loaded. Pass --model with a loaded ID: "
+            + ", ".join(models)
+        )
+    previous_model = models[0] if models else None
+    if previous_model is not None:
+        try:
+            return run(model=previous_model), previous_model, None
+        except ModelFailure as error:
+            print(f"Generation with {previous_model} failed: {error}", file=sys.stderr)
+    else:
+        # Check the input before requesting a model load for an empty server.
+        validate_seed(task, seed)
+    configured_model = _fallback_model()
+    print(
+        f"Starting generation with fallback model {configured_model}", file=sys.stderr
+    )
+    model = (
+        configured_model
+        if configured_model in models
+        else load_model(configured_model, **connection)
+    )
+    calls.clear()
+    output = run(model=model)
+    return (
+        output,
+        model,
+        {"previous_model": previous_model, "configured_model": configured_model},
+    )
 
 
 def _record_completion(
@@ -91,61 +180,21 @@ def main() -> int:
         print(f"Could not read a UTF-8 JSON file at {args.input}", file=sys.stderr)
         return 1
 
-    # Bind connection settings here so generation can accept a fake transport in tests.
     connection = {
         "base_url": args.base_url,
         "token": os.environ.get("LM_STUDIO_API_TOKEN"),
     }
-    transport = partial(
-        request_completion,
-        **connection,
-    )
     calls: list[JsonObject] = []
-    send = partial(_record_completion, send=transport, calls=calls)
     try:
         metadata = None
-        if args.task != "export":
-            models = loaded_model_ids(**connection)
-            model = args.model
-            if model is not None:
-                if model not in models:
-                    raise GenerationError(
-                        "Requested model is not loaded in LM Studio. Load it there first."
-                    )
-            elif not models:
-                raise GenerationError(
-                    "No language model is loaded. Load one in LM Studio."
-                )
-            elif len(models) > 1:
-                raise GenerationError(
-                    "Multiple language models are loaded. Pass --model with a loaded ID: "
-                    + ", ".join(models)
-                )
-            else:
-                model = models[0]
-            started_at = datetime.now(UTC)
-            started = perf_counter()
         if args.task == "export":
             output = seed
-        elif args.task == "primo":
-            output = generate_primo(
-                seed,
-                model=model,
-                send=send,
-                concept_reasoning=args.concept_reasoning,
-                style_reasoning=args.style_reasoning,
-                style_direction=args.style_direction,
-            )
         else:
-            reasoning = (
-                args.concept_reasoning
-                if args.task == "concepts"
-                else args.style_reasoning
+            started_at = datetime.now(UTC)
+            started = perf_counter()
+            output, model, fallback = _generate_with_fallback(
+                args, seed, calls, connection
             )
-            output = generate(
-                args.task, seed, model=model, send=send, reasoning_effort=reasoning
-            )
-        if args.task != "export":
             completion_tokens = [
                 call["usage"]["completion_tokens"]
                 for call in calls
@@ -164,6 +213,8 @@ def main() -> int:
                 ),
                 "calls": calls,
             }
+            if fallback is not None:
+                metadata["fallback"] = fallback
             if args.task == "primo":
                 output = {**output, "metadata": metadata}
         paths = save_artifacts(

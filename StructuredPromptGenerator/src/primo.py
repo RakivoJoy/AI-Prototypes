@@ -49,9 +49,7 @@ def generate_primo(
                 reasoning_effort=style_reasoning,
             )["styles"]
         except GenerationError as error:
-            raise GenerationError(
-                f"Styles for concept {index} failed: {error}"
-            ) from None
+            raise type(error)(f"Styles for concept {index} failed: {error}") from None
         style_pairs.append(
             [
                 {"id": f"style-{index}-{slot}", "concept_id": concept_id, **style}

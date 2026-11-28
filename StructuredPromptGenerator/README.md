@@ -23,7 +23,14 @@ uv sync --locked
 
 Start the local server in LM Studio 0.4.0 or later and load a model that supports structured output. The script defaults to `http://127.0.0.1:1234/v1`. Set `LM_STUDIO_BASE_URL` (or pass `--base-url`) if you use a different local address. Set `LM_STUDIO_API_TOKEN` in the environment if server authentication is enabled.
 
-F5 and the CLI select the only loaded language model before starting generation. If no language model is loaded, load one in LM Studio. If multiple language model instances are loaded, pass `--model` with the loaded instance ID listed in the error. `LM_STUDIO_MODEL` is only used to opt into the integration tests. The app discovers loaded instances through the [native LM Studio model list](https://lmstudio.ai/docs/developer/rest/list). For server-side enforcement if a model is unloaded during a run, turn off **Just in Time Model Loading** in [LM Studio server settings](https://lmstudio.ai/docs/developer/core/server/settings).
+F5 and the CLI try the only loaded language model first. With no `--model`, the app starts with the fallback if no language model is loaded, or restarts generation once with the fallback if a completion request fails or produces unusable output during the initial run. A Primo retry starts from concepts so every candidate comes from a single model. Set the fallback to an installed model key in the project-root [config.toml](config.toml):
+
+```toml
+[lm_studio]
+fallback_model = "qwen3.5-4b-instruct"
+```
+
+The app checks loaded instances through the [native model list](https://lmstudio.ai/docs/developer/rest/list) and loads the fallback through the [model load endpoint](https://lmstudio.ai/docs/developer/rest/load) when needed. An unavailable or unauthenticated server, invalid input, and ambiguous selection are reported as errors. If several language model instances are loaded, pass `--model` with the instance ID listed in the error. An explicit model must already be loaded and disables fallback. `LM_STUDIO_MODEL` is only used to opt into the integration tests. When a fallback succeeds, generation metadata identifies the original and configured fallback models. Its call and token counts describe the successful attempt, and its elapsed time includes both attempts.
 
 ## Run from Visual Studio
 

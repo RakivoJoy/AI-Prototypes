@@ -226,7 +226,6 @@ def test_f5_arguments_run_full_generation_with_exports(
 @pytest.mark.parametrize(
     ("loaded", "args", "error"),
     [
-        ([], [], "No language model is loaded"),
         (["gemma", "qwen"], [], "Multiple language models are loaded"),
         (["gemma"], ["--model", "qwen"], "Requested model is not loaded"),
     ],
@@ -244,6 +243,77 @@ def test_cli_rejects_model_selection_before_inference(
 
     assert cli.main() == 1
     assert error in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("loaded", [[], ["gemma"]])
+def test_automatic_fallback_restarts_with_configured_model(
+    scratch_path, monkeypatch, capsys, fake_studio, loaded
+):
+    config = scratch_path / "config.toml"
+    config.write_text(
+        '[lm_studio]\nfallback_model = "custom-fallback"\n', encoding="utf-8"
+    )
+    monkeypatch.setattr(cli, "CONFIG_PATH", config)
+    monkeypatch.setattr(cli, "ARTIFACTS_DIR", scratch_path / "artifacts")
+    monkeypatch.setattr(cli, "loaded_model_ids", lambda **kwargs: loaded)
+    loads = []
+    requests = []
+    send, _ = fake_studio
+
+    def load(model, **kwargs):
+        loads.append(model)
+        return "fallback-instance"
+
+    def complete(payload, **kwargs):
+        model = payload["model"]
+        stage = payload["response_format"]["json_schema"]["name"]
+        requests.append((model, stage))
+        if (model, stage) == ("gemma", "styles"):
+            return {
+                "choices": [{"finish_reason": "stop", "message": {"content": "{}"}}]
+            }
+        return send(payload)
+
+    monkeypatch.setattr(cli, "load_model", load)
+    monkeypatch.setattr(cli, "request_completion", complete)
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        ["generator", "primo", str(ROOT / "tests/fixtures/concepts-input.json")],
+    )
+
+    assert cli.main() == 0
+
+    assert loads == ["custom-fallback"]
+    previous = [("gemma", "concepts"), ("gemma", "styles")] if loaded else []
+    assert (
+        requests
+        == previous
+        + [("fallback-instance", "concepts")]
+        + [("fallback-instance", "styles")] * 8
+    )
+    metadata = json.loads(capsys.readouterr().out)["metadata"]
+    assert metadata["requested_model"] == "fallback-instance"
+    assert len(metadata["calls"]) == 9
+    assert metadata["fallback"]["previous_model"] == (loaded[0] if loaded else None)
+
+
+@pytest.mark.parametrize("explicit", [False, True])
+def test_bad_input_or_explicit_choice_does_not_load_fallback(
+    scratch_path, monkeypatch, explicit
+):
+    source = scratch_path / "bad.json"
+    source.write_text("{}", encoding="utf-8")
+    args = ["--model", "gemma"] if explicit else []
+    seed = ROOT / "tests/fixtures/concepts-input.json" if explicit else source
+    monkeypatch.setattr(sys, "argv", ["generator", "concepts", str(seed), *args])
+    monkeypatch.setattr(
+        cli, "loaded_model_ids", lambda **kwargs: ["gemma"] if explicit else []
+    )
+    monkeypatch.setattr(cli, "load_model", lambda *a, **kw: pytest.fail("model loaded"))
+    monkeypatch.setattr(cli, "request_completion", lambda *a, **kw: {})
+
+    assert cli.main() == 1
 
 
 @pytest.mark.usefixtures("loaded_fake_model")

@@ -17,6 +17,7 @@ Your responsibilities:
 
 
 ## General Code Practices
+- Keep user-editable application settings in configuration files. Read and validate them from code without hardcoding their values in source or IDE launch arguments. Keep credentials in environment variables or a secret store.
 - Avoid duplicated code when a meaningful abstraction exists.
 - Keep functions and classes focused.
 - Avoid unnecessary abstraction.

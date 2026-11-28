@@ -71,6 +71,7 @@ Score each factor from 1 to 10 using the evidence available at triage.
 | RC-05 | Verify the complete workflow and document usage | 8 | 8 | 7 | 448 | In progress |
 | RC-06 | Record model settings and generation timings | 8 | 9 | 8 | 576 | Done |
 | RC-07 | Use the loaded LM Studio model | 9 | 9 | 8 | 648 | Done |
+| RC-08 | Retry generation with a configurable fallback model | 9 | 9 | 7 | 567 | Done |
 
 Use **Ready** for work that can start, **In progress** for active work, **Blocked** when a dependency prevents progress, **Later** for deferred work, and **Done** only after acceptance criteria have been verified. Approval is recorded. RC-01 through RC-03 are complete; RC-04 and RC-05 have pending manual/live checks. Implementation follows this dependency order: RC-01, RC-02, RC-03, RC-04, RC-05.
 
@@ -203,6 +204,20 @@ Remove the fixed F5 model and discover loaded instances before generation.
 **Completion**
 
 Verified offline using a mocked LM Studio model list and the Visual Studio launch arguments.
+
+### RC-08 Retry generation with a configurable fallback model
+
+Read the fallback model key from `config.toml` and use LM Studio's native load API when automatic generation has no loaded model or its completion fails.
+
+**Acceptance criteria**
+
+- [x] A healthy loaded model remains the first choice. An automatic retry starts a fresh run with the fallback instance and saves only that complete result.
+- [x] An explicit model, invalid input, or ambiguous selection does not trigger fallback.
+- [x] Keep the fallback model in configuration and document how to change it.
+
+**Completion**
+
+Verified with offline tests covering the native load request, empty model list, failure during Primo style generation, invalid input, and explicit model selection. The installed fallback key was confirmed through the live read-only model list.
 
 ## Outside this delivery
 

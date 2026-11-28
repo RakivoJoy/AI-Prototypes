@@ -39,3 +39,20 @@ def test_discovery_rejects_a_response_without_loaded_instance_data(monkeypatch):
     )
     with pytest.raises(GenerationError, match="Invalid LM Studio model list"):
         lm_studio.loaded_model_ids(base_url="http://localhost:1234/v1")
+
+
+def test_load_uses_native_api_and_returns_the_instance_id(monkeypatch):
+    def open_load(request, *, timeout):
+        assert request.get_method() == "POST"
+        assert request.full_url == "http://localhost:1234/api/v1/models/load"
+        assert request.get_header("Authorization") == "Bearer test-token"
+        assert json.loads(request.data) == {"model": "configured-model"}
+        return io.BytesIO(b'{"type":"llm","status":"loaded","instance_id":"instance"}')
+
+    monkeypatch.setattr(lm_studio, "urlopen", open_load)
+    assert (
+        lm_studio.load_model(
+            "configured-model", base_url="http://localhost:1234/v1", token="test-token"
+        )
+        == "instance"
+    )
