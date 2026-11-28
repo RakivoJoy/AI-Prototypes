@@ -1,0 +1,799 @@
+{
+  "batch": {
+    "schema_version": "0.2",
+    "batch_id": "synthetic-primo-v1",
+    "status": "ready",
+    "news": [
+      {
+        "id": "seed-library",
+        "headline": "Volunteers open a seed library",
+        "summary": "Residents can borrow seeds and share seeds from their harvest.",
+        "url": "https://example.com/seed-library"
+      },
+      {
+        "id": "footbridge",
+        "headline": "A new footbridge joins two parks",
+        "summary": "The bridge provides a walking route between neighboring parks.",
+        "url": "https://example.com/footbridge"
+      },
+      {
+        "id": "repair-cafe",
+        "headline": "Repair cafe returns household items to use",
+        "summary": "Neighbors share tools and help repair broken household objects.",
+        "url": "https://example.com/repair-cafe"
+      },
+      {
+        "id": "wetland",
+        "headline": "A restored wetland welcomes migrating birds",
+        "summary": "New shallow pools give migrating birds a place to rest.",
+        "url": "https://example.com/wetland"
+      }
+    ],
+    "concepts": [
+      {
+        "id": "concept-1",
+        "title": "Concept 1",
+        "idea": "Synthetic contract example",
+        "news_ids": [
+          "seed-library"
+        ],
+        "news_connection": "symbolic",
+        "themes": [
+          "growth",
+          "community"
+        ],
+        "A": {
+          "text": "A synthetic fragment 1.",
+          "tags": [
+            "organic",
+            "sparse"
+          ],
+          "avoid_tags": []
+        },
+        "B": {
+          "text": "B synthetic fragment 1.",
+          "tags": [
+            "organic",
+            "sparse"
+          ],
+          "avoid_tags": []
+        }
+      },
+      {
+        "id": "concept-2",
+        "title": "Concept 2",
+        "idea": "Synthetic contract example",
+        "news_ids": [
+          "seed-library"
+        ],
+        "news_connection": "symbolic",
+        "themes": [
+          "growth",
+          "community"
+        ],
+        "A": {
+          "text": "A synthetic fragment 2.",
+          "tags": [
+            "organic",
+            "sparse"
+          ],
+          "avoid_tags": []
+        },
+        "B": {
+          "text": "B synthetic fragment 2.",
+          "tags": [
+            "organic",
+            "sparse"
+          ],
+          "avoid_tags": []
+        }
+      },
+      {
+        "id": "concept-3",
+        "title": "Concept 3",
+        "idea": "Synthetic contract example",
+        "news_ids": [
+          "seed-library"
+        ],
+        "news_connection": "symbolic",
+        "themes": [
+          "growth",
+          "community"
+        ],
+        "A": {
+          "text": "A synthetic fragment 3.",
+          "tags": [
+            "organic",
+            "sparse"
+          ],
+          "avoid_tags": []
+        },
+        "B": {
+          "text": "B synthetic fragment 3.",
+          "tags": [
+            "organic",
+            "sparse"
+          ],
+          "avoid_tags": []
+        }
+      },
+      {
+        "id": "concept-4",
+        "title": "Concept 4",
+        "idea": "Synthetic contract example",
+        "news_ids": [
+          "seed-library"
+        ],
+        "news_connection": "symbolic",
+        "themes": [
+          "growth",
+          "community"
+        ],
+        "A": {
+          "text": "A synthetic fragment 4.",
+          "tags": [
+            "organic",
+            "sparse"
+          ],
+          "avoid_tags": []
+        },
+        "B": {
+          "text": "B synthetic fragment 4.",
+          "tags": [
+            "organic",
+            "sparse"
+          ],
+          "avoid_tags": []
+        }
+      },
+      {
+        "id": "concept-5",
+        "title": "Concept 5",
+        "idea": "Synthetic contract example",
+        "news_ids": [
+          "seed-library"
+        ],
+        "news_connection": "symbolic",
+        "themes": [
+          "growth",
+          "community"
+        ],
+        "A": {
+          "text": "A synthetic fragment 5.",
+          "tags": [
+            "organic",
+            "sparse"
+          ],
+          "avoid_tags": []
+        },
+        "B": {
+          "text": "B synthetic fragment 5.",
+          "tags": [
+            "organic",
+            "sparse"
+          ],
+          "avoid_tags": []
+        }
+      },
+      {
+        "id": "concept-6",
+        "title": "Concept 6",
+        "idea": "Synthetic contract example",
+        "news_ids": [
+          "seed-library"
+        ],
+        "news_connection": "symbolic",
+        "themes": [
+          "growth",
+          "community"
+        ],
+        "A": {
+          "text": "A synthetic fragment 6.",
+          "tags": [
+            "organic",
+            "sparse"
+          ],
+          "avoid_tags": []
+        },
+        "B": {
+          "text": "B synthetic fragment 6.",
+          "tags": [
+            "organic",
+            "sparse"
+          ],
+          "avoid_tags": []
+        }
+      },
+      {
+        "id": "concept-7",
+        "title": "Concept 7",
+        "idea": "Synthetic contract example",
+        "news_ids": [
+          "seed-library"
+        ],
+        "news_connection": "symbolic",
+        "themes": [
+          "growth",
+          "community"
+        ],
+        "A": {
+          "text": "A synthetic fragment 7.",
+          "tags": [
+            "organic",
+            "sparse"
+          ],
+          "avoid_tags": []
+        },
+        "B": {
+          "text": "B synthetic fragment 7.",
+          "tags": [
+            "organic",
+            "sparse"
+          ],
+          "avoid_tags": []
+        }
+      },
+      {
+        "id": "concept-8",
+        "title": "Concept 8",
+        "idea": "Synthetic contract example",
+        "news_ids": [
+          "seed-library"
+        ],
+        "news_connection": "symbolic",
+        "themes": [
+          "growth",
+          "community"
+        ],
+        "A": {
+          "text": "A synthetic fragment 8.",
+          "tags": [
+            "organic",
+            "sparse"
+          ],
+          "avoid_tags": []
+        },
+        "B": {
+          "text": "B synthetic fragment 8.",
+          "tags": [
+            "organic",
+            "sparse"
+          ],
+          "avoid_tags": []
+        }
+      }
+    ],
+    "styles": [
+      {
+        "id": "style-1-1",
+        "concept_id": "concept-1",
+        "name": "Style 1-1",
+        "medium": "ink",
+        "medium_family": "ink",
+        "tags": [
+          "test",
+          "example"
+        ],
+        "C": {
+          "text": "C synthetic fragment 1-1.",
+          "tags": [
+            "organic",
+            "sparse"
+          ],
+          "avoid_tags": []
+        },
+        "D": {
+          "text": "D synthetic fragment 1-1.",
+          "tags": [
+            "organic",
+            "sparse"
+          ],
+          "avoid_tags": []
+        }
+      },
+      {
+        "id": "style-2-1",
+        "concept_id": "concept-2",
+        "name": "Style 2-1",
+        "medium": "ink",
+        "medium_family": "ink",
+        "tags": [
+          "test",
+          "example"
+        ],
+        "C": {
+          "text": "C synthetic fragment 2-1.",
+          "tags": [
+            "organic",
+            "sparse"
+          ],
+          "avoid_tags": []
+        },
+        "D": {
+          "text": "D synthetic fragment 2-1.",
+          "tags": [
+            "organic",
+            "sparse"
+          ],
+          "avoid_tags": []
+        }
+      },
+      {
+        "id": "style-3-1",
+        "concept_id": "concept-3",
+        "name": "Style 3-1",
+        "medium": "ink",
+        "medium_family": "ink",
+        "tags": [
+          "test",
+          "example"
+        ],
+        "C": {
+          "text": "C synthetic fragment 3-1.",
+          "tags": [
+            "organic",
+            "sparse"
+          ],
+          "avoid_tags": []
+        },
+        "D": {
+          "text": "D synthetic fragment 3-1.",
+          "tags": [
+            "organic",
+            "sparse"
+          ],
+          "avoid_tags": []
+        }
+      },
+      {
+        "id": "style-4-1",
+        "concept_id": "concept-4",
+        "name": "Style 4-1",
+        "medium": "ink",
+        "medium_family": "ink",
+        "tags": [
+          "test",
+          "example"
+        ],
+        "C": {
+          "text": "C synthetic fragment 4-1.",
+          "tags": [
+            "organic",
+            "sparse"
+          ],
+          "avoid_tags": []
+        },
+        "D": {
+          "text": "D synthetic fragment 4-1.",
+          "tags": [
+            "organic",
+            "sparse"
+          ],
+          "avoid_tags": []
+        }
+      },
+      {
+        "id": "style-5-1",
+        "concept_id": "concept-5",
+        "name": "Style 5-1",
+        "medium": "ink",
+        "medium_family": "ink",
+        "tags": [
+          "test",
+          "example"
+        ],
+        "C": {
+          "text": "C synthetic fragment 5-1.",
+          "tags": [
+            "organic",
+            "sparse"
+          ],
+          "avoid_tags": []
+        },
+        "D": {
+          "text": "D synthetic fragment 5-1.",
+          "tags": [
+            "organic",
+            "sparse"
+          ],
+          "avoid_tags": []
+        }
+      },
+      {
+        "id": "style-6-1",
+        "concept_id": "concept-6",
+        "name": "Style 6-1",
+        "medium": "ink",
+        "medium_family": "ink",
+        "tags": [
+          "test",
+          "example"
+        ],
+        "C": {
+          "text": "C synthetic fragment 6-1.",
+          "tags": [
+            "organic",
+            "sparse"
+          ],
+          "avoid_tags": []
+        },
+        "D": {
+          "text": "D synthetic fragment 6-1.",
+          "tags": [
+            "organic",
+            "sparse"
+          ],
+          "avoid_tags": []
+        }
+      },
+      {
+        "id": "style-7-1",
+        "concept_id": "concept-7",
+        "name": "Style 7-1",
+        "medium": "ink",
+        "medium_family": "ink",
+        "tags": [
+          "test",
+          "example"
+        ],
+        "C": {
+          "text": "C synthetic fragment 7-1.",
+          "tags": [
+            "organic",
+            "sparse"
+          ],
+          "avoid_tags": []
+        },
+        "D": {
+          "text": "D synthetic fragment 7-1.",
+          "tags": [
+            "organic",
+            "sparse"
+          ],
+          "avoid_tags": []
+        }
+      },
+      {
+        "id": "style-8-1",
+        "concept_id": "concept-8",
+        "name": "Style 8-1",
+        "medium": "ink",
+        "medium_family": "ink",
+        "tags": [
+          "test",
+          "example"
+        ],
+        "C": {
+          "text": "C synthetic fragment 8-1.",
+          "tags": [
+            "organic",
+            "sparse"
+          ],
+          "avoid_tags": []
+        },
+        "D": {
+          "text": "D synthetic fragment 8-1.",
+          "tags": [
+            "organic",
+            "sparse"
+          ],
+          "avoid_tags": []
+        }
+      },
+      {
+        "id": "style-1-2",
+        "concept_id": "concept-1",
+        "name": "Style 1-2",
+        "medium": "ink",
+        "medium_family": "ink",
+        "tags": [
+          "test",
+          "example"
+        ],
+        "C": {
+          "text": "C synthetic fragment 1-2.",
+          "tags": [
+            "organic",
+            "sparse"
+          ],
+          "avoid_tags": []
+        },
+        "D": {
+          "text": "D synthetic fragment 1-2.",
+          "tags": [
+            "organic",
+            "sparse"
+          ],
+          "avoid_tags": []
+        }
+      },
+      {
+        "id": "style-2-2",
+        "concept_id": "concept-2",
+        "name": "Style 2-2",
+        "medium": "ink",
+        "medium_family": "ink",
+        "tags": [
+          "test",
+          "example"
+        ],
+        "C": {
+          "text": "C synthetic fragment 2-2.",
+          "tags": [
+            "organic",
+            "sparse"
+          ],
+          "avoid_tags": []
+        },
+        "D": {
+          "text": "D synthetic fragment 2-2.",
+          "tags": [
+            "organic",
+            "sparse"
+          ],
+          "avoid_tags": []
+        }
+      },
+      {
+        "id": "style-3-2",
+        "concept_id": "concept-3",
+        "name": "Style 3-2",
+        "medium": "ink",
+        "medium_family": "ink",
+        "tags": [
+          "test",
+          "example"
+        ],
+        "C": {
+          "text": "C synthetic fragment 3-2.",
+          "tags": [
+            "organic",
+            "sparse"
+          ],
+          "avoid_tags": []
+        },
+        "D": {
+          "text": "D synthetic fragment 3-2.",
+          "tags": [
+            "organic",
+            "sparse"
+          ],
+          "avoid_tags": []
+        }
+      },
+      {
+        "id": "style-4-2",
+        "concept_id": "concept-4",
+        "name": "Style 4-2",
+        "medium": "ink",
+        "medium_family": "ink",
+        "tags": [
+          "test",
+          "example"
+        ],
+        "C": {
+          "text": "C synthetic fragment 4-2.",
+          "tags": [
+            "organic",
+            "sparse"
+          ],
+          "avoid_tags": []
+        },
+        "D": {
+          "text": "D synthetic fragment 4-2.",
+          "tags": [
+            "organic",
+            "sparse"
+          ],
+          "avoid_tags": []
+        }
+      },
+      {
+        "id": "style-5-2",
+        "concept_id": "concept-5",
+        "name": "Style 5-2",
+        "medium": "ink",
+        "medium_family": "ink",
+        "tags": [
+          "test",
+          "example"
+        ],
+        "C": {
+          "text": "C synthetic fragment 5-2.",
+          "tags": [
+            "organic",
+            "sparse"
+          ],
+          "avoid_tags": []
+        },
+        "D": {
+          "text": "D synthetic fragment 5-2.",
+          "tags": [
+            "organic",
+            "sparse"
+          ],
+          "avoid_tags": []
+        }
+      },
+      {
+        "id": "style-6-2",
+        "concept_id": "concept-6",
+        "name": "Style 6-2",
+        "medium": "ink",
+        "medium_family": "ink",
+        "tags": [
+          "test",
+          "example"
+        ],
+        "C": {
+          "text": "C synthetic fragment 6-2.",
+          "tags": [
+            "organic",
+            "sparse"
+          ],
+          "avoid_tags": []
+        },
+        "D": {
+          "text": "D synthetic fragment 6-2.",
+          "tags": [
+            "organic",
+            "sparse"
+          ],
+          "avoid_tags": []
+        }
+      },
+      {
+        "id": "style-7-2",
+        "concept_id": "concept-7",
+        "name": "Style 7-2",
+        "medium": "ink",
+        "medium_family": "ink",
+        "tags": [
+          "test",
+          "example"
+        ],
+        "C": {
+          "text": "C synthetic fragment 7-2.",
+          "tags": [
+            "organic",
+            "sparse"
+          ],
+          "avoid_tags": []
+        },
+        "D": {
+          "text": "D synthetic fragment 7-2.",
+          "tags": [
+            "organic",
+            "sparse"
+          ],
+          "avoid_tags": []
+        }
+      },
+      {
+        "id": "style-8-2",
+        "concept_id": "concept-8",
+        "name": "Style 8-2",
+        "medium": "ink",
+        "medium_family": "ink",
+        "tags": [
+          "test",
+          "example"
+        ],
+        "C": {
+          "text": "C synthetic fragment 8-2.",
+          "tags": [
+            "organic",
+            "sparse"
+          ],
+          "avoid_tags": []
+        },
+        "D": {
+          "text": "D synthetic fragment 8-2.",
+          "tags": [
+            "organic",
+            "sparse"
+          ],
+          "avoid_tags": []
+        }
+      }
+    ]
+  },
+  "primos": [
+    {
+      "id": "primo-1",
+      "concept_id": "concept-1",
+      "style_id": "style-1-1",
+      "prompt": "A synthetic fragment 1. B synthetic fragment 1. C synthetic fragment 1-1. D synthetic fragment 1-1."
+    },
+    {
+      "id": "primo-2",
+      "concept_id": "concept-2",
+      "style_id": "style-2-1",
+      "prompt": "A synthetic fragment 2. B synthetic fragment 2. C synthetic fragment 2-1. D synthetic fragment 2-1."
+    },
+    {
+      "id": "primo-3",
+      "concept_id": "concept-3",
+      "style_id": "style-3-1",
+      "prompt": "A synthetic fragment 3. B synthetic fragment 3. C synthetic fragment 3-1. D synthetic fragment 3-1."
+    },
+    {
+      "id": "primo-4",
+      "concept_id": "concept-4",
+      "style_id": "style-4-1",
+      "prompt": "A synthetic fragment 4. B synthetic fragment 4. C synthetic fragment 4-1. D synthetic fragment 4-1."
+    },
+    {
+      "id": "primo-5",
+      "concept_id": "concept-5",
+      "style_id": "style-5-1",
+      "prompt": "A synthetic fragment 5. B synthetic fragment 5. C synthetic fragment 5-1. D synthetic fragment 5-1."
+    },
+    {
+      "id": "primo-6",
+      "concept_id": "concept-6",
+      "style_id": "style-6-1",
+      "prompt": "A synthetic fragment 6. B synthetic fragment 6. C synthetic fragment 6-1. D synthetic fragment 6-1."
+    },
+    {
+      "id": "primo-7",
+      "concept_id": "concept-7",
+      "style_id": "style-7-1",
+      "prompt": "A synthetic fragment 7. B synthetic fragment 7. C synthetic fragment 7-1. D synthetic fragment 7-1."
+    },
+    {
+      "id": "primo-8",
+      "concept_id": "concept-8",
+      "style_id": "style-8-1",
+      "prompt": "A synthetic fragment 8. B synthetic fragment 8. C synthetic fragment 8-1. D synthetic fragment 8-1."
+    },
+    {
+      "id": "primo-9",
+      "concept_id": "concept-1",
+      "style_id": "style-1-2",
+      "prompt": "A synthetic fragment 1. B synthetic fragment 1. C synthetic fragment 1-2. D synthetic fragment 1-2."
+    },
+    {
+      "id": "primo-10",
+      "concept_id": "concept-2",
+      "style_id": "style-2-2",
+      "prompt": "A synthetic fragment 2. B synthetic fragment 2. C synthetic fragment 2-2. D synthetic fragment 2-2."
+    },
+    {
+      "id": "primo-11",
+      "concept_id": "concept-3",
+      "style_id": "style-3-2",
+      "prompt": "A synthetic fragment 3. B synthetic fragment 3. C synthetic fragment 3-2. D synthetic fragment 3-2."
+    },
+    {
+      "id": "primo-12",
+      "concept_id": "concept-4",
+      "style_id": "style-4-2",
+      "prompt": "A synthetic fragment 4. B synthetic fragment 4. C synthetic fragment 4-2. D synthetic fragment 4-2."
+    },
+    {
+      "id": "primo-13",
+      "concept_id": "concept-5",
+      "style_id": "style-5-2",
+      "prompt": "A synthetic fragment 5. B synthetic fragment 5. C synthetic fragment 5-2. D synthetic fragment 5-2."
+    },
+    {
+      "id": "primo-14",
+      "concept_id": "concept-6",
+      "style_id": "style-6-2",
+      "prompt": "A synthetic fragment 6. B synthetic fragment 6. C synthetic fragment 6-2. D synthetic fragment 6-2."
+    },
+    {
+      "id": "primo-15",
+      "concept_id": "concept-7",
+      "style_id": "style-7-2",
+      "prompt": "A synthetic fragment 7. B synthetic fragment 7. C synthetic fragment 7-2. D synthetic fragment 7-2."
+    },
+    {
+      "id": "primo-16",
+      "concept_id": "concept-8",
+      "style_id": "style-8-2",
+      "prompt": "A synthetic fragment 8. B synthetic fragment 8. C synthetic fragment 8-2. D synthetic fragment 8-2."
+    }
+  ]
+}

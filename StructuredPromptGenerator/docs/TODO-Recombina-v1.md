@@ -2,7 +2,7 @@
 
 Produce the requested 8 + 8 Primo artwork candidates with complete A/B/C/D elements, preserve the generated data together in one JSON file, and export each element type to a line-oriented text file for other programs.
 
-**Approval: Draft, ready for user review.** Requirements clarified below are recorded; approval of this backlog is still required before implementation. The backlog's `v1` name identifies this delivery; the existing Recombina Canvas contracts use schema version `0.2`.
+**Approval: Approved by the user.** Implement one item at a time and verify its criteria before marking it Done. The backlog's `v1` name identifies this delivery; the existing Recombina Canvas contracts use schema version `0.2`.
 
 ## Evidence and current behavior
 
@@ -64,13 +64,13 @@ Score each factor from 1 to 10 using the evidence available at triage.
 
 | ID | Backlog item | Impact | Confidence | Ease | ICE | Status |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
-| RC-01 | Confirm Primo and combined JSON contract | 10 | 8 | 7 | 560 | Blocked |
+| RC-01 | Confirm Primo and combined JSON contract | 10 | 8 | 7 | 560 | Done |
 | RC-02 | Generate complete A/B/C/D Primo candidates | 10 | 8 | 6 | 480 | Blocked |
 | RC-03 | Export A/B/C/D as line-oriented text | 9 | 9 | 8 | 648 | Blocked |
 | RC-04 | Connect the workflow to CLI and artifact saving | 9 | 8 | 7 | 504 | Blocked |
 | RC-05 | Verify the complete workflow and document usage | 8 | 8 | 7 | 448 | Blocked |
 
-Use **Ready** for work that can start, **In progress** for active work, **Blocked** when a dependency prevents progress, **Later** for deferred work, and **Done** only after acceptance criteria have been verified. All items are currently blocked by backlog approval and, where applicable, their implementation dependencies. Suggested dependency order after approval: RC-01, RC-02, RC-03, RC-04, RC-05.
+Use **Ready** for work that can start, **In progress** for active work, **Blocked** when a dependency prevents progress, **Later** for deferred work, and **Done** only after acceptance criteria have been verified. Approval is recorded. Items remain blocked only by their implementation dependencies; RC-01 is complete. Suggested dependency order after approval: RC-01, RC-02, RC-03, RC-04, RC-05.
 
 ## Backlog items
 
@@ -82,16 +82,16 @@ Dependencies: backlog approval. Primo semantics, baseline counts, grouping, expo
 
 **Acceptance criteria**
 
-- [ ] Document the approved meaning of Primo, the exact 8 + 8 grouping, and the rule that maps every candidate to its A/B/C/D sources.
-- [ ] Represent sixteen original pairings from eight concepts and two styles per concept. Each candidate has exactly one A/B/C/D, preserves their original values, and uses a style associated with its own concept. Do not invent a competing schema; surface any required contract extension for review.
-- [ ] Define the single combined JSON document, its stable ordering, application-assigned IDs and relationships, and how consumers locate each candidate's elements without guessing.
-- [ ] Preserve news references, concept metadata, style metadata, element text, tags, and avoid_tags. Do not fabricate publication titles, image paths, seeds, or workflow IDs.
-- [ ] Add a sanitized complete fixture that demonstrates the approved counts and both groups, with an explicit fixture version for later evaluation.
-- [ ] Validate the fixture against the chosen schema and test application-level invariants, including counts, unique IDs, valid references, and the approved grouping rules. Invalid examples fail deterministically.
-- [ ] Read and update the relevant prompt/schema README files together with any contract changes; preserve the separate concepts and styles response contracts unless an approved rule requires a change.
+- [x] Document the approved meaning of Primo, the exact 8 + 8 grouping, and the rule that maps every candidate to its A/B/C/D sources.
+- [x] Represent sixteen original pairings from eight concepts and two styles per concept. Each candidate has exactly one A/B/C/D, preserves their original values, and uses a style associated with its own concept. Do not invent a competing schema; surface any required contract extension for review.
+- [x] Define the single combined JSON document, its stable ordering, application-assigned IDs and relationships, and how consumers locate each candidate's elements without guessing.
+- [x] Preserve news references, concept metadata, style metadata, element text, tags, and avoid_tags. Do not fabricate publication titles, image paths, seeds, or workflow IDs.
+- [x] Add a sanitized complete fixture that demonstrates the approved counts and both groups, with an explicit fixture version for later evaluation.
+- [x] Validate the fixture against the chosen schema and test application-level invariants, including counts, unique IDs, valid references, and the approved grouping rules. Invalid examples fail deterministically.
+- [x] Read and update the relevant prompt/schema README files together with any contract changes; preserve the separate concepts and styles response contracts unless an approved rule requires a change.
 
 **Completion**  
-Not started. Record the approved decisions, fixture version, verification, and commit here.
+Verified: 15 contract tests pass after an initial failing import. Synthetic fixture v1, local schema resolution, invalid counts/IDs/references/order/blank text, and exact prompt validation are covered. The Primo envelope reuses the unchanged batch schema; model prompts and response contracts are unchanged. Commit: RC-01.
 
 ### RC-02 Generate complete A/B/C/D Primo candidates
 
