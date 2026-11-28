@@ -1,1 +1,3 @@
 .claude/settings.local.json
+/.vs
+/StructuredPromptGenerator/.vs/StructuredPromptGenerator.slnx
