@@ -34,11 +34,18 @@ def _validate(value: object, schema: JsonObject, label: str) -> None:
 
 
 def generate(
-    task: str, seed: JsonObject, *, model: str, send: Callable[[JsonObject], object]
+    task: str,
+    seed: JsonObject,
+    *,
+    model: str,
+    send: Callable[[JsonObject], object],
+    reasoning_effort: str = "none",
 ) -> JsonObject:
     """Run one concepts or styles call using the supplied completion transport."""
     if task not in PROMPTS:
         raise GenerationError(f"Unknown generation task: {task}")
+    if not reasoning_effort.strip():
+        raise GenerationError("Reasoning effort must not be blank")
 
     # Reuse the existing data contracts for the news list and the originating concept.
     concept_schema = _read_schema("concepts")
@@ -83,7 +90,7 @@ def generate(
             },
             "stream": False,
             # Leave the completion budget available for the JSON response.
-            "reasoning_effort": "none",
+            "reasoning_effort": reasoning_effort,
             "temperature": 0.3,
             "max_tokens": 4096,
         }

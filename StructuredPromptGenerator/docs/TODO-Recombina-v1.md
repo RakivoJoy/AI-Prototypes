@@ -65,8 +65,8 @@ Score each factor from 1 to 10 using the evidence available at triage.
 | ID | Backlog item | Impact | Confidence | Ease | ICE | Status |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | RC-01 | Confirm Primo and combined JSON contract | 10 | 8 | 7 | 560 | Done |
-| RC-02 | Generate complete A/B/C/D Primo candidates | 10 | 8 | 6 | 480 | Blocked |
-| RC-03 | Export A/B/C/D as line-oriented text | 9 | 9 | 8 | 648 | Blocked |
+| RC-02 | Generate complete A/B/C/D Primo candidates | 10 | 8 | 6 | 480 | Done |
+| RC-03 | Export A/B/C/D as line-oriented text | 9 | 9 | 8 | 648 | In progress |
 | RC-04 | Connect the workflow to CLI and artifact saving | 9 | 8 | 7 | 504 | Blocked |
 | RC-05 | Verify the complete workflow and document usage | 8 | 8 | 7 | 448 | Blocked |
 
@@ -101,17 +101,17 @@ Dependencies: RC-01. The confirmed baseline uses one concepts call followed by e
 
 **Acceptance criteria**
 
-- [ ] Write and run failing offline tests first for the approved orchestration behavior, then implement the smallest passing change.
-- [ ] A valid news input produces the approved two groups of eight complete candidates, with exact source relationships and deterministic ordering verified using distinguishable fake responses.
-- [ ] Every styles request receives its intended originating concept, preserves that concept's A/B, and uses the existing C/D system prompt and response schema.
-- [ ] Assemble each prompt deterministically from A, B, C, and D in that order without modifying their text. Keep metadata out of the prompt and test exact assembly without a model. No extra LLM rewrite call is made.
-- [ ] Keep model choice explicit and reasoning mode configurable per call, as described in the methodology context. Document defaults and test setting propagation with a fake transport; do not hard-code a particular model as a prerequisite.
-- [ ] Assign IDs in application code and validate the complete result against RC-01, including news grounding and cross-references.
-- [ ] Reject invalid news before any model call. A failed or invalid style response reports failure and never returns an incomplete batch as successful.
-- [ ] Existing standalone concepts and styles behavior remains covered by passing tests. Any approved style-direction behavior is passed explicitly and tested.
+- [x] Write and run failing offline tests first for the approved orchestration behavior, then implement the smallest passing change.
+- [x] A valid news input produces the approved two groups of eight complete candidates, with exact source relationships and deterministic ordering verified using distinguishable fake responses.
+- [x] Every styles request receives its intended originating concept, preserves that concept's A/B, and uses the existing C/D system prompt and response schema.
+- [x] Assemble each prompt deterministically from A, B, C, and D in that order without modifying their text. Keep metadata out of the prompt and test exact assembly without a model. No extra LLM rewrite call is made.
+- [x] Keep model choice explicit and reasoning mode configurable per call, as described in the methodology context. Document defaults and test setting propagation with a fake transport; do not hard-code a particular model as a prerequisite.
+- [x] Assign IDs in application code and validate the complete result against RC-01, including news grounding and cross-references.
+- [x] Reject invalid news before any model call. A failed or invalid style response reports failure and never returns an incomplete batch as successful.
+- [x] Existing standalone concepts and styles behavior remains covered by passing tests. Any approved style-direction behavior is passed explicitly and tested.
 
 **Completion**  
-Not started. Record test results and implementation commit here.
+Verified: eight pipeline tests pass after the initial failing test run; 32 pipeline/contract/generation tests pass together. Coverage verifies nine calls, unchanged source metadata, group ordering, per-stage reasoning and style direction, early input rejection, and stopping on a failed styles call. Commit: RC-02.
 
 ### RC-03 Export A/B/C/D as line-oriented text
 

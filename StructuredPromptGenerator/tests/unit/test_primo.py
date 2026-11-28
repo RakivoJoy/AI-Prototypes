@@ -1,17 +1,11 @@
 """Exercise the complete Primo contract with distinct, synthetic DNA."""
 
 import copy
-import json
 
 import pytest
 
-from src.generation import ROOT, GenerationError
+from src.generation import GenerationError
 from src.primo import validate_primo
-
-
-@pytest.fixture
-def primo_document():
-    return json.loads((ROOT / "tests/fixtures/primo-v1.json").read_text("utf-8"))
 
 
 def test_complete_fixture_is_valid_and_keeps_both_original_pairings(primo_document):
