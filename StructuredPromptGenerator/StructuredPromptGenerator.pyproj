@@ -10,6 +10,9 @@
     <OutputPath>.</OutputPath>
     <Name>StructuredPromptGenerator</Name>
     <RootNamespace>StructuredPromptGenerator</RootNamespace>
+    <TestFramework>pytest</TestFramework>
+    <UnitTestPattern>test*.py</UnitTestPattern>
+    <UnitTestRootDirectory>.</UnitTestRootDirectory>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
     <DebugSymbols>true</DebugSymbols>
