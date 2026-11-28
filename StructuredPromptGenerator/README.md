@@ -48,6 +48,8 @@ Schema validation checks the output structure, including item counts and allowed
 
 The default test suite uses fake LM Studio responses and works offline once dependencies are installed.
 
+GitHub Actions runs `tests/unit` on pull requests. Look for **StructuredPromptGenerator unit tests** in the PR's checks. Run the live LM Studio test separately on your machine when needed.
+
 ```powershell
 uv run --locked ruff check .
 uv run --locked ruff format --check .
