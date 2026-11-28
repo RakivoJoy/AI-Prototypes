@@ -1,0 +1,16 @@
+[project]
+name = "structured-prompt-generator"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["jsonschema>=4.23,<5"]
+
+[dependency-groups]
+dev = ["pytest>=8.4,<10", "ruff>=0.12,<1"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/unit"]
+pythonpath = ["."]
+markers = ["lm_studio: requires a running LM Studio server and an explicit model"]
+
+[tool.ruff]
+target-version = "py312"
