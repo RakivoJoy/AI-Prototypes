@@ -15,12 +15,13 @@ def save_artifacts(
     task: str,
     root: Path,
     saved_at: datetime | None = None,
+    metadata: JsonObject | None = None,
 ) -> list[Path]:
     """Save a complete file set, preserving prior files and cleaning up on error.
 
     `primo` saves JSON and four exports; `export` saves only the four exports.
-    Other stages and evaluation reports save JSON only. One prefix identifies the set;
-    JSON is written last so its presence signals completion of a generated set.
+    Optional generation metadata shares the output prefix. The main JSON is
+    written last so its presence signals completion of a generated set.
     This is ordinary filesystem I/O, not a transaction against process crashes.
     """
     if task not in ("concepts", "styles", "primo", "export", "evaluation"):
@@ -33,6 +34,10 @@ def save_artifacts(
     timestamp = moment.strftime("%Y%m%dT%H%M%S")
     directory = root / moment.strftime("%Y-%m-%d-%H")
     files = {f"artwork-element-{letter}.txt": text for letter, text in texts.items()}
+    if metadata is not None:
+        files["metadata.json"] = (
+            json.dumps(metadata, indent=2, ensure_ascii=False) + "\n"
+        )
     if task != "export":
         files[f"{task}.json"] = (
             json.dumps(document, indent=2, ensure_ascii=False) + "\n"

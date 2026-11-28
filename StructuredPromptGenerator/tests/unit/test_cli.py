@@ -25,8 +25,9 @@ def test_cli_saves_timestamped_json(scratch_path, monkeypatch, capsys):
 
     assert cli.main() == 0
 
-    [saved] = (scratch_path / "artifacts").glob("*/*.json")
+    [saved] = (scratch_path / "artifacts").glob("*/*-concepts.json")
     assert re.fullmatch(r"\d{8}T\d{6}-concepts\.json", saved.name)
+    assert saved.with_name(saved.name.replace("-concepts", "-metadata")).is_file()
     assert json.loads(saved.read_text(encoding="utf-8")) == output
     captured = capsys.readouterr()
     assert json.loads(captured.out) == output
@@ -42,9 +43,17 @@ def test_primo_command_saves_complete_json_and_automatic_exports(
         json.dumps({"news": primo_document["batch"]["news"]}), encoding="utf-8"
     )
     monkeypatch.setattr(cli, "ARTIFACTS_DIR", scratch_path / "artifacts")
-    monkeypatch.setattr(
-        cli, "request_completion", lambda payload, **kwargs: send(payload)
-    )
+    ticks = iter([0, *range(1, 19), 20])
+    monkeypatch.setattr(cli, "perf_counter", lambda: next(ticks))
+
+    def complete(payload, **kwargs):
+        return {
+            **send(payload),
+            "model": "served-model",
+            "usage": {"prompt_tokens": 40, "completion_tokens": 20, "extra": "ignore"},
+        }
+
+    monkeypatch.setattr(cli, "request_completion", complete)
     monkeypatch.setattr(
         sys,
         "argv",
@@ -67,6 +76,26 @@ def test_primo_command_saves_complete_json_and_automatic_exports(
     assert re.fullmatch(r"\d{4}-\d{2}-\d{2}-\d{2}", saved.parent.name)
     timestamp = saved.stem.removesuffix("-primo")
     assert re.fullmatch(r"\d{8}T\d{6}", timestamp)
+    metadata = json.loads(
+        saved.with_name(f"{timestamp}-metadata.json").read_text("utf-8")
+    )
+    assert metadata["task"] == "primo"
+    assert metadata["elapsed_seconds"] == 20
+    assert [call["stage"] for call in metadata["calls"]] == ["concepts"] + [
+        "styles"
+    ] * 8
+    for call, request in zip(metadata["calls"], requests, strict=True):
+        assert call["elapsed_seconds"] == 1
+        assert call["requested_model"] == "fake"
+        assert call["reported_model"] == "served-model"
+        assert call["usage"] == {"prompt_tokens": 40, "completion_tokens": 20}
+        assert call["settings"] == {
+            "temperature": request["temperature"],
+            "max_tokens": request["max_tokens"],
+            "reasoning_effort": request["reasoning_effort"],
+            "stream": request["stream"],
+            "response_format": "json_schema",
+        }
     output = json.loads(saved.read_text("utf-8"))
     assert json.loads(capsys.readouterr().out) == output
     assert len(requests) == 9
@@ -154,7 +183,7 @@ def test_f5_arguments_run_full_generation_with_exports(
     assert cli.main() == 0
 
     assert len(requests) == 9
-    assert len(list((scratch_path / "artifacts").glob("*/*.json"))) == 1
+    assert len(list((scratch_path / "artifacts").glob("*/*.json"))) == 2
     assert len(list((scratch_path / "artifacts").glob("*/*.txt"))) == 4
 
 

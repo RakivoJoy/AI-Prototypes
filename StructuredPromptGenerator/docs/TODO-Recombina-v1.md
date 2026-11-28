@@ -69,6 +69,7 @@ Score each factor from 1 to 10 using the evidence available at triage.
 | RC-03 | Export A/B/C/D as line-oriented text | 9 | 9 | 8 | 648 | Done |
 | RC-04 | Connect the workflow to CLI and artifact saving | 9 | 8 | 7 | 504 | In progress |
 | RC-05 | Verify the complete workflow and document usage | 8 | 8 | 7 | 448 | In progress |
+| RC-06 | Record model settings and generation timings | 8 | 9 | 8 | 576 | Done |
 
 Use **Ready** for work that can start, **In progress** for active work, **Blocked** when a dependency prevents progress, **Later** for deferred work, and **Done** only after acceptance criteria have been verified. Approval is recorded. RC-01 through RC-03 are complete; RC-04 and RC-05 have pending manual/live checks. Implementation follows this dependency order: RC-01, RC-02, RC-03, RC-04, RC-05.
 
@@ -172,6 +173,20 @@ Dependencies: RC-01 through RC-04. Any live run requires an explicitly configure
 
 **Completion**  
 Implemented: full offline CLI/F5-argument coverage, opt-in nine-call live smoke test, seventeen-call standalone-styles comparison, version/configuration metadata, structural and word-count metrics, failure reports, and the human review rubric. The evaluation harness is itself exercised offline with fake responses, including success, failure evidence, and opt-in gating. Final checks: Ruff lint/format pass; 55 default tests pass; two integration tests skip because LM_STUDIO_MODEL is not configured. No live output-quality result or manual Visual Studio run is claimed. The baseline evaluation and human review criteria remain unchecked. Commit: RC-05.
+
+### RC-06 Record model settings and generation timings
+
+Save run metadata beside the generated artifacts using the same timestamp prefix.
+
+**Acceptance criteria**
+
+- [x] Successful CLI generation saves total elapsed time, model ID, and per-call timing and request settings.
+- [x] Capture the server-reported model and token counts when available. Keep prompts and credentials out of metadata.
+- [x] Preserve the generated JSON contract and offline export behavior.
+
+**Completion**
+
+Verified with offline CLI tests for standalone generation, all nine Primo requests, F5 arguments, and offline export.
 
 ## Outside this delivery
 

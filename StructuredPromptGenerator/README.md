@@ -25,7 +25,7 @@ Start the LM Studio local server and load a model that supports structured outpu
 
 ## Run from Visual Studio
 
-After `uv sync --locked`, open the Python project in Visual Studio, select the **Debug** configuration, and press **F5** with LM Studio running. The project launches the complete Primo workflow with the synthetic news fixture and `qwen3.5-4b-instruct`, using the project's `.venv` interpreter. One concepts call and eight styles calls produce sixteen Primo candidates. Every successful run automatically saves the combined JSON and four text exports under `artifacts/YYYY-MM-DD-HH/` (UTC), with a shared timestamp in their filenames.
+After `uv sync --locked`, open the Python project in Visual Studio, select the **Debug** configuration, and press **F5** with LM Studio running. The project launches the complete Primo workflow with the synthetic news fixture and `qwen3.5-4b-instruct`, using the project's `.venv` interpreter. One concepts call and eight styles calls produce sixteen Primo candidates. Every successful run automatically saves the combined JSON, generation metadata, and four text exports under `artifacts/YYYY-MM-DD-HH/` (UTC), with a shared timestamp in their filenames.
 
 To try another model or input, change **Project Properties → Debug → Script Arguments**. You can remove `--model` from those arguments if you provide `LM_STUDIO_MODEL` in the debug environment. Use a model served by an endpoint that supports JSON Schema structured output.
 
@@ -65,7 +65,18 @@ artifacts/2026-11-28-12/
   20261128T123456-artwork-element-B.txt
   20261128T123456-artwork-element-C.txt
   20261128T123456-artwork-element-D.txt
+  20261128T123456-metadata.json
 ```
+
+Successful `concepts`, `styles`, and `primo` runs save a separate `<prefix>-metadata.json` file. It records the UTC start time, requested model, and elapsed generation time in seconds through validation and assembly, before saving files. Each LM Studio request records its stage and elapsed time from the client, including transport and response decoding. If LM Studio returns a model ID or token usage, those fields appear on that call. The metadata file contains no prompt text, responses, or credentials. Offline export accepts older Primo JSON and writes only element files.
+
+| Recorded setting | Meaning |
+| --- | --- |
+| `temperature` | Controls sampling randomness. |
+| `max_tokens` | Limits the number of completion tokens per request. |
+| `reasoning_effort` | Requested reasoning budget, where supported by the model and server. |
+| `stream` | Whether the server sends the completion incrementally. |
+| `response_format` | The requested output format, currently JSON Schema. |
 
 Folders and timestamps use UTC. Saves during the same hour share a folder. Each set starts with the same timestamp to the second, so its files sort together. Additional saves in the same second use a shared suffix such as `20261128T123456_002`. Existing files are never overwritten. Validation failures return a nonzero exit code without saving a completed batch. Ordinary write failures remove only files created by that save; generation JSON is written last. File sets are not transactions against process crashes, so inspect leftover files after an interrupted process. There is no retry/resume mechanism; rerunning generation makes new model calls. Offline export only recreates the text files.
 

@@ -4,15 +4,54 @@ import argparse
 import json
 import os
 import sys
+from collections.abc import Callable
+from datetime import UTC, datetime
 from functools import partial
 from pathlib import Path
+from time import perf_counter
 
 from src.artifacts import save_artifacts
-from src.generation import PROMPTS, ROOT, GenerationError, generate
+from src.generation import PROMPTS, ROOT, GenerationError, JsonObject, generate
 from src.lm_studio import request_completion
 from src.primo import generate_primo
 
 ARTIFACTS_DIR = ROOT / "artifacts"
+
+
+def _record_completion(
+    payload: JsonObject,
+    *,
+    send: Callable[[JsonObject], object],
+    calls: list[JsonObject],
+) -> object:
+    started = perf_counter()
+    response = send(payload)
+    call = {
+        "stage": payload["response_format"]["json_schema"]["name"],
+        "requested_model": payload["model"],
+        "elapsed_seconds": perf_counter() - started,
+        "settings": {
+            **{
+                key: payload[key]
+                for key in ("temperature", "max_tokens", "reasoning_effort", "stream")
+            },
+            "response_format": payload["response_format"]["type"],
+        },
+    }
+    if isinstance(response, dict):
+        if isinstance(response.get("model"), str):
+            call["reported_model"] = response["model"]
+        usage = response.get("usage")
+        if isinstance(usage, dict):
+            counts = {
+                key: usage[key]
+                for key in ("prompt_tokens", "completion_tokens", "total_tokens")
+                if type(usage.get(key)) is int and usage[key] >= 0
+            }
+            if counts:
+                call["usage"] = counts
+    calls.append(call)
+    return response
 
 
 def main() -> int:
@@ -55,12 +94,18 @@ def main() -> int:
         return 1
 
     # Bind connection settings here so generation can accept a fake transport in tests.
-    send = partial(
+    transport = partial(
         request_completion,
         base_url=args.base_url,
         token=os.environ.get("LM_STUDIO_API_TOKEN"),
     )
+    calls: list[JsonObject] = []
+    send = partial(_record_completion, send=transport, calls=calls)
     try:
+        metadata = None
+        if args.task != "export":
+            started_at = datetime.now(UTC)
+            started = perf_counter()
         if args.task == "export":
             output = seed
         elif args.task == "primo":
@@ -81,7 +126,18 @@ def main() -> int:
             output = generate(
                 args.task, seed, model=args.model, send=send, reasoning_effort=reasoning
             )
-        paths = save_artifacts(output, task=args.task, root=ARTIFACTS_DIR)
+        if args.task != "export":
+            metadata = {
+                "version": 1,
+                "task": args.task,
+                "started_at_utc": started_at.isoformat(),
+                "requested_model": args.model,
+                "elapsed_seconds": perf_counter() - started,
+                "calls": calls,
+            }
+        paths = save_artifacts(
+            output, task=args.task, root=ARTIFACTS_DIR, metadata=metadata
+        )
     except (GenerationError, OSError, UnicodeError) as error:
         print(error, file=sys.stderr)
         return 1
