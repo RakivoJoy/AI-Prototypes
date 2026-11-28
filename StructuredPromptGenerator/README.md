@@ -7,7 +7,9 @@ Generate structured prompts for other AI tools using a local language model serv
 1. **Concepts** takes 4–8 positive news stories and generates exactly eight concepts. Each concept links back to the source news IDs and pairs **A** (subject and composition) with **B** (tone and presence).
 2. **Styles** takes one originating concept and generates exactly two styles. Each style pairs **C** (surface and paint handling) with **D** (color and light). The supplied concept remains the basis for both styles.
 
-The script sends the selected system prompt from `prompts/` and response schema from `schemas/` to LM Studio. It validates the returned JSON locally before printing it. The batch and generation-job schemas describe later stages such as storing IDs and composing or recombining image prompts.
+The script sends the selected system prompt from `prompts/` and response schema from `schemas/` to LM Studio. It validates the returned JSON locally before printing it. The complete Primo workflow assigns IDs, stores a batch, and assembles prompts without further model calls.
+
+A **Primo (0%)** is an original Concept (A/B) paired with one of its originally associated Styles (C/D), with all four elements unchanged. Eight concepts with two original styles each produce sixteen Primos. Both styles are original candidates. A describes subject/composition, B tone/presence, C medium/surface/technique, and D color/light. C can describe traditional or experimental media. Each element must stand independently; creative boundary adherence still needs human review. Secondo, Terzo, crossover, refinement, image generation, and publication are outside this workflow. See [the methodology](docs/RECOMBINA_CANVAS.md) for context.
 
 Each call currently requires input. A concepts request with no news is rejected because the concept prompt needs real input news IDs. The general idea of random generation without input is deferred until there is an explicit contract for it.
 
@@ -45,6 +47,28 @@ Replace the example path with your saved file. Offline export preserves that JSO
 
 The existing standalone stages remain available.
 
+The full workflow accepts `--style-direction balanced|traditional|experimental`. Use `--concept-reasoning` and `--style-reasoning` to pass independent reasoning-effort strings to LM Studio; both default to `none`. For standalone concepts or styles, the corresponding reasoning flag applies. Supported values depend on the loaded model/server. No specific model or reasoning setting is required by the pipeline.
+
+The combined JSON follows [the Primo schema](schemas/primo.schema.json):
+
+- `batch` preserves the existing `0.2` batch structure: a unique `batch_id`, `status: "ready"`, original news, eight concepts with A/B, and sixteen associated styles with C/D. Each element retains its text, tags, and avoid_tags. Concept and style IDs are scoped to the batch.
+- `primos` contains sixteen records with `id`, `concept_id`, `style_id`, and `prompt`. Use the references to locate A/B/C/D in the batch. Each prompt joins the unchanged A, B, C, and D text in order with a space between elements; titles, news, and tags are metadata.
+
+Styles and Primo records put the first style for each concept first, then the second style for each concept. For a one-based concept index `i`, candidate `i` uses A/B/C/D line `i`; candidate `i+8` uses A/B line `i` and C/D line `i+8`.
+
+For example, a completed run produces:
+
+```text
+artifacts/2026-11-28-12/
+  primo-20261128T123456123456Z.json
+  artwork-element-A-20261128T123456123456Z.txt
+  artwork-element-B-20261128T123456123456Z.txt
+  artwork-element-C-20261128T123456123456Z.txt
+  artwork-element-D-20261128T123456123456Z.txt
+```
+
+Folders and timestamps use UTC. Saves during the same hour share a folder; each saved set gets one timestamp with microseconds. Existing files are never overwritten. Validation failures return a nonzero exit code without saving a completed batch. Ordinary write failures remove only files created by that save; generation JSON is written last. File sets are not transactions against process crashes, so inspect leftover files after an interrupted process. There is no retry/resume mechanism; rerunning generation makes new model calls. Offline export only recreates the text files.
+
 Try the concepts stage with the synthetic news fixture:
 
 ```powershell
@@ -79,8 +103,30 @@ $env:LM_STUDIO_MODEL = 'qwen3.5-4b-instruct'
 uv run --locked pytest tests/integration
 ```
 
-The live test generates concepts from the synthetic fixture and then generates styles from the first concept. It skips when no model is configured and can fail if LM Studio is unavailable or the model produces invalid output. This smoke test checks structural success and news-ID grounding. It does not establish an output-quality baseline.
+The live smoke test runs all nine calls and saves sixteen Primo descriptions plus exports in ignored artifact storage. It skips when no model is configured and can fail if LM Studio is unavailable or the model produces invalid output. It checks structural success and news-ID grounding; it does not establish an output-quality baseline. The offline suite also executes the actual F5 project arguments against fake completions; a manual F5 run with a loaded model is still needed to verify the Visual Studio environment.
 
-Requests use temperature `0.3`, a limit of `4096` completion tokens, and `reasoning_effort: "none"` so models that support the setting reserve the completion budget for the structured response.
+Requests use temperature `0.3` and a limit of `4096` completion tokens per call. Reasoning defaults to `none` so models that support it reserve the completion budget for the structured response; the flags above override this per stage.
+
+For an explicit quality comparison against the existing standalone styles workflow, run this separately (up to **17 model calls**, not part of the default suite):
+
+```powershell
+$env:LM_STUDIO_MODEL = 'your-loaded-model-id'
+$env:LM_STUDIO_MODEL_CONFIGURATION = 'Record model file/version, quantization, context length, and server load settings here'
+$env:RECOMBINA_EVALUATE = '1'
+uv run --locked pytest tests/integration -k quality -s
+Remove-Item Env:RECOMBINA_EVALUATE
+```
+
+The evaluation uses the synthetic news fixture, generates the complete pipeline, then runs the standalone styles call for each of the same eight originating concepts with the same `balanced` preference. It records input and prompt/schema SHA-256 versions, model ID and supplied configuration, request settings, raw outputs, structural completion counts, and C/D word counts in `artifacts/<UTC-hour>/evaluation-<timestamp>.json`. Failures retain partial evidence. It does not log credentials or use private inputs. Compare successful/attempted structural calls separately from creative quality; one run is a smoke comparison, not statistically reliable evidence of improvement.
+
+Word counts use whitespace-separated tokens: C/D target 40–50 words (A also targets 40–50, B 30–50). Review both baseline and pipeline outputs using the same rubric, recording passed/reviewed counts and concrete issues in the report's `human_review` fields:
+
+| Quality check | Pass criterion |
+| --- | --- |
+| Boundary adherence | Each element stays within its assigned responsibility, remains independently meaningful, and avoids competing instructions from another element. |
+| Style differentiation | Each concept's two styles differ in materials or visual language, rather than only colors; techniques are feasible. |
+| Concept compatibility | Each style coherently supports its originating concept without rewriting or importing its A/B subject into C/D. |
+
+`tests/fixtures/primo-v1.json` is a deliberately short synthetic contract fixture, version 1. It verifies source mapping and rejects malformed documents; it is not a creative-quality baseline. No live quality results have been established by the offline tests.
 
 Keep private inputs in `data/local/` and generated results in `artifacts/`. Both are ignored by Git.

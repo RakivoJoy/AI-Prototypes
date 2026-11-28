@@ -19,7 +19,9 @@ def main() -> int:
     """Generate JSON and automatic Primo exports, or export saved JSON offline."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("task", choices=[*PROMPTS, "primo", "export"])
-    parser.add_argument("input", type=Path, help="JSON file containing the seed input")
+    parser.add_argument(
+        "input", type=Path, help="Seed JSON, or a saved Primo JSON for export"
+    )
     parser.add_argument("--model", default=os.environ.get("LM_STUDIO_MODEL"))
     parser.add_argument(
         "--concept-reasoning",
@@ -89,7 +91,8 @@ def main() -> int:
     for path in paths:
         print(f"Saved {path}", file=sys.stderr)
     if args.task != "export":
-        print(json.dumps(output, indent=2, ensure_ascii=False))
+        # ASCII escapes keep redirected stdout portable across Windows code pages.
+        print(json.dumps(output, indent=2))
     return 0
 
 

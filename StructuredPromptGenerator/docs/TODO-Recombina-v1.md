@@ -46,11 +46,11 @@ All project files belong inside `StructuredPromptGenerator/`, including document
 - Retain timestamps in every filename. Use one shared UTC save timestamp for the combined JSON and its four text exports so consumers can identify the matching set. Layout: `artifacts/YYYY-MM-DD-HH/primo-<timestamp>.json` and `artwork-element-A-<timestamp>.txt` (likewise B/C/D), with the folder date/hour also in UTC. Retain the existing UTC filename format including microseconds and the `Z` suffix.
 - Capture the save timestamp once for the set, so a write crossing an hour boundary cannot split its five related files across folders. Preserve previous files using exclusive creation rather than overwriting.
 
-## CLI workflow and text format for approval
+## Approved CLI workflow and text format
 
 - **Default generation/F5:** Generate the full Primo batch, save the combined JSON, and automatically export all four text files. Export requires no separate invocation or opt-in flag. Update the Visual Studio Debug arguments to select this complete workflow rather than concepts-only generation.
 - **Separate offline export:** Also provide a command accepting an existing combined JSON file. Validate it and write the four text exports without model configuration or LM Studio access. Reuse the same export transformation as automatic generation. Save the new exports under the current UTC date/hour with a fresh shared timestamp; preserve the input JSON and prior outputs. Report the source JSON and saved paths on stderr.
-- **Text format proposed for backlog approval:** Only element text, UTF-8 without a BOM, one physical line per element, embedded line breaks converted to spaces, no labels or blank separator lines, and a final newline. Canonical element text remains unchanged in JSON; normalization applies only to text exports.
+- **Text format:** Only element text, UTF-8 without a BOM, one physical line per element, embedded line breaks converted to spaces, no labels or blank separator lines, and a final newline. Canonical element text remains unchanged in JSON; normalization applies only to text exports.
 
 ## Prioritization
 
@@ -68,9 +68,9 @@ Score each factor from 1 to 10 using the evidence available at triage.
 | RC-02 | Generate complete A/B/C/D Primo candidates | 10 | 8 | 6 | 480 | Done |
 | RC-03 | Export A/B/C/D as line-oriented text | 9 | 9 | 8 | 648 | Done |
 | RC-04 | Connect the workflow to CLI and artifact saving | 9 | 8 | 7 | 504 | In progress |
-| RC-05 | Verify the complete workflow and document usage | 8 | 8 | 7 | 448 | Blocked |
+| RC-05 | Verify the complete workflow and document usage | 8 | 8 | 7 | 448 | In progress |
 
-Use **Ready** for work that can start, **In progress** for active work, **Blocked** when a dependency prevents progress, **Later** for deferred work, and **Done** only after acceptance criteria have been verified. Approval is recorded. Items remain blocked only by their implementation dependencies; RC-01 is complete. Suggested dependency order after approval: RC-01, RC-02, RC-03, RC-04, RC-05.
+Use **Ready** for work that can start, **In progress** for active work, **Blocked** when a dependency prevents progress, **Later** for deferred work, and **Done** only after acceptance criteria have been verified. Approval is recorded. RC-01 through RC-03 are complete; RC-04 and RC-05 have pending manual/live checks. Implementation follows this dependency order: RC-01, RC-02, RC-03, RC-04, RC-05.
 
 ## Backlog items
 
@@ -78,7 +78,7 @@ Use **Ready** for work that can start, **In progress** for active work, **Blocke
 
 Translate the approved Primo definition into an explicit data contract before orchestration is implemented. Prefer the existing batch schema when it fits. Add or change a contract only where needed to represent candidates, their grouping, and provenance. Keep prompt candidates separate from published-artwork records that require image-generation facts.
 
-Dependencies: backlog approval. Primo semantics, baseline counts, grouping, export row policy, UTC clock basis, and automatic plus offline export workflows are confirmed.
+Dependencies: approval recorded. Primo semantics, baseline counts, grouping, export row policy, UTC clock basis, and automatic plus offline export workflows are confirmed.
 
 **Acceptance criteria**
 
@@ -117,7 +117,7 @@ Verified: eight pipeline tests pass after the initial failing test run; 32 pipel
 
 Transform validated combined JSON into four timestamped text files with the base names `artwork-element-A`, `artwork-element-B`, `artwork-element-C`, and `artwork-element-D`. The export transformation must be usable without LM Studio. Keep formatting separate from model calls and artifact-directory decisions.
 
-Dependencies: RC-01 and approval of the proposed text format. The export-row decision is confirmed. RC-02 is not needed to develop this item against the sanitized fixture.
+Dependencies: RC-01 (complete); text format approved. The export-row decision is confirmed. RC-02 is not needed to develop this item against the sanitized fixture.
 
 **Acceptance criteria**
 
@@ -136,7 +136,7 @@ Verified: eight export tests pass after an initial failing test run. They recons
 
 Expose the approved full workflow through the existing CLI and save the combined JSON together with its four exports. Reuse current model/environment configuration and error conventions. Resolve run isolation and failure behavior without introducing a storage framework.
 
-Dependencies: RC-02, RC-03, and backlog approval. Files share UTC date/hour directories under ignored `artifacts/`, with timestamps distinguishing each saved set.
+Dependencies: RC-02 and RC-03 (complete); approval recorded. Files share UTC date/hour directories under ignored `artifacts/`, with timestamps distinguishing each saved set.
 
 **Acceptance criteria**
 
@@ -148,7 +148,8 @@ Dependencies: RC-02, RC-03, and backlog approval. Files share UTC date/hour dire
 - [x] Expose complete descriptions and deterministically assembled prompts for human inspection; do not invoke ComfyUI, render images, or publish automatically.
 - [x] Provide an offline export command for an existing combined JSON file. It neither requires model configuration nor contacts LM Studio, and rejects invalid input before creating exports. Test with model environment variables absent and a transport that fails if called.
 - [x] Offline export creates four files using a fresh shared UTC timestamp and the current hour folder, leaves the source JSON unchanged, and reports its source and output paths. Test repeated exports and preservation of previous files.
-- [ ] Update `StructuredPromptGenerator.pyproj` Debug arguments so F5 runs full Primo generation with automatic text export using the existing synthetic news fixture. Document the arguments and verify their CLI behavior with fake completions; record the manual Visual Studio smoke check.
+- [x] Update `StructuredPromptGenerator.pyproj` Debug arguments so F5 runs full Primo generation with automatic text export using the existing synthetic news fixture. Document the arguments and verify their CLI behavior with fake completions.
+- [ ] Record a manual Visual Studio F5 smoke check with LM Studio running.
 - [x] Keep generated results under ignored artifact storage. No generated private input or model output is committed.
 
 **Completion**  
@@ -162,16 +163,21 @@ Dependencies: RC-01 through RC-04. Any live run requires an explicitly configure
 
 **Acceptance criteria**
 
-- [ ] An offline end-to-end test exercises the real orchestration, validation, and exports with a fake transport, verifying all candidates, source mappings, and files rather than only their existence.
-- [ ] Extend opt-in LM Studio coverage to the complete approved workflow. Default tests still run without a model, server, or network.
+- [x] An offline end-to-end test exercises the real orchestration, validation, and exports with a fake transport, verifying all candidates, source mappings, and files rather than only their existence.
+- [x] Extend opt-in LM Studio coverage to the complete approved workflow. Default tests still run without a model, server, or network.
 - [ ] Evaluate C/D output against the current standalone styles workflow using the same versioned sanitized input and recorded model ID, available model configuration, system prompt/schema revisions, temperature, token budget, and reasoning setting. Keep generated evaluation output in ignored artifact storage.
 - [ ] Record structural completion rate and a documented review rubric for word-count compliance, A/B/C/D boundary adherence, style differentiation, and concept compatibility. Record the baseline and full-workflow results separately; do not claim a quality improvement from schema checks alone.
-- [ ] Update the project root README with the approved Primo definition, full generation command, automatic F5 export, JSON structure, UTC file layout, row counts/order, text normalization, failure behavior, and separate offline export command. Document actual verified commands and limitations.
-- [ ] Run `uv run --locked ruff check .`, `uv run --locked ruff format --check .`, and the full default suite with `uv run --locked pytest`. Record any live checks that cannot run and leave their criteria unchecked.
+- [x] Update the project root README with the approved Primo definition, full generation command, automatic F5 export, JSON structure, UTC file layout, row counts/order, text normalization, failure behavior, and separate offline export command. Document actual verified commands and limitations.
+- [x] Run `uv run --locked ruff check .`, `uv run --locked ruff format --check .`, and the full default suite with `uv run --locked pytest`. Record any live checks that cannot run and leave their criteria unchecked.
 
 **Completion**  
-Not started. Record verification results, evaluation metadata, limitations, and implementation commit here.
+Implemented: full offline CLI/F5-argument coverage, opt-in nine-call live smoke test, seventeen-call standalone-styles comparison, version/configuration metadata, structural and word-count metrics, failure reports, and the human review rubric. The evaluation harness is itself exercised offline with fake responses, including success, failure evidence, and opt-in gating. Final checks: Ruff lint/format pass; 55 default tests pass; two integration tests skip because LM_STUDIO_MODEL is not configured. No live output-quality result or manual Visual Studio run is claimed. The baseline evaluation and human review criteria remain unchecked. Commit: RC-05.
 
 ## Outside this delivery
 
 Element refinement, publication-text generation, publication records, image rendering, Secondo/Terzo mutation, intact-pair crossover, genetic breeding, fictional artists, compatibility ranking, UI/gallery work, parallel model calls, and resume/retry mechanisms are not scheduled. Future recombination must distinguish intact-pair operations from individual-element changes in lineage metadata, but implementing that machinery is not a prerequisite for Primo.
+
+## Remaining verification
+
+- Run F5 in Visual Studio with the configured model loaded in LM Studio, inspect all sixteen original Primos and the 8/8/16/16 exports, and record the result under RC-04.
+- Run the opt-in live smoke test and baseline evaluation using the README commands; record the exact model file/configuration and review both sets with the same rubric before marking RC-05 Done.
