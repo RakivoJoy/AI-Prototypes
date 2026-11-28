@@ -109,6 +109,9 @@ def test_primo_command_saves_complete_json_and_automatic_exports(
             "response_format": "json_schema",
         }
     output = json.loads(saved.read_text("utf-8"))
+    assert output["metadata"] == {
+        key: value for key, value in metadata.items() if key != "output_files"
+    }
     assert json.loads(capsys.readouterr().out) == output
     assert len(requests) == 9
     assert requests[0]["reasoning_effort"] == "low"
@@ -132,9 +135,12 @@ def test_primo_command_saves_complete_json_and_automatic_exports(
         )
 
 
+@pytest.mark.parametrize("with_metadata", [False, True])
 def test_offline_export_needs_no_model_and_preserves_source(
-    scratch_path, monkeypatch, capsys, primo_document
+    scratch_path, monkeypatch, capsys, primo_document, with_metadata
 ):
+    if with_metadata:
+        primo_document["metadata"] = {"version": 1, "requested_model": "fake"}
     batch = primo_document["batch"]
     batch["concepts"][0]["A"]["text"] = "Ångström 水"
     for index in (0, 8):

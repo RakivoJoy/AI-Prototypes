@@ -145,6 +145,8 @@ def main() -> int:
                 ),
                 "calls": calls,
             }
+            if args.task == "primo":
+                output = {**output, "metadata": metadata}
         paths = save_artifacts(
             output, task=args.task, root=ARTIFACTS_DIR, metadata=metadata
         )

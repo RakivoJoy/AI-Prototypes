@@ -53,6 +53,7 @@ The combined JSON follows [the Primo schema](schemas/primo.schema.json):
 
 - `batch` preserves the existing `0.2` batch structure: a unique `batch_id`, `status: "ready"`, original news, eight concepts with A/B, and sixteen associated styles with C/D. Each element retains its text, tags, and avoid_tags. Concept and style IDs are scoped to the batch.
 - `primos` contains sixteen records with `id`, `concept_id`, `style_id`, and `prompt`. Use the references to locate A/B/C/D in the batch. Each prompt joins the unchanged A, B, C, and D text in order with a space between elements; titles, news, and tags are metadata.
+- `metadata` records the generation run so the model, settings, timings, and token usage travel with the Primo JSON. Offline export accepts Primo files with or without this field.
 
 Styles and Primo records put the first style for each concept first, then the second style for each concept. For a one-based concept index `i`, candidate `i` uses A/B/C/D line `i`; candidate `i+8` uses A/B line `i` and C/D line `i+8`.
 
@@ -78,7 +79,7 @@ Successful `concepts`, `styles`, and `primo` runs save a separate `<prefix>-meta
 | `stream` | Whether the server sends the completion incrementally. |
 | `response_format` | The requested output format, currently JSON Schema. |
 
-The run's `completion_tokens` adds the counts reported by LM Studio. It is `null` when any call lacks a completion count. `output_files` lists the generated JSON and each text export by filename with its exact UTF-8 byte size and a rough token estimate (one token per four bytes, rounded up). The estimates include the text and formatting written by the CLI and can differ from counts produced by a model tokenizer.
+The run's `completion_tokens` adds the counts reported by LM Studio. It is `null` when any call lacks a completion count. The separate metadata file also includes `output_files`, which lists the generated JSON and each text export by filename with its exact UTF-8 byte size and a rough token estimate (one token per four bytes, rounded up). Keeping these statistics in the companion file lets them describe the final files, including the embedded metadata. Estimates can differ from counts produced by a model tokenizer.
 
 Folders and timestamps use UTC. Saves during the same hour share a folder. Each set starts with the same timestamp to the second, so its files sort together. Additional saves in the same second use a shared suffix such as `20261128T123456_002`. Existing files are never overwritten. Validation failures return a nonzero exit code without saving a completed batch. Ordinary write failures remove only files created by that save; generation JSON is written last. File sets are not transactions against process crashes, so inspect leftover files after an interrupted process. There is no retry/resume mechanism; rerunning generation makes new model calls. Offline export only recreates the text files.
 
