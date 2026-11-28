@@ -1,0 +1,27 @@
+"""Check that the command saves validated output without contacting LM Studio."""
+
+import json
+import re
+import sys
+
+from src import StructuredPromptGenerator as cli
+
+
+def test_cli_saves_timestamped_json(tmp_path, monkeypatch, capsys):
+    seed = tmp_path / "seed.json"
+    seed.write_text("{}", encoding="utf-8")
+    output = {"concepts": [{"title": "Example"}]}
+    monkeypatch.setattr(cli, "ARTIFACTS_DIR", tmp_path / "artifacts")
+    monkeypatch.setattr(cli, "generate", lambda *args, **kwargs: output)
+    monkeypatch.setattr(
+        sys, "argv", ["generator", "concepts", str(seed), "--model", "fake"]
+    )
+
+    assert cli.main() == 0
+
+    [saved] = (tmp_path / "artifacts").glob("*.json")
+    assert re.fullmatch(r"concepts-\d{8}T\d{12}Z\.json", saved.name)
+    assert json.loads(saved.read_text(encoding="utf-8")) == output
+    captured = capsys.readouterr()
+    assert json.loads(captured.out) == output
+    assert str(saved) in captured.err
