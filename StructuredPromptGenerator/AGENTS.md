@@ -17,6 +17,7 @@ Your responsibilities:
 
 
 ## General Code Practices
+- Keep user-editable application settings in configuration files. Read and validate them from code without hardcoding their values in source or IDE launch arguments. Keep credentials in environment variables or a secret store.
 - Avoid duplicated code when a meaningful abstraction exists.
 - Keep functions and classes focused.
 - Avoid unnecessary abstraction.
@@ -53,8 +54,8 @@ Do not introduce additional frameworks, libraries or dependencies unless they pr
 - Make atomic commits as each coherent change is ready. Keep its implementation and required tests together, and split independent tooling, behavior, and documentation changes where each commit can stand on its own. Review the staged diff and explain the purpose of each commit in its message.
 - Changes reach `main` through a reviewed pull request. Before publishing or syncing, check `git status --short --branch` and `git branch -vv`. The upstream must be the same-named branch on `origin`, or unset before first publication. Remove a mismatched upstream before proceeding. On first publication use `git push --set-upstream origin HEAD:refs/heads/<branch>` and use `main` as the PR base.
 - For tracked work, handle one backlog item at a time. Review the staged diff and commit the implementation and its backlog update together with the item ID. Check only verified criteria and mark the item **In progress** while a required check is pending.
-- For commits made by Codex, set both the Git author and committer to `OpenAI Codex <codex@example.invalid>` for the commit command only. Use the `GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL`, `GIT_COMMITTER_NAME`, and `GIT_COMMITTER_EMAIL` environment variables in the commit process. Keep the user's Git configuration for their manual commits.
-- Include an `AI-assisted-by: OpenAI Codex` trailer on commits made by Codex.
+- For commits made by Codex, set both the Git author and committer to `OpenAI Codex <37488539+RakivoJoy@users.noreply.github.com>` for the commit command only. Use the `GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL`, `GIT_COMMITTER_NAME`, and `GIT_COMMITTER_EMAIL` environment variables in the commit process. The noreply email provides GitHub attribution. Manual local commits use the user's `Rakiv` Git identity, and changes made on GitHub use the `RakivoJoy` account.
+- Start Codex commit subjects with `Codex:` so they are recognizable in GitHub's commit list. Include the `AI-assisted-by: OpenAI Codex` trailer.
 
 Use these branch naming conventions:
 - `feature/<short-description>` for new functionality.

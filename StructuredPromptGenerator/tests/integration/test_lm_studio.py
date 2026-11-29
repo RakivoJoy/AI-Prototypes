@@ -1,19 +1,22 @@
-"""Smoke test the two Recombina calls against a running LM Studio server."""
+"""Opt-in complete Primo smoke test and standalone styles comparison."""
 
 import json
 import os
 from functools import partial
-from pathlib import Path
+from hashlib import sha256
 
 import pytest
 
-from src.generation import generate
+from src.artifacts import save_artifacts
+from src.exports import element_texts
+from src.generation import ROOT, GenerationError, generate
 from src.lm_studio import request_completion
+from src.primo import generate_primo
 
 pytestmark = pytest.mark.lm_studio
 
 
-def test_recombina_concepts_then_styles_against_live_model():
+def test_complete_primo_against_live_model():
     # Require an explicit model even when someone collects the entire tests tree.
     model = os.environ.get("LM_STUDIO_MODEL")
     if not model:
@@ -23,14 +26,117 @@ def test_recombina_concepts_then_styles_against_live_model():
         base_url=os.environ.get("LM_STUDIO_BASE_URL", "http://127.0.0.1:1234/v1"),
         token=os.environ.get("LM_STUDIO_API_TOKEN"),
     )
-    fixture = Path(__file__).resolve().parents[1] / "fixtures" / "concepts-input.json"
+    fixture = ROOT / "tests/fixtures/concepts-input.json"
     seed = json.loads(fixture.read_text(encoding="utf-8"))
 
-    # Feed a generated concept into styles to exercise the real handoff.
-    concepts = generate("concepts", seed, model=model, send=send)["concepts"]
-    styles = generate("styles", {"concept": concepts[0]}, model=model, send=send)[
-        "styles"
+    document = generate_primo(seed, model=model, send=send)
+    paths = save_artifacts(document, task="primo", root=ROOT / "artifacts")
+
+    assert len(document["primos"]) == 16
+    assert len(paths) == 5
+    assert [len(text.splitlines()) for text in element_texts(document).values()] == [
+        8,
+        8,
+        16,
+        16,
     ]
 
-    assert len(concepts) == 8
-    assert len(styles) == 2
+
+def _word_counts(styles):
+    """Whitespace-separated word counts; semantic boundaries need human review."""
+    return {
+        letter: {
+            "counts": [len(style[letter]["text"].split()) for style in styles],
+            f"within_{minimum}_to_{maximum}": sum(
+                minimum <= len(style[letter]["text"].split()) <= maximum
+                for style in styles
+            ),
+            "total": len(styles),
+        }
+        for letter, minimum, maximum in (("C", 40, 50), ("D", 60, 70))
+    }
+
+
+def test_primo_quality_against_standalone_styles_baseline():
+    # This adds up to 17 calls; require a separate, deliberate opt-in.
+    model = os.environ.get("LM_STUDIO_MODEL")
+    if not model or os.environ.get("RECOMBINA_EVALUATE") != "1":
+        pytest.skip(
+            "Set LM_STUDIO_MODEL and RECOMBINA_EVALUATE=1 for quality comparison"
+        )
+    requests = []
+
+    def send(payload):
+        requests.append(
+            {
+                key: payload[key]
+                for key in ("model", "reasoning_effort", "temperature", "max_tokens")
+            }
+        )
+        return request_completion(
+            payload,
+            base_url=os.environ.get("LM_STUDIO_BASE_URL", "http://127.0.0.1:1234/v1"),
+            token=os.environ.get("LM_STUDIO_API_TOKEN"),
+        )
+
+    fixture = ROOT / "tests/fixtures/concepts-input.json"
+    seed = json.loads(fixture.read_text("utf-8"))
+    report = {
+        "evaluation_version": 2,
+        "fixture": {
+            "path": "tests/fixtures/concepts-input.json",
+            "sha256": sha256(fixture.read_bytes()).hexdigest(),
+        },
+        "model": model,
+        "server_model_configuration": os.environ.get(
+            "LM_STUDIO_MODEL_CONFIGURATION",
+            "Not supplied; record model file/quantization and server load settings manually",
+        ),
+        "asset_sha256": {
+            str(path.relative_to(ROOT)): sha256(path.read_bytes()).hexdigest()
+            for folder in ("prompts", "schemas")
+            for path in sorted((ROOT / folder).glob("*"))
+            if path.is_file()
+        },
+        "request_settings": requests,
+        "structural_completion": {
+            "pipeline": {"passed": 0, "attempted": 1},
+            "baseline_style_calls": {"passed": 0, "attempted": 0},
+        },
+        "human_review": {
+            "boundary_adherence": None,
+            "style_differentiation": None,
+            "concept_compatibility": None,
+            "painting_adherence": None,
+            "palette_variety": None,
+        },
+    }
+    baseline = []
+    try:
+        document = generate_primo(seed, model=model, send=send)
+        report["pipeline"] = document
+        report["structural_completion"]["pipeline"]["passed"] = 1
+        report["pipeline_word_counts"] = _word_counts(document["batch"]["styles"])
+        # Reuse the exact originating concepts so this isolates style generation.
+        for stored in document["batch"]["concepts"]:
+            concept = {key: value for key, value in stored.items() if key != "id"}
+            report["structural_completion"]["baseline_style_calls"]["attempted"] += 1
+            output = generate(
+                "styles",
+                {"concept": concept, "style_direction": "balanced"},
+                model=model,
+                send=send,
+            )
+            baseline.extend(
+                {"concept_id": stored["id"], **style} for style in output["styles"]
+            )
+            report["structural_completion"]["baseline_style_calls"]["passed"] += 1
+        report["baseline_word_counts"] = _word_counts(baseline)
+    except GenerationError as error:
+        report["error"] = str(error)
+        raise
+    finally:
+        report["baseline_styles"] = baseline
+        # Retain partial/failure evidence too, exclusively in ignored artifacts.
+        [path] = save_artifacts(report, task="evaluation", root=ROOT / "artifacts")
+        print(f"Evaluation evidence: {path}")

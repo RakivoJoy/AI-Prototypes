@@ -1,0 +1,2 @@
+[lm_studio]
+fallback_model = "qwen3.5-4b-instruct"

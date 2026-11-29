@@ -4,29 +4,174 @@ import argparse
 import json
 import os
 import sys
+import tomllib
+from collections.abc import Callable
 from datetime import UTC, datetime
 from functools import partial
 from pathlib import Path
+from time import perf_counter
 
-from src.generation import PROMPTS, ROOT, GenerationError, generate
-from src.lm_studio import request_completion
+from src.artifacts import save_artifacts
+from src.generation import (
+    PROMPTS,
+    ROOT,
+    GenerationError,
+    JsonObject,
+    ModelFailure,
+    generate,
+    validate_seed,
+)
+from src.lm_studio import load_model, loaded_model_ids, request_completion
+from src.primo import generate_primo
 
 ARTIFACTS_DIR = ROOT / "artifacts"
+CONFIG_PATH = ROOT / "config.toml"
+
+
+def _fallback_model() -> str:
+    try:
+        with CONFIG_PATH.open("rb") as config:
+            settings = tomllib.load(config)
+    except (OSError, UnicodeError, tomllib.TOMLDecodeError) as error:
+        raise GenerationError(
+            f"Could not read fallback configuration at {CONFIG_PATH}"
+        ) from error
+    server = settings.get("lm_studio")
+    model = server.get("fallback_model") if isinstance(server, dict) else None
+    if not isinstance(model, str) or not model.strip():
+        raise GenerationError(f"Set lm_studio.fallback_model in {CONFIG_PATH}")
+    return model.strip()
+
+
+def _generate_with_fallback(
+    args: argparse.Namespace,
+    seed: JsonObject,
+    calls: list[JsonObject],
+    connection: dict[str, str | None],
+) -> tuple[JsonObject, str, JsonObject | None]:
+    transport = partial(request_completion, **connection)
+    send = partial(_record_completion, send=transport, calls=calls)
+    task = "concepts" if args.task == "primo" else args.task
+    reasoning = args.concept_reasoning if task == "concepts" else args.style_reasoning
+    if not reasoning.strip() or (
+        args.task == "primo" and not args.style_reasoning.strip()
+    ):
+        raise GenerationError("Reasoning effort must not be blank")
+    if args.task == "primo":
+        run = partial(
+            generate_primo,
+            seed,
+            send=send,
+            concept_reasoning=args.concept_reasoning,
+            style_reasoning=args.style_reasoning,
+            style_direction=args.style_direction,
+        )
+    else:
+        run = partial(generate, task, seed, send=send, reasoning_effort=reasoning)
+    models = loaded_model_ids(**connection)
+    if args.model is not None:
+        if args.model not in models:
+            raise GenerationError(
+                "Requested model is not loaded in LM Studio. Load it there first."
+            )
+        return run(model=args.model), args.model, None
+    if len(models) > 1:
+        raise GenerationError(
+            "Multiple language models are loaded. Pass --model with a loaded ID: "
+            + ", ".join(models)
+        )
+    previous_model = models[0] if models else None
+    if previous_model is not None:
+        try:
+            return run(model=previous_model), previous_model, None
+        except ModelFailure as error:
+            print(f"Generation with {previous_model} failed: {error}", file=sys.stderr)
+    else:
+        # Check the input before requesting a model load for an empty server.
+        validate_seed(task, seed)
+    configured_model = _fallback_model()
+    print(
+        f"Starting generation with fallback model {configured_model}", file=sys.stderr
+    )
+    model = (
+        configured_model
+        if configured_model in models
+        else load_model(configured_model, **connection)
+    )
+    calls.clear()
+    output = run(model=model)
+    return (
+        output,
+        model,
+        {"previous_model": previous_model, "configured_model": configured_model},
+    )
+
+
+def _record_completion(
+    payload: JsonObject,
+    *,
+    send: Callable[[JsonObject], object],
+    calls: list[JsonObject],
+) -> object:
+    started = perf_counter()
+    response = send(payload)
+    call = {
+        "stage": payload["response_format"]["json_schema"]["name"],
+        "requested_model": payload["model"],
+        "elapsed_seconds": perf_counter() - started,
+        "settings": {
+            **{
+                key: payload[key]
+                for key in ("temperature", "max_tokens", "reasoning_effort", "stream")
+            },
+            "response_format": payload["response_format"]["type"],
+        },
+    }
+    if isinstance(response, dict):
+        if isinstance(response.get("model"), str):
+            call["reported_model"] = response["model"]
+        usage = response.get("usage")
+        if isinstance(usage, dict):
+            counts = {
+                key: usage[key]
+                for key in ("prompt_tokens", "completion_tokens", "total_tokens")
+                if type(usage.get(key)) is int and usage[key] >= 0
+            }
+            if counts:
+                call["usage"] = counts
+    calls.append(call)
+    return response
 
 
 def main() -> int:
-    """Save timestamped JSON and write the same document to stdout."""
+    """Generate JSON and automatic Primo exports, or export saved JSON offline."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("task", choices=PROMPTS)
-    parser.add_argument("input", type=Path, help="JSON file containing the seed input")
-    parser.add_argument("--model", default=os.environ.get("LM_STUDIO_MODEL"))
+    parser.add_argument("task", choices=[*PROMPTS, "primo", "export"])
+    parser.add_argument(
+        "input", type=Path, help="Seed JSON, or a saved Primo JSON for export"
+    )
+    parser.add_argument("--model", help="ID of an already loaded LM Studio model")
+    parser.add_argument(
+        "--concept-reasoning",
+        default="none",
+        help="LM Studio reasoning effort for concepts",
+    )
+    parser.add_argument(
+        "--style-reasoning",
+        default="none",
+        help="LM Studio reasoning effort for styles",
+    )
+    parser.add_argument(
+        "--style-direction",
+        default="balanced",
+        choices=["balanced", "traditional", "experimental"],
+        help="Style preference for the full Primo workflow",
+    )
     parser.add_argument(
         "--base-url",
         default=os.environ.get("LM_STUDIO_BASE_URL", "http://127.0.0.1:1234/v1"),
     )
     args = parser.parse_args()
-    if not args.model:
-        parser.error("provide --model or set LM_STUDIO_MODEL")
 
     # Accept the optional UTF-8 byte order mark emitted by some Windows editors.
     try:
@@ -35,27 +180,57 @@ def main() -> int:
         print(f"Could not read a UTF-8 JSON file at {args.input}", file=sys.stderr)
         return 1
 
-    # Bind connection settings here so generation can accept a fake transport in tests.
-    send = partial(
-        request_completion,
-        base_url=args.base_url,
-        token=os.environ.get("LM_STUDIO_API_TOKEN"),
-    )
+    connection = {
+        "base_url": args.base_url,
+        "token": os.environ.get("LM_STUDIO_API_TOKEN"),
+    }
+    calls: list[JsonObject] = []
     try:
-        output = generate(args.task, seed, model=args.model, send=send)
-        document = json.dumps(output, indent=2)
-        ARTIFACTS_DIR.mkdir(parents=True, exist_ok=True)
-        # UTC sorts consistently across time zones. Exclusive creation protects prior runs.
-        timestamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%S%fZ")
-        destination = ARTIFACTS_DIR / f"{args.task}-{timestamp}.json"
-        with destination.open("x", encoding="utf-8") as artifact:
-            artifact.write(document + "\n")
-    except (GenerationError, OSError) as error:
+        metadata = None
+        if args.task == "export":
+            output = seed
+        else:
+            started_at = datetime.now(UTC)
+            started = perf_counter()
+            output, model, fallback = _generate_with_fallback(
+                args, seed, calls, connection
+            )
+            completion_tokens = [
+                call["usage"]["completion_tokens"]
+                for call in calls
+                if "completion_tokens" in call.get("usage", {})
+            ]
+            metadata = {
+                "version": 1,
+                "task": args.task,
+                "started_at_utc": started_at.isoformat(),
+                "requested_model": model,
+                "elapsed_seconds": perf_counter() - started,
+                "completion_tokens": (
+                    sum(completion_tokens)
+                    if calls and len(completion_tokens) == len(calls)
+                    else None
+                ),
+                "calls": calls,
+            }
+            if fallback is not None:
+                metadata["fallback"] = fallback
+            if args.task == "primo":
+                output = {**output, "metadata": metadata}
+        paths = save_artifacts(
+            output, task=args.task, root=ARTIFACTS_DIR, metadata=metadata
+        )
+    except (GenerationError, OSError, UnicodeError) as error:
         print(error, file=sys.stderr)
         return 1
     # Keep stdout usable as JSON input to the next tool. Errors go to stderr.
-    print(f"Saved {destination}", file=sys.stderr)
-    print(document)
+    if args.task == "export":
+        print(f"Exported from {args.input}", file=sys.stderr)
+    for path in paths:
+        print(f"Saved {path}", file=sys.stderr)
+    if args.task != "export":
+        # ASCII escapes keep redirected stdout portable across Windows code pages.
+        print(json.dumps(output, indent=2))
     return 0
 
 

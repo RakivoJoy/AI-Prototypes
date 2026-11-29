@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Recombina Canvas v0.2 — element",
+  "type": "object",
+  "properties": {
+    "element": {
+      "type": "string",
+      "enum": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "organic",
+          "geometric",
+          "figurative",
+          "abstract",
+          "architectural",
+          "botanical",
+          "animal",
+          "human",
+          "object",
+          "landscape",
+          "sparse",
+          "dense",
+          "layered",
+          "rhythmic",
+          "symmetrical",
+          "asymmetrical",
+          "restrained",
+          "intense",
+          "delicate",
+          "monumental",
+          "playful",
+          "solemn",
+          "hopeful",
+          "ambiguous",
+          "tactile",
+          "smooth",
+          "graphic",
+          "atmospheric",
+          "high_contrast",
+          "low_contrast"
+        ]
+      },
+      "minItems": 2,
+      "maxItems": 5
+    },
+    "avoid_tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "organic",
+          "geometric",
+          "figurative",
+          "abstract",
+          "architectural",
+          "botanical",
+          "animal",
+          "human",
+          "object",
+          "landscape",
+          "sparse",
+          "dense",
+          "layered",
+          "rhythmic",
+          "symmetrical",
+          "asymmetrical",
+          "restrained",
+          "intense",
+          "delicate",
+          "monumental",
+          "playful",
+          "solemn",
+          "hopeful",
+          "ambiguous",
+          "tactile",
+          "smooth",
+          "graphic",
+          "atmospheric",
+          "high_contrast",
+          "low_contrast"
+        ]
+      },
+      "minItems": 0,
+      "maxItems": 3
+    }
+  },
+  "required": [
+    "element",
+    "text",
+    "tags",
+    "avoid_tags"
+  ],
+  "additionalProperties": false
+}
