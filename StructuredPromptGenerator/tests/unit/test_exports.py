@@ -64,26 +64,6 @@ def test_identical_text_from_distinct_sources_is_not_deduplicated(primo_document
     assert lines[0] == lines[1]
 
 
-def test_commas_are_replaced_only_in_all_four_exports(primo_document):
-    batch = primo_document["batch"]
-    for sources, letters in ((batch["concepts"], "AB"), (batch["styles"], "CD")):
-        for source in sources:
-            for letter in letters:
-                source[letter]["text"] = f"{letter}: red, blue,\ngreen."
-    for index, candidate in enumerate(primo_document["primos"]):
-        candidate["prompt"] = assemble_prompt(
-            batch["concepts"][index % 8], batch["styles"][index]
-        )
-    original = copy.deepcopy(primo_document)
-
-    texts = element_texts(primo_document)
-
-    for letter, count in (("A", 8), ("B", 8), ("C", 16), ("D", 16)):
-        assert texts[letter] == f"{letter}: red; blue; green.\n" * count
-        assert "," not in texts[letter]
-    assert primo_document == original
-
-
 def test_export_rejects_bad_input_before_producing_text(primo_document):
     del primo_document["batch"]["styles"][0]["D"]
 

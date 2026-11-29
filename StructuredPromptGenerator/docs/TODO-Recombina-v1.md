@@ -50,7 +50,7 @@ All project files belong inside `StructuredPromptGenerator/`, including document
 
 - **Default generation/F5:** Generate the full Primo batch, save the combined JSON, and automatically export all four text files. Export requires no separate invocation or opt-in flag. Update the Visual Studio Debug arguments to select this complete workflow rather than concepts-only generation.
 - **Separate offline export:** Also provide a command accepting an existing combined JSON file. Validate it and write the four text exports without model configuration or LM Studio access. Reuse the same export transformation as automatic generation. Save the new exports under the current UTC date/hour with a fresh shared timestamp; preserve the input JSON and prior outputs. Report the source JSON and saved paths on stderr.
-- **Text format:** Only element text, UTF-8 without a BOM, one physical line per element, embedded line breaks converted to spaces, commas replaced with semicolons for ComfyUI delimiter compatibility, no labels or blank separator lines, and a final newline. Canonical element text remains unchanged in JSON; normalization applies only to text exports.
+- **Text format:** Only element text, UTF-8 without a BOM, one physical line per element, embedded line breaks converted to spaces, no labels or blank separator lines, and a final newline. Canonical element text remains unchanged in JSON; normalization applies only to text exports.
 
 ## Prioritization
 
