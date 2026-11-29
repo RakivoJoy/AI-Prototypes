@@ -51,7 +51,23 @@ def test_quality_comparison_records_versions_settings_counts_and_baseline(
     assert len(report["request_settings"]) == 17
     assert "token" not in report["request_settings"][0]
     assert report["pipeline_word_counts"]["C"]["total"] == 16
-    assert report["baseline_word_counts"]["D"]["within_40_to_50"] == 0
+    assert report["baseline_word_counts"]["D"]["within_60_to_70"] == 0
+    assert report["evaluation_version"] == 2
+    assert report["human_review"]["painting_adherence"] is None
+    assert report["human_review"]["palette_variety"] is None
+    # Compare batch-aware generation with independent standalone calls.
+    assert (
+        len(
+            json.loads(requests[8]["messages"][1]["content"])[
+                "previous_color_descriptions"
+            ]
+        )
+        == 14
+    )
+    assert all(
+        "previous_color_descriptions" not in json.loads(r["messages"][1]["content"])
+        for r in requests[9:]
+    )
     assert report["human_review"]["boundary_adherence"] is None
 
 
@@ -83,3 +99,19 @@ def test_quality_comparison_requires_separate_opt_in(evaluation_runner, monkeypa
         run()
 
     assert requests == []
+
+
+def test_word_counts_use_separate_c_and_d_ranges():
+    namespace = runpy.run_path(str(ROOT / "tests/integration/test_lm_studio.py"))
+    counts = namespace["_word_counts"]
+    styles = [
+        {"C": {"text": "word " * c}, "D": {"text": "word " * d}}
+        for c, d in [(39, 59), (40, 60), (50, 70), (51, 71)]
+    ]
+
+    result = counts(styles)
+
+    assert result == {
+        "C": {"counts": [39, 40, 50, 51], "within_40_to_50": 2, "total": 4},
+        "D": {"counts": [59, 60, 70, 71], "within_60_to_70": 2, "total": 4},
+    }

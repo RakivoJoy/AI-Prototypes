@@ -19,7 +19,9 @@ Every candidate has exactly four ordered elements:
 | C | Surface & Paint Handling | Medium, material, texture, mark-making and rendering technique | Subject, composition, emotional narrative, palette and lighting |
 | D | Color & Light | Palette, color relationships, illumination, contrast and tonal values | Subject, layout, emotional narrative and material technique |
 
-A + B form the **Concept**. C + D form the **Style**. Keep the boundaries strict, with limited flexibility where natural language requires it. Each element must be meaningful independently and suitable for later recombination. Traditional and experimental media are both valid; C is not restricted to literal painting.
+A + B form the **Concept**. C + D form the **Style**. Keep the boundaries strict, with limited flexibility where natural language requires it. Each element must be meaningful independently and suitable for later recombination. The current generator focuses on painting, including traditional, contemporary, and experimental painting techniques, with a coherent paint medium per style and no mixed media. Broader medium families remain in the storage schemas for compatibility with existing documents.
+
+Writing targets are A 40–50 words, B 30–50, C 40–50, and D 60–70. D names a palette and explains its color relationships and light. Each styles call receives earlier D descriptions from the same batch to encourage variety across all sixteen styles, while preserving concept compatibility. Palette variety and painting adherence require human review; JSON validation checks structure.
 
 ## Primo and future recombination
 

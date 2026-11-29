@@ -111,11 +111,14 @@ def test_rejects_unknown_news_id():
         )
 
 
-def test_styles_passes_through_originating_concept_and_direction():
+@pytest.mark.parametrize("previous", [None, [], ["Violet shadows with amber accents."]])
+def test_styles_passes_through_originating_concept_and_direction(previous):
     seed = {
         "concept": concept_output()["concepts"][0],
         "style_direction": "experimental",
     }
+    if previous is not None:
+        seed["previous_color_descriptions"] = previous
     element = {
         "text": "A test fragment.",
         "tags": ["graphic", "restrained"],
@@ -142,3 +145,16 @@ def test_styles_passes_through_originating_concept_and_direction():
         return completion(json.dumps(output))
 
     assert generate("styles", seed, model="test-model", send=fake_request) == output
+
+
+@pytest.mark.parametrize("previous", ["red", [42], [""], ["  "], ["blue"] * 15])
+def test_invalid_color_history_fails_before_calling_model(previous):
+    seed = {
+        "concept": concept_output()["concepts"][0],
+        "previous_color_descriptions": previous,
+    }
+
+    with pytest.raises(GenerationError, match="Invalid styles input"):
+        generate(
+            "styles", seed, model="fake", send=lambda _: pytest.fail("model called")
+        )

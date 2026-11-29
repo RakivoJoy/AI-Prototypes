@@ -36,6 +36,12 @@ def test_generates_original_pairings_and_preserves_all_source_data(
         assert supplied == {
             "concept": {k: v for k, v in concept.items() if k != "id"},
             "style_direction": "experimental",
+            "previous_color_descriptions": [
+                style["D"]["text"]
+                for earlier in primo_document["batch"]["concepts"][:index]
+                for style in primo_document["batch"]["styles"]
+                if style["concept_id"] == earlier["id"]
+            ],
         }
         assert request["reasoning_effort"] == "medium"
         assert request["model"] == "fake"

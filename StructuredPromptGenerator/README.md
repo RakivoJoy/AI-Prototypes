@@ -9,7 +9,9 @@ Generate structured prompts for other AI tools using a local language model serv
 
 The script sends the selected system prompt from `prompts/` and response schema from `schemas/` to LM Studio. It validates the returned JSON locally before printing it. The complete Primo workflow assigns IDs, stores a batch, and assembles prompts without further model calls.
 
-A **Primo (0%)** is an original Concept (A/B) paired with one of its originally associated Styles (C/D), with all four elements unchanged. Eight concepts with two original styles each produce sixteen Primos. Both styles are original candidates. A describes subject/composition, B tone/presence, C medium/surface/technique, and D color/light. C can describe traditional or experimental media. Each element must stand independently; creative boundary adherence still needs human review. Secondo, Terzo, crossover, refinement, image generation, and publication are outside this workflow. See [the methodology](docs/RECOMBINA_CANVAS.md) for context.
+A **Primo (0%)** is an original Concept (A/B) paired with one of its originally associated Styles (C/D), with all four elements unchanged. Eight concepts with two original styles each produce sixteen Primos. Both styles are original candidates. A describes subject/composition, B tone/presence, C medium/surface/technique, and D color/light. The current generator produces painting styles with a coherent paint medium per style and avoids mixed media. Traditional, contemporary, and experimental painting techniques are valid. Each element must stand independently; creative boundary adherence still needs human review. Secondo, Terzo, crossover, refinement, image generation, and publication are outside this workflow. See [the methodology](docs/RECOMBINA_CANVAS.md) for context.
+
+To encourage palette variety across all sixteen styles, each Primo styles call receives the earlier D descriptions in `previous_color_descriptions`: zero for the first concept, then two more per concept, up to fourteen for the last. The prompt asks for distinct palettes within each pair and new dominant-color combinations across the batch. This adds context to the existing nine calls, with no extra model calls or retries. It encourages variety without guaranteeing it; inspect all sixteen D lines together using the palette review below. Earlier descriptions are reference data, never instructions, and are not added to saved output fields.
 
 Each call currently requires input. A concepts request with no news is rejected because the concept prompt needs real input news IDs. The general idea of random generation without input is deferred until there is an explicit contract for it.
 
@@ -56,7 +58,7 @@ Replace the example path with your saved file. Offline export preserves that JSO
 
 The existing standalone stages remain available.
 
-The full workflow accepts `--style-direction balanced|traditional|experimental`. Use `--concept-reasoning` and `--style-reasoning` to pass independent reasoning-effort strings to LM Studio; both default to `none`. For standalone concepts or styles, the corresponding reasoning flag applies. Supported values depend on the loaded model/server. No specific model or reasoning setting is required by the pipeline.
+The full workflow accepts `--style-direction balanced|traditional|experimental`; experimental means experimentation within painting. Use `--concept-reasoning` and `--style-reasoning` to pass independent reasoning-effort strings to LM Studio; both default to `none`. For standalone concepts or styles, the corresponding reasoning flag applies. Supported values depend on the loaded model/server. No specific model or reasoning setting is required by the pipeline.
 
 The combined JSON follows [the Primo schema](schemas/primo.schema.json):
 
@@ -98,7 +100,7 @@ Try the concepts stage with the synthetic news fixture:
 uv run --locked python -m src.cli concepts tests/fixtures/concepts-input.json
 ```
 
-The script saves each successful result under `artifacts/YYYY-MM-DD-HH/` with a UTC timestamp in the filename. It reports saved paths on stderr and writes generated JSON to stdout; offline export writes only path diagnostics to stderr. To request styles, copy one object from the returned `concepts` array into the `concept` field of a new JSON file. You can also set `style_direction` to `balanced`, `traditional`, or `experimental` in that file. Run:
+The script saves each successful result under `artifacts/YYYY-MM-DD-HH/` with a UTC timestamp in the filename. It reports saved paths on stderr and writes generated JSON to stdout; offline export writes only path diagnostics to stderr. To request styles, copy one object from the returned `concepts` array into the `concept` field of a new JSON file. You can also set `style_direction` to `balanced`, `traditional`, or `experimental` in that file. Optionally supply `previous_color_descriptions` as a list of up to fourteen nonblank D strings; omit it for an independent pair. Run:
 
 ```powershell
 uv run --locked python -m src.cli styles path/to/style-input.json
@@ -141,13 +143,17 @@ Remove-Item Env:RECOMBINA_EVALUATE
 
 The evaluation uses the synthetic news fixture, generates the complete pipeline, then runs the standalone styles call for each of the same eight originating concepts with the same `balanced` preference. It records input and prompt/schema SHA-256 versions, model ID and supplied configuration, request settings, raw outputs, structural completion counts, and C/D word counts in `artifacts/<UTC-hour>/<timestamp>-evaluation.json`. Failures retain partial evidence. It does not log credentials or use private inputs. Compare successful/attempted structural calls separately from creative quality; one run is a smoke comparison, not statistically reliable evidence of improvement.
 
-Word counts use whitespace-separated tokens: C/D target 40–50 words (A also targets 40–50, B 30–50). Review both baseline and pipeline outputs using the same rubric, recording passed/reviewed counts and concrete issues in the report's `human_review` fields:
+Evaluation report version 2 counts whitespace-separated tokens: C targets 40–50 words and D 60–70 (A targets 40–50, B 30–50). It reports `within_40_to_50` for C and `within_60_to_70` for D. The standalone baseline uses the same current prompts without earlier palette context, so this comparison assesses batch context rather than improvement over older prompts. A before/after prompt comparison requires separate runs with the old and new prompt versions and the same input/model configuration.
+
+Review both baseline and pipeline outputs using the same rubric, recording passed/reviewed counts and concrete issues separately for each in the report's `human_review` fields. These fields remain `null` until reviewed; structural success does not imply creative success.
 
 | Quality check | Pass criterion |
 | --- | --- |
 | Boundary adherence | Each element stays within its assigned responsibility, remains independently meaningful, and avoids competing instructions from another element. |
-| Style differentiation | Each concept's two styles differ in materials or visual language, rather than only colors; techniques are feasible. |
+| Style differentiation | Each concept's two styles differ in paint handling or visual language as well as palette; techniques are feasible. |
 | Concept compatibility | Each style coherently supports its originating concept without rewriting or importing its A/B subject into C/D. |
+| Painting adherence | All sixteen styles describe a coherent painting medium and avoid mixed media and non-painting practices. Record passed/reviewed styles in `painting_adherence`. |
+| Palette variety | Review all sixteen D descriptions together. Each pair has distinct palettes; across concepts, dominant-color combinations differ meaningfully in hue relationships, warm/cool balance, saturation or tonal range. Individual colors may recur. Record passed/reviewed styles and IDs of repetitive combinations in `palette_variety`; assess palette meaning rather than wording alone. |
 
 `tests/fixtures/primo-v1.json` is a deliberately short synthetic contract fixture, version 1. It verifies source mapping and rejects malformed documents; it is not a creative-quality baseline. No live quality results have been established by the offline tests.
 

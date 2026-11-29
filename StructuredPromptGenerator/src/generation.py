@@ -52,6 +52,11 @@ def validate_seed(task: str, seed: JsonObject) -> JsonObject:
         properties = {
             "concept": concept_schema["properties"]["concepts"]["items"],
             "style_direction": {"enum": ["balanced", "traditional", "experimental"]},
+            "previous_color_descriptions": {
+                "type": "array",
+                "items": {"type": "string", "pattern": r"\S"},
+                "maxItems": 14,
+            },
         }
         required = ["concept"]
         output_schema = _read_schema(task)

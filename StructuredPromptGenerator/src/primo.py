@@ -37,19 +37,26 @@ def generate_primo(
     )["concepts"]
     stored_concepts = []
     style_pairs = []
+    previous_color_descriptions = []
     for index, concept in enumerate(concepts, 1):
         concept_id = f"concept-{index}"
         stored_concepts.append({"id": concept_id, **concept})
         try:
             styles = generate(
                 "styles",
-                {"concept": concept, "style_direction": style_direction},
+                {
+                    "concept": concept,
+                    "style_direction": style_direction,
+                    "previous_color_descriptions": previous_color_descriptions.copy(),
+                },
                 model=model,
                 send=send,
                 reasoning_effort=style_reasoning,
             )["styles"]
         except GenerationError as error:
             raise type(error)(f"Styles for concept {index} failed: {error}") from None
+        # Share only color/light context, without importing earlier subjects or media.
+        previous_color_descriptions.extend(style["D"]["text"] for style in styles)
         style_pairs.append(
             [
                 {"id": f"style-{index}-{slot}", "concept_id": concept_id, **style}

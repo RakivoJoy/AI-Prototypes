@@ -2,6 +2,8 @@
 
 These JSON schemas define the Recombina Canvas v0.2 data contracts.
 
+Painting-only generation, avoidance of mixed media, palette variety, and word-count targets are prompt policies and evaluation criteria. The schemas retain broader medium families so existing saved documents remain valid. Schema validation alone does not verify these creative requirements. Styles input validation in `src/generation.py` also permits optional `previous_color_descriptions`: up to fourteen nonblank D strings used as batch context, without changing the output contract.
+
 - [Concepts](concepts.schema.json) and [styles](styles.schema.json) are the model response contracts for the two generation calls.
 - [Batch](batch.schema.json) describes news, concepts, and styles as stored by the application. The first script reuses its news definition for concepts input validation.
 - [Generation job](generation-job.schema.json) describes a later image-generation request and its provenance.

@@ -47,12 +47,13 @@ def _word_counts(styles):
     return {
         letter: {
             "counts": [len(style[letter]["text"].split()) for style in styles],
-            "within_40_to_50": sum(
-                40 <= len(style[letter]["text"].split()) <= 50 for style in styles
+            f"within_{minimum}_to_{maximum}": sum(
+                minimum <= len(style[letter]["text"].split()) <= maximum
+                for style in styles
             ),
             "total": len(styles),
         }
-        for letter in "CD"
+        for letter, minimum, maximum in (("C", 40, 50), ("D", 60, 70))
     }
 
 
@@ -81,7 +82,7 @@ def test_primo_quality_against_standalone_styles_baseline():
     fixture = ROOT / "tests/fixtures/concepts-input.json"
     seed = json.loads(fixture.read_text("utf-8"))
     report = {
-        "evaluation_version": 1,
+        "evaluation_version": 2,
         "fixture": {
             "path": "tests/fixtures/concepts-input.json",
             "sha256": sha256(fixture.read_bytes()).hexdigest(),
@@ -106,6 +107,8 @@ def test_primo_quality_against_standalone_styles_baseline():
             "boundary_adherence": None,
             "style_differentiation": None,
             "concept_compatibility": None,
+            "painting_adherence": None,
+            "palette_variety": None,
         },
     }
     baseline = []
