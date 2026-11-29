@@ -54,7 +54,7 @@ Export the four text files again from a saved Primo JSON, without LM Studio or m
 uv run --locked python -m src.cli export artifacts/2026-11-28-12/20261128T123456-primo.json
 ```
 
-Replace the example path with your saved file. Offline export preserves that JSON and saves a fresh set of text files under the current UTC hour. Both workflows use the same export logic. A/B each have eight concept lines; C/D each have sixteen style lines. C/D lines 1–8 align with A/B lines 1–8, and C/D lines 9–16 align with those same A/B lines for the second styles. Files contain UTF-8 text without a BOM, one element per line, with embedded line breaks converted to spaces and a final newline.
+Replace the example path with your saved file. Offline export preserves that JSON and saves a fresh set of text files under the current UTC hour. Both workflows use the same export logic. A/B each have eight concept lines; C/D each have sixteen style lines. C/D lines 1–8 align with A/B lines 1–8, and C/D lines 9–16 align with those same A/B lines for the second styles. Files contain UTF-8 text without a BOM, one element per line, with embedded line breaks converted to spaces and a final newline. Commas are replaced with semicolons in all four text exports for ComfyUI readers that treat commas as item separators. The original element text and assembled prompts in JSON retain their punctuation. To apply this to an older batch, run offline export again; existing files are preserved.
 
 The existing standalone stages remain available.
 
