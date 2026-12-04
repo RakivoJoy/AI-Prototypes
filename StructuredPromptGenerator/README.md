@@ -36,7 +36,7 @@ The app checks loaded instances through the [native model list](https://lmstudio
 
 ## Run from Visual Studio
 
-After `uv sync --locked`, open the Python project in Visual Studio, select the **Debug** configuration, and press **F5** with LM Studio running. The project launches the complete Primo workflow with the latest Positive News digest, using the project's `.venv` interpreter. One concepts call and eight styles calls produce sixteen Primo candidates. Every successful run automatically saves the combined JSON, generation metadata, and four text exports under `artifacts/YYYY-MM-DD-HH/` (UTC), with a shared timestamp in their filenames.
+After `uv sync --locked`, open the Python project in Visual Studio, select the **Debug** configuration, and press **F5** with LM Studio running. The project launches the complete Primo workflow with the latest Positive News digest, using the project's `.venv` interpreter. One concepts call and eight styles calls produce sixteen Primo candidates. Every successful run automatically saves the combined JSON, generation metadata, four element files, and `headlines.txt` in a timestamped run folder under `artifacts/YYYY-MM-DD-HH/` (UTC).
 
 To switch models for F5, change the loaded model in LM Studio. To change the input or select among loaded instances, edit **Project Properties → Debug → Script Arguments**.
 
@@ -57,10 +57,10 @@ uv run --locked python -m src.cli primo tests/fixtures/concepts-input.json
 Export the four text files again from a saved Primo JSON, without LM Studio or model configuration:
 
 ```powershell
-uv run --locked python -m src.cli export artifacts/2026-11-28-12/20261128T123456-primo.json
+uv run --locked python -m src.cli export artifacts/2026-11-28-12/20261128T123456/20261128T123456-primo.json
 ```
 
-Replace the example path with your saved file. Offline export preserves that JSON and saves a fresh set of text files under the current UTC hour. Both workflows use the same export logic. A/B each have eight concept lines; C/D each have sixteen style lines. C/D lines 1–8 align with A/B lines 1–8, and C/D lines 9–16 align with those same A/B lines for the second styles. Files contain UTF-8 text without a BOM, one element per line, with embedded line breaks converted to spaces and a final newline.
+Replace the example path with your saved file. Offline export preserves that JSON and saves a fresh set of element files in a new run folder under the current UTC hour. Both workflows use the same element export logic. A/B each have eight concept lines; C/D each have sixteen style lines. C/D lines 1–8 align with A/B lines 1–8, and C/D lines 9–16 align with those same A/B lines for the second styles. Files contain UTF-8 text without a BOM, one element per line, with embedded line breaks converted to spaces and a final newline.
 
 The existing standalone stages remain available.
 
@@ -77,14 +77,17 @@ Styles and Primo records put the first style for each concept first, then the se
 For example, a completed run produces:
 
 ```text
-artifacts/2026-11-28-12/
+artifacts/2026-11-28-12/20261128T123456/
   20261128T123456-primo.json
-  20261128T123456-artwork-element-A.txt
-  20261128T123456-artwork-element-B.txt
-  20261128T123456-artwork-element-C.txt
-  20261128T123456-artwork-element-D.txt
+  A.txt
+  B.txt
+  C.txt
+  D.txt
+  headlines.txt
   20261128T123456-metadata.json
 ```
+
+`headlines.txt` contains the first four headlines from the Primo input, in input order. It has one headline per line, with embedded line breaks converted to spaces.
 
 Successful `concepts`, `styles`, and `primo` runs save a separate `<prefix>-metadata.json` file. It records the UTC start time, requested model, and elapsed generation time in seconds through validation and assembly, before saving files. Each LM Studio request records its stage and elapsed time from the client, including transport and response decoding. If LM Studio returns a model ID or token usage, those fields appear on that call. The metadata file contains no prompt text, responses, or credentials. Offline export accepts older Primo JSON and writes only element files.
 
@@ -98,7 +101,7 @@ Successful `concepts`, `styles`, and `primo` runs save a separate `<prefix>-meta
 
 The run's `completion_tokens` adds the counts reported by LM Studio. It is `null` when any call lacks a completion count. The separate metadata file also includes `output_files`, which lists the generated JSON and each text export by filename with its exact UTF-8 byte size and a rough token estimate (one token per four bytes, rounded up). Keeping these statistics in the companion file lets them describe the final files, including the embedded metadata. Estimates can differ from counts produced by a model tokenizer.
 
-Folders and timestamps use UTC. Saves during the same hour share a folder. Each set starts with the same timestamp to the second, so its files sort together. Additional saves in the same second use a shared suffix such as `20261128T123456_002`. Existing files are never overwritten. Validation failures return a nonzero exit code without saving a completed batch. Ordinary write failures remove only files created by that save; generation JSON is written last. File sets are not transactions against process crashes, so inspect leftover files after an interrupted process. There is no retry/resume mechanism; rerunning generation makes new model calls. Offline export only recreates the text files.
+Folders and timestamps use UTC. Each save gets a run folder named for its timestamp to the second inside the UTC hour folder. Additional saves in the same second use a suffix such as `20261128T123456_002`. Existing files are never overwritten. Validation failures return a nonzero exit code without saving a completed batch. On an ordinary write failure, the app removes the files and run folder created by that save. It writes the generation JSON last. File sets are not transactions against process crashes, so inspect leftover files after an interrupted process. There is no retry/resume mechanism; rerunning generation makes new model calls. Offline export only recreates the text files.
 
 Try the concepts stage with the synthetic news fixture:
 
@@ -106,7 +109,7 @@ Try the concepts stage with the synthetic news fixture:
 uv run --locked python -m src.cli concepts tests/fixtures/concepts-input.json
 ```
 
-The script saves each successful result under `artifacts/YYYY-MM-DD-HH/` with a UTC timestamp in the filename. It reports saved paths on stderr and writes generated JSON to stdout; offline export writes only path diagnostics to stderr. To request styles, copy one object from the returned `concepts` array into the `concept` field of a new JSON file. You can also set `style_direction` to `balanced`, `traditional`, or `experimental` in that file. Optionally supply `previous_color_descriptions` as a list of up to fourteen nonblank D strings; omit it for an independent pair. Run:
+The script saves each successful result in a timestamped run folder under `artifacts/YYYY-MM-DD-HH/`. It reports saved paths on stderr and writes generated JSON to stdout; offline export writes only path diagnostics to stderr. To request styles, copy one object from the returned `concepts` array into the `concept` field of a new JSON file. You can also set `style_direction` to `balanced`, `traditional`, or `experimental` in that file. Optionally supply `previous_color_descriptions` as a list of up to fourteen nonblank D strings; omit it for an independent pair. Run:
 
 ```powershell
 uv run --locked python -m src.cli styles path/to/style-input.json
@@ -147,7 +150,7 @@ uv run --locked pytest tests/integration -k quality -s
 Remove-Item Env:RECOMBINA_EVALUATE
 ```
 
-The evaluation uses the synthetic news fixture, generates the complete pipeline, then runs the standalone styles call for each of the same eight originating concepts with the same `balanced` preference. It records input and prompt/schema SHA-256 versions, model ID and supplied configuration, request settings, raw outputs, structural completion counts, and C/D word counts in `artifacts/<UTC-hour>/<timestamp>-evaluation.json`. Failures retain partial evidence. It does not log credentials or use private inputs. Compare successful/attempted structural calls separately from creative quality; one run is a smoke comparison, not statistically reliable evidence of improvement.
+The evaluation uses the synthetic news fixture, generates the complete pipeline, then runs the standalone styles call for each of the same eight originating concepts with the same `balanced` preference. It records input and prompt/schema SHA-256 versions, model ID and supplied configuration, request settings, raw outputs, structural completion counts, and C/D word counts in `artifacts/<UTC-hour>/<timestamp>/<timestamp>-evaluation.json`. Failures retain partial evidence. It does not log credentials or use private inputs. Compare successful/attempted structural calls separately from creative quality; one run is a smoke comparison, not statistically reliable evidence of improvement.
 
 Evaluation report version 2 counts whitespace-separated tokens: C targets 40–50 words and D 60–70 (A targets 40–50, B 30–50). It reports `within_40_to_50` for C and `within_60_to_70` for D. The standalone baseline uses the same current prompts without earlier palette context, so this comparison assesses batch context rather than improvement over older prompts. A before/after prompt comparison requires separate runs with the old and new prompt versions and the same input/model configuration.
 

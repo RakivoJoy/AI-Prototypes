@@ -33,7 +33,7 @@ def test_complete_primo_against_live_model():
     paths = save_artifacts(document, task="primo", root=ROOT / "artifacts")
 
     assert len(document["primos"]) == 16
-    assert len(paths) == 5
+    assert len(paths) == 6
     assert [len(text.splitlines()) for text in element_texts(document).values()] == [
         8,
         8,

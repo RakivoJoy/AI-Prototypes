@@ -28,9 +28,10 @@ def test_same_hour_shares_folder_and_different_hours_do_not(scratch_path):
         saved_at=datetime(2026, 11, 28, 13, tzinfo=UTC),
     )
 
-    assert first[0].parent == second[0].parent == scratch_path / "2026-11-28-12"
-    assert third[0].parent == scratch_path / "2026-11-28-13"
-    assert first[0] != second[0]
+    hour = scratch_path / "2026-11-28-12"
+    assert first[0].parent == hour / "20261128T125900"
+    assert second[0].parent == hour / "20261128T125901"
+    assert third[0].parent == scratch_path / "2026-11-28-13" / "20261128T130000"
 
 
 def test_same_second_saves_sort_in_separate_groups(scratch_path, primo_document):
@@ -46,11 +47,11 @@ def test_same_second_saves_sort_in_separate_groups(scratch_path, primo_document)
 
     assert {p.name for p in original} == {
         "20261128T120000-primo.json",
-        *(f"20261128T120000-artwork-element-{letter}.txt" for letter in "ABCD"),
+        "headlines.txt",
+        *(f"{letter}.txt" for letter in "ABCD"),
     }
-    assert {p.name for p in second} == {
-        f"20261128T120000_002-artwork-element-{letter}.txt" for letter in "ABCD"
-    }
+    assert {p.name for p in second} == {f"{letter}.txt" for letter in "ABCD"}
+    assert {p.parent.name for p in second} == {"20261128T120000_002"}
     assert max(original) < min(second)
     assert {p: p.read_bytes() for p in original} == contents
 
@@ -63,7 +64,7 @@ def test_mid_write_failure_removes_only_new_files(
     old.write_text("old", encoding="utf-8")
 
     def failing_open(path, *args, **kwargs):
-        if path.name.endswith("-artwork-element-C.txt"):
+        if path.name == "C.txt":
             raise OSError("simulated disk failure")
         return original_open(path, *args, **kwargs)
 
@@ -73,21 +74,24 @@ def test_mid_write_failure_removes_only_new_files(
         save_artifacts(primo_document, task="primo", root=scratch_path)
 
     assert [p for p in scratch_path.rglob("*") if p.is_file()] == [old]
+    assert not list(scratch_path.glob("*/*"))
 
 
 def test_existing_partial_group_reserves_its_prefix(scratch_path, primo_document):
     moment = datetime(2026, 11, 28, 12, tzinfo=UTC)
     directory = scratch_path / "2026-11-28-12"
-    directory.mkdir()
-    prior = directory / "20261128T120000-artwork-element-C.txt"
+    previous_run = directory / "20261128T120000"
+    previous_run.mkdir(parents=True)
+    prior = previous_run / "C.txt"
     prior.write_bytes(b"previous output")
 
     paths = save_artifacts(
         primo_document, task="primo", root=scratch_path, saved_at=moment
     )
 
-    assert all(p.name.startswith("20261128T120000_002-") for p in paths)
-    assert set(directory.iterdir()) == {prior, *paths}
+    run = directory / "20261128T120000_002"
+    assert set(run.iterdir()) == set(paths)
+    assert set(directory.iterdir()) == {previous_run, run}
     assert prior.read_bytes() == b"previous output"
 
 
@@ -111,5 +115,6 @@ def test_entire_set_uses_one_hour_even_if_writes_cross_boundary(
     paths = save_artifacts(primo_document, task="primo", root=scratch_path)
 
     assert calls == [UTC]
-    assert len(paths) == 5
-    assert all(p.parent == scratch_path / "2026-11-28-12" for p in paths)
+    assert len(paths) == 6
+    expected_run = scratch_path / "2026-11-28-12" / "20261128T125959"
+    assert all(p.parent == expected_run for p in paths)
