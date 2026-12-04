@@ -32,7 +32,7 @@ Prefer simple, maintainable architecture.
 Apply SOLID principles where they improve the design, not as an exercise in abstraction.
 
 ## Development tools
-- Visual Studio Community
+- Visual Studio Code
 - AI Assitance
 - Git
 
@@ -55,7 +55,7 @@ Do not introduce additional frameworks, libraries or dependencies unless they pr
 - Changes reach `main` through a reviewed pull request. Before publishing or syncing, check `git status --short --branch` and `git branch -vv`. The upstream must be the same-named branch on `origin`, or unset before first publication. Remove a mismatched upstream before proceeding. On first publication use `git push --set-upstream origin HEAD:refs/heads/<branch>` and use `main` as the PR base.
 - For tracked work, handle one backlog item at a time. Review the staged diff and commit the implementation and its backlog update together with the item ID. Check only verified criteria and mark the item **In progress** while a required check is pending.
 - For commits made by Codex, set both the Git author and committer to `OpenAI Codex <codex@openai.com>` for the commit command only. Use the `GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL`, `GIT_COMMITTER_NAME`, and `GIT_COMMITTER_EMAIL` environment variables in the commit process.
-- Start Codex commit subjects with `Codex:` so they are recognizable in GitHub's commit list. Include the `AI-assisted-by: OpenAI Codex` trailer.
+- Start Codex commit subjects with `Codex:` so they are recognizable in GitHub's commit list.
 
 Use these branch naming conventions:
 - `feature/<short-description>` for new functionality.
