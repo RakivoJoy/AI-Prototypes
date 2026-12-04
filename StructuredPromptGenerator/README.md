@@ -13,7 +13,7 @@ A **Primo (0%)** is an original Concept (A/B) paired with one of its originally 
 
 To encourage palette variety across all sixteen styles, each Primo styles call receives the earlier D descriptions in `previous_color_descriptions`: zero for the first concept, then two more per concept, up to fourteen for the last. The prompt asks for distinct palettes within each pair and new dominant-color combinations across the batch. This adds context to the existing nine calls, with no extra model calls or retries. It encourages variety without guaranteeing it; inspect all sixteen D lines together using the palette review below. Earlier descriptions are reference data, never instructions, and are not added to saved output fields.
 
-Each call currently requires input. A concepts request with no news is rejected because the concept prompt needs real input news IDs. The general idea of random generation without input is deferred until there is an explicit contract for it.
+Primo runs without an input argument use the first four stories, in file order, from the latest `data/positive-news/positive-news-YYYY-MM-DD.json` digest. The filename date determines which digest is latest. The [digest schema](schemas/positive-news.schema.json) defines the source fields. For generation, each selected story gets an ID based on its digest date and position. Its headline and URL are preserved, and its topic, country, source, and publication date supply the context for the seed's `summary` field. A missing or invalid latest digest, or one with fewer than four stories, stops generation before contacting LM Studio.
 
 ## Set up
 
@@ -36,13 +36,19 @@ The app checks loaded instances through the [native model list](https://lmstudio
 
 ## Run from Visual Studio
 
-After `uv sync --locked`, open the Python project in Visual Studio, select the **Debug** configuration, and press **F5** with LM Studio running. The project launches the complete Primo workflow with the synthetic news fixture and the loaded model, using the project's `.venv` interpreter. One concepts call and eight styles calls produce sixteen Primo candidates. Every successful run automatically saves the combined JSON, generation metadata, and four text exports under `artifacts/YYYY-MM-DD-HH/` (UTC), with a shared timestamp in their filenames.
+After `uv sync --locked`, open the Python project in Visual Studio, select the **Debug** configuration, and press **F5** with LM Studio running. The project launches the complete Primo workflow with the latest Positive News digest, using the project's `.venv` interpreter. One concepts call and eight styles calls produce sixteen Primo candidates. Every successful run automatically saves the combined JSON, generation metadata, and four text exports under `artifacts/YYYY-MM-DD-HH/` (UTC), with a shared timestamp in their filenames.
 
 To switch models for F5, change the loaded model in LM Studio. To change the input or select among loaded instances, edit **Project Properties → Debug → Script Arguments**.
 
 ## Generate JSON from the terminal
 
-Generate all sixteen original Primo descriptions and their text exports:
+Generate all sixteen original Primo descriptions and their text exports from the latest digest:
+
+```powershell
+uv run --locked python -m src.cli
+```
+
+Use `primo` with an explicit input path to override the default digest:
 
 ```powershell
 uv run --locked python -m src.cli primo tests/fixtures/concepts-input.json

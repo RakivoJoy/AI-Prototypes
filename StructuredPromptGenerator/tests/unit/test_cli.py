@@ -194,14 +194,38 @@ def test_invalid_offline_json_creates_no_artifacts(scratch_path, monkeypatch, ca
     assert capsys.readouterr().out == ""
 
 
-def test_f5_arguments_run_full_generation_with_exports(
-    scratch_path, monkeypatch, fake_studio
+@pytest.mark.parametrize("arguments_source", ["f5", "bare", "primo"])
+def test_default_arguments_use_latest_digest_and_run_full_generation(
+    scratch_path, monkeypatch, fake_studio, primo_document, arguments_source
 ):
     project = ET.parse(ROOT / "StructuredPromptGenerator.pyproj")
-    arguments = project.find(".//{*}CommandLineArguments").text
-    argv = shlex.split(arguments)
-    assert "--model" not in argv
-    argv[1] = str(ROOT / argv[1])
+    arguments = project.findtext(".//{*}CommandLineArguments", default="")
+    argv = {"f5": shlex.split(arguments), "bare": [], "primo": ["primo"]}[
+        arguments_source
+    ]
+    news_dir = scratch_path / "positive-news"
+    news_dir.mkdir()
+    monkeypatch.setattr(cli, "POSITIVE_NEWS_DIR", news_dir)
+    date = "2026-12-03"
+    stories = [
+        {
+            "headline": f"Latest story {index}",
+            "source": "Example News",
+            "link": f"https://example.org/stories/{index}",
+            "country": "Sweden",
+            "topic": "Education",
+            "published_date": date,
+        }
+        for index in range(1, 7)
+    ]
+    (news_dir / f"positive-news-{date}.json").write_text(
+        json.dumps({"date": date, "timezone": "Europe/Stockholm", "stories": stories}),
+        encoding="utf-8",
+    )
+    (news_dir / "positive-news-2026-12-02.json").write_text("{}", encoding="utf-8")
+    (news_dir / "positive-news-draft.json").write_text("{}", encoding="utf-8")
+    for concept in primo_document["batch"]["concepts"]:
+        concept["news_ids"] = [f"{date}-1"]
     send, requests = fake_studio
     monkeypatch.setenv("LM_STUDIO_MODEL", "old-qwen")
     monkeypatch.setattr(cli, "loaded_model_ids", lambda **kwargs: ["gemma-4-12b"])
@@ -214,6 +238,14 @@ def test_f5_arguments_run_full_generation_with_exports(
     assert cli.main() == 0
 
     assert len(requests) == 9
+    news = json.loads(requests[0]["messages"][1]["content"])["news"]
+    assert [story["headline"] for story in news] == [
+        story["headline"] for story in stories[:4]
+    ]
+    assert news[0]["url"] == stories[0]["link"]
+    assert "Example News" in news[0]["summary"]
+    [saved] = (scratch_path / "artifacts").glob("*/*-primo.json")
+    assert len(json.loads(saved.read_text(encoding="utf-8"))["primos"]) == 16
     assert {request["model"] for request in requests} == {"gemma-4-12b"}
     assert len(list((scratch_path / "artifacts").glob("*/*.json"))) == 2
     assert len(list((scratch_path / "artifacts").glob("*/*.txt"))) == 4
@@ -221,6 +253,29 @@ def test_f5_arguments_run_full_generation_with_exports(
     metadata = json.loads(metadata_path.read_text("utf-8"))
     assert metadata["completion_tokens"] is None
     assert metadata["requested_model"] == "gemma-4-12b"
+
+
+@pytest.mark.parametrize(
+    ("digest_content", "error"),
+    [(None, "No positive-news-"), ("{}", "Invalid ")],
+)
+def test_default_primo_stops_before_model_discovery_when_digest_is_unusable(
+    scratch_path, monkeypatch, capsys, digest_content, error
+):
+    if digest_content is not None:
+        (scratch_path / "positive-news-2026-12-03.json").write_text(
+            digest_content, encoding="utf-8"
+        )
+    monkeypatch.setattr(cli, "POSITIVE_NEWS_DIR", scratch_path)
+    monkeypatch.setattr(sys, "argv", ["generator"])
+
+    def unexpected_model_discovery(**kwargs):
+        pytest.fail("Model discovery must wait for a usable digest")
+
+    monkeypatch.setattr(cli, "loaded_model_ids", unexpected_model_discovery)
+
+    assert cli.main() == 1
+    assert error in capsys.readouterr().err
 
 
 @pytest.mark.parametrize(
