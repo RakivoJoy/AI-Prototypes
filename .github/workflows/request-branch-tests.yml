@@ -1,0 +1,33 @@
+name: Request branch tests
+run-name: "Test request from issue #${{ github.event.issue.number }}"
+
+on:
+  issues:
+    types: [labeled]
+
+permissions: {}
+
+jobs:
+  dispatch:
+    if: github.event.label.name == 'run-tests'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - name: Start unit tests for the requested branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+        run: |
+          prefix='Run tests: '
+          branch=${ISSUE_TITLE#"$prefix"}
+          if [[ "$branch" == "$ISSUE_TITLE" ]] || ! git check-ref-format "refs/heads/$branch"; then
+            echo '::error::Use the issue title Run tests: <branch-name>.'
+            exit 1
+          fi
+
+          encoded_branch=$(jq -rn --arg branch "$branch" '$branch | @uri')
+          gh api "repos/$GH_REPO/git/ref/heads/$encoded_branch" --silent
+          gh workflow run python-unit-tests.yml --ref="$branch"
