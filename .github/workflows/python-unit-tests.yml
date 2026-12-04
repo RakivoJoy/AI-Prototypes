@@ -1,13 +1,16 @@
-name: Python unit tests
+name: run-tests
 
-on: pull_request
+on:
+  pull_request:
+  merge_group:
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  unit-tests:
-    name: StructuredPromptGenerator unit tests
+  structured-prompt-generator:
+    name: StructuredPromptGenerator (Python)
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -21,3 +24,26 @@ jobs:
           python-version: "3.12"
       - name: Run offline unit tests
         run: uv run --locked pytest tests/unit
+
+  run-tests:
+    # The main ruleset requires this check name.
+    name: StructuredPromptGenerator unit tests
+    if: ${{ always() }}
+    needs: [structured-prompt-generator]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require every project test job to pass
+        env:
+          PROJECT_RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          read -ra results <<< "$PROJECT_RESULTS"
+          if [[ ${#results[@]} -eq 0 ]]; then
+            echo '::error::No project test job reported a result.'
+            exit 1
+          fi
+          for result in "${results[@]}"; do
+            if [[ "$result" != success ]]; then
+              echo "::error::A project test job ended with result: $result"
+              exit 1
+            fi
+          done
