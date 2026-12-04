@@ -1,10 +1,16 @@
 """HTTP transport for the local LM Studio server."""
 
 import json
-from urllib.error import HTTPError, URLError
+import subprocess
+from concurrent.futures import Future, wait
+from http.client import HTTPException
+from threading import Thread
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 from src.generation import GenerationError, JsonObject, ModelFailure
+
+DEFAULT_BASE_URL = "http://127.0.0.1:1234/v1"
 
 
 def loaded_model_ids(
@@ -80,9 +86,12 @@ def request_completion(
     *,
     base_url: str,
     token: str | None = None,
-    timeout: float = 120,
+    timeout: float | None = 120,
+    monitor: bool = False,
 ) -> object:
     """Send a non-streaming request to LM Studio's chat completions endpoint."""
+    if monitor:
+        return request_monitored_completion(payload, base_url=base_url, token=token)
     # urllib sends a POST when a request includes a body.
     request = Request(
         f"{base_url.rstrip('/')}/chat/completions",
@@ -92,11 +101,73 @@ def request_completion(
     return _request_json(request, timeout=timeout)
 
 
+def request_monitored_completion(
+    payload: JsonObject,
+    *,
+    base_url: str,
+    token: str | None = None,
+    poll_interval: float = 30,
+) -> object:
+    """Keep the original completion open while checking LM Studio periodically."""
+    response: Future[object] = Future()
+
+    def complete() -> None:
+        try:
+            response.set_result(
+                request_completion(
+                    payload, base_url=base_url, token=token, timeout=None
+                )
+            )
+        except Exception as error:  # noqa: BLE001 - Propagate worker errors to the caller.
+            response.set_exception(error)
+
+    # A failed health check must let the CLI exit even if the socket is still open.
+    Thread(target=complete, daemon=True).start()
+    model = payload["model"]
+    was_idle = False
+    while not wait([response], timeout=poll_interval).done:
+        try:
+            loaded = loaded_model_ids(base_url=base_url, token=token)
+        except GenerationError as error:
+            if response.done():
+                break
+            raise ModelFailure(f"LM Studio health check failed: {error}") from None
+        if response.done():
+            break
+        if model not in loaded:
+            raise ModelFailure("LM Studio no longer reports the requested model loaded")
+        idle = base_url.rstrip("/") == DEFAULT_BASE_URL and _local_model_is_idle(model)
+        if idle and was_idle and not response.done():
+            raise ModelFailure(
+                "LM Studio reports the model idle with no queued requests"
+            )
+        was_idle = idle
+    return response.result()
+
+
+def _local_model_is_idle(model: str) -> bool:
+    # The local CLI reports model-wide status. Other endpoints use the HTTP check only.
+    try:
+        result = subprocess.run(
+            ["lms", "ps", "--json"], capture_output=True, timeout=5, check=True
+        )
+        models = json.loads(result.stdout)
+    except (OSError, subprocess.SubprocessError, UnicodeError, json.JSONDecodeError):
+        return False
+    return isinstance(models, list) and any(
+        isinstance(entry, dict)
+        and entry.get("identifier") == model
+        and entry.get("status") == "idle"
+        and entry.get("queued") == 0
+        for entry in models
+    )
+
+
 def _headers(token: str | None) -> dict[str, str]:
     return {"Authorization": f"Bearer {token}"} if token else {}
 
 
-def _request_json(request: Request, *, timeout: float) -> object:
+def _request_json(request: Request, *, timeout: float | None) -> object:
     try:
         with urlopen(request, timeout=timeout) as response:
             return json.load(response)
@@ -105,7 +176,7 @@ def _request_json(request: Request, *, timeout: float) -> object:
         error.close()
         error_type = GenerationError if error.code in (401, 403) else ModelFailure
         raise error_type(f"LM Studio returned HTTP {error.code}") from None
-    except (URLError, TimeoutError):
+    except (OSError, HTTPException):
         raise ModelFailure("Could not reach LM Studio or request timed out") from None
     except (UnicodeError, json.JSONDecodeError):
         raise ModelFailure("LM Studio returned an invalid JSON response") from None

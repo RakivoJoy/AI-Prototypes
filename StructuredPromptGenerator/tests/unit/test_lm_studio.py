@@ -2,11 +2,54 @@
 
 import io
 import json
+from threading import Event
 
 import pytest
 
 from src import lm_studio
-from src.generation import GenerationError
+from src.generation import GenerationError, ModelFailure
+
+
+@pytest.mark.parametrize("stops", [False, True])
+def test_monitored_completion_checks_model_while_request_is_pending(monkeypatch, stops):
+    payload = {"model": "gemma"}
+    finish = Event()
+    checks = []
+
+    def request(received, *, base_url, token, timeout):
+        assert received == payload
+        assert timeout is None
+        assert finish.wait(5)
+        return {"choices": []}
+
+    def models(**kwargs):
+        return ["gemma"]
+
+    def idle(model):
+        assert model == "gemma"
+        checks.append(model)
+        if not stops:
+            finish.set()
+        return stops
+
+    monkeypatch.setattr(lm_studio, "request_completion", request)
+    monkeypatch.setattr(lm_studio, "loaded_model_ids", models)
+    monkeypatch.setattr(lm_studio, "_local_model_is_idle", idle)
+
+    try:
+        if stops:
+            with pytest.raises(ModelFailure, match="idle"):
+                lm_studio.request_monitored_completion(
+                    payload, base_url="http://127.0.0.1:1234/v1", poll_interval=0.01
+                )
+            assert checks == ["gemma", "gemma"]
+        else:
+            assert lm_studio.request_monitored_completion(
+                payload, base_url="http://127.0.0.1:1234/v1", poll_interval=0.01
+            ) == {"choices": []}
+            assert checks
+    finally:
+        finish.set()
 
 
 def test_discovery_reads_only_loaded_language_model_instances(monkeypatch):

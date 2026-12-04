@@ -307,9 +307,10 @@ def test_cli_rejects_model_selection_before_inference(
 
 
 def test_default_primo_stops_when_loaded_model_returns_invalid_output(
-    monkeypatch, capsys, primo_document
+    scratch_path, monkeypatch, capsys, primo_document
 ):
     monkeypatch.setattr(sys, "argv", ["generator"])
+    monkeypatch.setattr(cli, "ARTIFACTS_DIR", scratch_path)
     monkeypatch.setattr(
         cli,
         "load_latest_news",
@@ -328,6 +329,11 @@ def test_default_primo_stops_when_loaded_model_returns_invalid_output(
     captured = capsys.readouterr()
     assert captured.out == ""
     assert "gemma-4" in captured.err
+    [line] = (scratch_path / "primo-failures.jsonl").read_text("utf-8").splitlines()
+    failure = json.loads(line)
+    assert "gemma-4" in failure["error"]
+    assert "Invalid concepts output" in failure["error"]
+    assert failure["elapsed_seconds"] >= 0
 
 
 def test_primo_loads_configured_model_when_no_model_is_loaded(

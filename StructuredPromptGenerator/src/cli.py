@@ -21,7 +21,12 @@ from src.generation import (
     generate,
     validate_seed,
 )
-from src.lm_studio import load_model, loaded_model_ids, request_completion
+from src.lm_studio import (
+    DEFAULT_BASE_URL,
+    load_model,
+    loaded_model_ids,
+    request_completion,
+)
 from src.positive_news import load_latest_news
 from src.primo import generate_primo
 
@@ -51,7 +56,7 @@ def _generate_with_fallback(
     calls: list[JsonObject],
     connection: dict[str, str | None],
 ) -> tuple[JsonObject, str, JsonObject | None]:
-    transport = partial(request_completion, **connection)
+    transport = partial(request_completion, monitor=args.task == "primo", **connection)
     send = partial(_record_completion, send=transport, calls=calls)
     task = "concepts" if args.task == "primo" else args.task
     reasoning = args.concept_reasoning if task == "concepts" else args.style_reasoning
@@ -149,6 +154,24 @@ def _record_completion(
     return response
 
 
+def _log_primo_failure(
+    error: GenerationError, *, started: float, calls: list[JsonObject]
+) -> None:
+    path = ARTIFACTS_DIR / "primo-failures.jsonl"
+    record = {
+        "failed_at_utc": datetime.now(UTC).isoformat(),
+        "elapsed_seconds": perf_counter() - started,
+        "recorded_calls": len(calls),
+        "error": str(error),
+    }
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("a", encoding="utf-8") as log:
+            log.write(json.dumps(record) + "\n")
+    except OSError as log_error:
+        print(f"Could not write Primo failure log: {log_error}", file=sys.stderr)
+
+
 def main() -> int:
     """Generate JSON and automatic Primo exports, or export saved JSON offline."""
     parser = argparse.ArgumentParser(description=__doc__)
@@ -184,7 +207,7 @@ def main() -> int:
     )
     parser.add_argument(
         "--base-url",
-        default=os.environ.get("LM_STUDIO_BASE_URL", "http://127.0.0.1:1234/v1"),
+        default=os.environ.get("LM_STUDIO_BASE_URL", DEFAULT_BASE_URL),
     )
     args = parser.parse_args()
     if args.input is None and args.task != "primo":
@@ -245,6 +268,8 @@ def main() -> int:
         )
     except (GenerationError, OSError, UnicodeError) as error:
         print(error, file=sys.stderr)
+        if args.task == "primo" and isinstance(error, GenerationError):
+            _log_primo_failure(error, started=started, calls=calls)
         return 1
     # Keep stdout usable as JSON input to the next tool. Errors go to stderr.
     if args.task == "export":
