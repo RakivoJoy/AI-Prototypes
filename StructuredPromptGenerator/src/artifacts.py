@@ -7,8 +7,28 @@ from pathlib import Path
 from shutil import copyfile
 from tempfile import TemporaryDirectory
 
-from src.exports import element_texts
+from src.exports import element_lines, element_texts
 from src.generation import GenerationError, JsonObject
+
+
+def save_primo_checkpoint(root: Path, index: int, items: list[JsonObject]) -> None:
+    """Publish one validated response and its element text before the next call."""
+    stage = "concepts" if index == 0 else "styles"
+    directory = root / (stage if index == 0 else f"{stage}-{index:02d}")
+    root.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(prefix=".checkpoint-", dir=root) as temp:
+        staged = Path(temp) / directory.name
+        staged.mkdir()
+        for letter in "AB" if index == 0 else "CD":
+            (staged / f"{letter}.txt").write_text(
+                element_lines(items, letter), encoding="utf-8", newline="\n"
+            )
+        (staged / f"{stage}.json").write_text(
+            json.dumps({stage: items}, indent=2, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+            newline="\n",
+        )
+        staged.rename(directory)
 
 
 def save_artifacts(

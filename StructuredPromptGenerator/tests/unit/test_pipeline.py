@@ -54,8 +54,12 @@ def test_invalid_news_never_reaches_transport(seed):
 
 
 def test_bad_style_stops_generation_without_returning_a_partial_batch(
-    primo_document, fake_studio
+    primo_document, fake_studio, scratch_path
 ):
+    from functools import partial
+
+    from src.artifacts import save_primo_checkpoint
+
     send, requests = fake_studio
 
     def broken(request):
@@ -67,9 +71,23 @@ def test_bad_style_stops_generation_without_returning_a_partial_batch(
 
     with pytest.raises(GenerationError, match="concept 3.*Invalid styles output"):
         generate_primo(
-            {"news": primo_document["batch"]["news"]}, model="fake", send=broken
+            {"news": primo_document["batch"]["news"]},
+            model="fake",
+            send=broken,
+            checkpoint=partial(save_primo_checkpoint, scratch_path),
         )
     assert len(requests) == 3
+    assert {path.name for path in scratch_path.iterdir()} == {
+        "concepts",
+        "styles-01",
+        "styles-02",
+    }
+    assert (
+        len((scratch_path / "concepts" / "A.txt").read_text("utf-8").splitlines()) == 8
+    )
+    assert (
+        len((scratch_path / "styles-02" / "D.txt").read_text("utf-8").splitlines()) == 2
+    )
 
 
 @pytest.mark.parametrize(

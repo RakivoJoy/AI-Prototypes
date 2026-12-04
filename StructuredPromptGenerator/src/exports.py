@@ -13,9 +13,11 @@ def element_texts(document: JsonObject) -> dict[str, str]:
     validate_primo(document)
     batch = document["batch"]
     return {
-        letter: "".join(
-            " ".join(source[letter]["text"].splitlines()) + "\n"
-            for source in batch["concepts" if letter in "AB" else "styles"]
-        )
+        letter: element_lines(batch["concepts" if letter in "AB" else "styles"], letter)
         for letter in "ABCD"
     }
+
+
+def element_lines(items: list[JsonObject], letter: str) -> str:
+    """Write one LF-terminated line per validated element."""
+    return "".join(" ".join(item[letter]["text"].splitlines()) + "\n" for item in items)

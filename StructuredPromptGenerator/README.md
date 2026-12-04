@@ -107,6 +107,8 @@ Folders and timestamps use UTC. Each save gets a run folder named for its timest
 
 Each successful Primo run also refreshes `artifacts/latest/` with `A.txt`, `B.txt`, `C.txt`, `D.txt`, `headlines.txt`, `primo.json`, and `metadata.json`. Use these stable paths in ComfyUI. Files are staged and replaced individually, so read the set after the run finishes. If publishing the stable copies fails, the timestamped archive is still available.
 
+Primo saves each validated response before requesting the next one. Under `artifacts/primo-progress/<batch-id>/`, `concepts/` contains the concepts JSON and eight A/B lines, and `styles-01/` through `styles-08/` each contain one concept's styles JSON and two C/D lines. Interrupted runs keep their completed checkpoints. The stable ComfyUI files update after the full batch succeeds.
+
 Try the concepts stage with the synthetic news fixture:
 
 ```powershell

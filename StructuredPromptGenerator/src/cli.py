@@ -10,8 +10,9 @@ from datetime import UTC, datetime
 from functools import partial
 from pathlib import Path
 from time import perf_counter
+from uuid import uuid4
 
-from src.artifacts import save_artifacts
+from src.artifacts import save_artifacts, save_primo_checkpoint
 from src.generation import (
     PROMPTS,
     ROOT,
@@ -65,10 +66,14 @@ def _generate_with_fallback(
     ):
         raise GenerationError("Reasoning effort must not be blank")
     if args.task == "primo":
+        batch_id = str(uuid4())
+        progress = ARTIFACTS_DIR / "primo-progress" / batch_id
         run = partial(
             generate_primo,
             seed,
             send=send,
+            batch_id=batch_id,
+            checkpoint=partial(save_primo_checkpoint, progress),
             concept_reasoning=args.concept_reasoning,
             style_reasoning=args.style_reasoning,
             style_direction=args.style_direction,

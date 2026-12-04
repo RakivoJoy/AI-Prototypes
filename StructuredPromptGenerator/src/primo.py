@@ -22,11 +22,14 @@ def generate_primo(
     concept_reasoning: str = "none",
     style_reasoning: str = "none",
     style_direction: str = "balanced",
+    checkpoint: Callable[[int, list[JsonObject]], None] | None = None,
 ) -> JsonObject:
     """Generate eight concepts and two original styles each in nine calls.
 
     Each stage validates locally. Failures stop the batch; callers only receive
     complete, validated documents. IDs for concepts/styles are local to a batch.
+    The optional checkpoint receives validated concepts at index zero and each
+    validated style pair at its one-based concept index.
     """
     if style_direction not in ("balanced", "traditional", "experimental"):
         raise GenerationError("Invalid style direction")
@@ -35,6 +38,8 @@ def generate_primo(
     concepts = generate(
         "concepts", seed, model=model, send=send, reasoning_effort=concept_reasoning
     )["concepts"]
+    if checkpoint is not None:
+        checkpoint(0, concepts)
     stored_concepts = []
     style_pairs = []
     previous_color_descriptions = []
@@ -55,6 +60,8 @@ def generate_primo(
             )["styles"]
         except GenerationError as error:
             raise type(error)(f"Styles for concept {index} failed: {error}") from None
+        if checkpoint is not None:
+            checkpoint(index, styles)
         # Share only color/light context, without importing earlier subjects or media.
         previous_color_descriptions.extend(style["D"]["text"] for style in styles)
         style_pairs.append(
