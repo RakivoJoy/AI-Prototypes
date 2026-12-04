@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Positive News digest",
+  "type": "object",
+  "properties": {
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Calendar date of the digest."
+    },
+    "timezone": {
+      "$ref": "#/$defs/nonBlankString",
+      "description": "Time zone used for the digest date, such as Europe/Stockholm."
+    },
+    "stories": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/story" }
+    }
+  },
+  "required": ["date", "timezone", "stories"],
+  "additionalProperties": false,
+  "$defs": {
+    "nonBlankString": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "story": {
+      "type": "object",
+      "properties": {
+        "headline": { "$ref": "#/$defs/nonBlankString" },
+        "source": { "$ref": "#/$defs/nonBlankString" },
+        "link": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https?://[^/?#\\s]+"
+        },
+        "country": { "$ref": "#/$defs/nonBlankString" },
+        "topic": { "$ref": "#/$defs/nonBlankString" },
+        "published_date": {
+          "type": "string",
+          "format": "date",
+          "description": "Publication date recorded for the source article."
+        }
+      },
+      "required": ["headline", "source", "link", "country", "topic", "published_date"],
+      "additionalProperties": false
+    }
+  }
+}
