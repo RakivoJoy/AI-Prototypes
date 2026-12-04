@@ -25,7 +25,7 @@ uv sync --locked
 
 Start the local server in LM Studio 0.4.0 or later and load a model that supports structured output. The script defaults to `http://127.0.0.1:1234/v1`. Set `LM_STUDIO_BASE_URL` (or pass `--base-url`) if you use a different local address. Set `LM_STUDIO_API_TOKEN` in the environment if server authentication is enabled.
 
-F5 and the CLI try the only loaded language model first. With no `--model`, the app starts with the fallback if no language model is loaded, or restarts generation once with the fallback if a completion request fails or produces unusable output during the initial run. A Primo retry starts from concepts so every candidate comes from a single model. Set the fallback to an installed model key in the project-root [config.toml](config.toml):
+F5 and the default CLI run Primo with the only loaded language model. Primo automatically loads the fallback only when LM Studio reports no loaded language models. If generation with an already loaded model fails, Primo stops and reports the error. Standalone concepts and styles can still retry once with the fallback after a completion failure. Set the fallback to an installed model key in the project-root [config.toml](config.toml):
 
 ```toml
 [lm_studio]

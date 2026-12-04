@@ -87,6 +87,10 @@ def _generate_with_fallback(
         try:
             return run(model=previous_model), previous_model, None
         except ModelFailure as error:
+            if args.task == "primo":
+                raise GenerationError(
+                    f"Generation with {previous_model} failed: {error}"
+                ) from error
             print(f"Generation with {previous_model} failed: {error}", file=sys.stderr)
     else:
         # Check the input before requesting a model load for an empty server.

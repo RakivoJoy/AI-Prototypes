@@ -306,9 +306,32 @@ def test_cli_rejects_model_selection_before_inference(
     assert error in capsys.readouterr().err
 
 
-@pytest.mark.parametrize("loaded", [[], ["gemma"]])
-def test_automatic_fallback_restarts_with_configured_model(
-    scratch_path, monkeypatch, capsys, fake_studio, loaded
+def test_default_primo_stops_when_loaded_model_returns_invalid_output(
+    monkeypatch, capsys, primo_document
+):
+    monkeypatch.setattr(sys, "argv", ["generator"])
+    monkeypatch.setattr(
+        cli,
+        "load_latest_news",
+        lambda *args: (ROOT / "digest.json", {"news": primo_document["batch"]["news"]}),
+    )
+    monkeypatch.setattr(cli, "loaded_model_ids", lambda **kwargs: ["gemma-4"])
+    monkeypatch.setattr(cli, "load_model", lambda *a, **kw: pytest.fail("model loaded"))
+
+    def complete(payload, **kwargs):
+        assert payload["model"] == "gemma-4"
+        return {"choices": [{"finish_reason": "stop", "message": {"content": "{}"}}]}
+
+    monkeypatch.setattr(cli, "request_completion", complete)
+
+    assert cli.main() == 1
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    assert "gemma-4" in captured.err
+
+
+def test_primo_loads_configured_model_when_no_model_is_loaded(
+    scratch_path, monkeypatch, capsys, fake_studio
 ):
     config = scratch_path / "config.toml"
     config.write_text(
@@ -316,7 +339,7 @@ def test_automatic_fallback_restarts_with_configured_model(
     )
     monkeypatch.setattr(cli, "CONFIG_PATH", config)
     monkeypatch.setattr(cli, "ARTIFACTS_DIR", scratch_path / "artifacts")
-    monkeypatch.setattr(cli, "loaded_model_ids", lambda **kwargs: loaded)
+    monkeypatch.setattr(cli, "loaded_model_ids", lambda **kwargs: [])
     loads = []
     requests = []
     send, _ = fake_studio
@@ -329,10 +352,6 @@ def test_automatic_fallback_restarts_with_configured_model(
         model = payload["model"]
         stage = payload["response_format"]["json_schema"]["name"]
         requests.append((model, stage))
-        if (model, stage) == ("gemma", "styles"):
-            return {
-                "choices": [{"finish_reason": "stop", "message": {"content": "{}"}}]
-            }
         return send(payload)
 
     monkeypatch.setattr(cli, "load_model", load)
@@ -346,17 +365,14 @@ def test_automatic_fallback_restarts_with_configured_model(
     assert cli.main() == 0
 
     assert loads == ["custom-fallback"]
-    previous = [("gemma", "concepts"), ("gemma", "styles")] if loaded else []
     assert (
         requests
-        == previous
-        + [("fallback-instance", "concepts")]
-        + [("fallback-instance", "styles")] * 8
+        == [("fallback-instance", "concepts")] + [("fallback-instance", "styles")] * 8
     )
     metadata = json.loads(capsys.readouterr().out)["metadata"]
     assert metadata["requested_model"] == "fallback-instance"
     assert len(metadata["calls"]) == 9
-    assert metadata["fallback"]["previous_model"] == (loaded[0] if loaded else None)
+    assert metadata["fallback"]["previous_model"] is None
 
 
 @pytest.mark.parametrize("explicit", [False, True])
