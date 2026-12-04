@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-02",
+  "timezone": "Europe/Stockholm",
+  "stories": [
+    {
+      "headline": "Namibia eliminates trachoma as a public health problem",
+      "source": "World Health Organization",
+      "link": "https://www.who.int/news/item/02-12-2026-namibia-eliminates-trachoma-as-a-public-health-problem",
+      "published_date": "2026-12-02",
+      "country": "Namibia",
+      "topic": "Public health"
+    },
+    {
+      "headline": "Helping snow leopards and humans coexist",
+      "source": "Phys.org",
+      "link": "https://phys.org/news/2026-12-leopards-humans-coexist.html",
+      "published_date": "2026-12-02",
+      "country": "Nepal",
+      "topic": "Wildlife conservation"
+    },
+    {
+      "headline": "A long-vanished fish returns to the French Broad",
+      "source": "Blue Ridge Public Radio",
+      "link": "https://www.bpr.org/climate-environment/2026-12-02/a-long-vanished-fish-returns-to-the-french-broad",
+      "published_date": "2026-12-02",
+      "country": "United States",
+      "topic": "Freshwater recovery"
+    },
+    {
+      "headline": "Minister O’Brien announces €30 million in further funding for community climate action",
+      "source": "Department of Climate, Energy and the Environment",
+      "link": "https://www.gov.ie/en/department-of-climate-energy-and-the-environment/press-releases/minister-obrien-announces-30-million-in-further-funding-for-community-climate-action/",
+      "published_date": "2026-12-02",
+      "country": "Ireland",
+      "topic": "Community climate action"
+    },
+    {
+      "headline": "57 families obtain homes ahead of Christmas under PBBM’s expanded housing program",
+      "source": "Presidential Communications Office",
+      "link": "https://pco.gov.ph/news_releases/57-families-obtain-homes-ahead-of-christmas-under-pbbms-expanded-housing-program/",
+      "published_date": "2026-12-02",
+      "country": "Philippines",
+      "topic": "Housing"
+    },
+    {
+      "headline": "Health Ministry delivers water supply system to Indigenous village in Marabá, Pará",
+      "source": "Secretaria de Comunicação Social",
+      "link": "https://www.gov.br/secom/pt-br/acompanhe-a-secom/noticias/2026/12/ministerio-da-saude-entrega-sistema-de-abastecimento-de-agua-a-aldeia-indigena-em-maraba-pa",
+      "published_date": "2026-12-02",
+      "country": "Brazil",
+      "topic": "Water and sanitation"
+    },
+    {
+      "headline": "Whale Cove, Nunavut, welcomes new grocery store 2 years after the last one burned down",
+      "source": "CBC News",
+      "link": "https://www.cbc.ca/news/canada/north/whale-cove-new-grocery-store-two-years-after-previous-store-burned-down-9.7444098",
+      "published_date": "2026-12-02",
+      "country": "Canada",
+      "topic": "Food access"
+    },
+    {
+      "headline": "New visitor experience unveiled at Crofton Roman Villa",
+      "source": "London Borough of Bromley",
+      "link": "https://www.bromley.gov.uk/news/article/1068/new-visitor-experience-unveiled-at-crofton-roman-villa",
+      "published_date": "2026-12-02",
+      "country": "United Kingdom",
+      "topic": "Cultural heritage"
+    }
+  ]
+}

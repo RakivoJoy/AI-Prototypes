@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-03",
+  "timezone": "Europe/Stockholm",
+  "stories": [
+    {
+      "headline": "Enormous wildlife crossing opens in Los Angeles",
+      "source": "AFP",
+      "link": "https://www.afp.com/en/enormous-wildlife-crossing-opens-los-angeles",
+      "published_date": "2026-12-03",
+      "country": "United States",
+      "topic": "Conservation"
+    },
+    {
+      "headline": "Haiti opens new public hospital in major triumph over violent gangs",
+      "source": "Associated Press via WTOP",
+      "link": "https://wtop.com/world/2026/12/haiti-opens-new-public-hospital-in-major-triumph-over-violent-gangs/",
+      "published_date": "2026-12-03",
+      "country": "Haiti",
+      "topic": "Health"
+    },
+    {
+      "headline": "Groups invited to apply for $500,000 grants for community human rights projects",
+      "source": "Guyana Times",
+      "link": "https://guyanatimesgy.com/groups-invited-to-apply-for-500000-grants-for-community-human-rights-projects/",
+      "published_date": "2026-12-03",
+      "country": "Guyana",
+      "topic": "Human rights"
+    },
+    {
+      "headline": "New funding to help persons with disabilities to find and keep good jobs",
+      "source": "Employment and Social Development Canada",
+      "link": "https://www.canada.ca/en/employment-social-development/news/2026/12/new-funding-to-help-persons-with-disabilities-to-find-and-keep-good-jobs.html",
+      "published_date": "2026-12-03",
+      "country": "Canada",
+      "topic": "Employment"
+    },
+    {
+      "headline": "Shade-tolerant rice yields more under solar panels in Bangladesh trial",
+      "source": "The Climate Watch",
+      "link": "https://theclimatewatch.com/shade-tolerant-rice-yields-more-under-solar-panels-in-bangladesh-trial/",
+      "published_date": "2026-12-03",
+      "country": "Bangladesh",
+      "topic": "Agriculture"
+    },
+    {
+      "headline": "Prehistoric seafarers carried live wallabies to a remote Indonesian island 42,000 years ago",
+      "source": "The Conversation",
+      "link": "https://theconversation.com/prehistoric-seafarers-carried-live-wallabies-to-a-remote-indonesian-island-42-000-years-ago-294466",
+      "published_date": "2026-12-03",
+      "country": "Indonesia",
+      "topic": "Archaeology"
+    },
+    {
+      "headline": "First of its kind in Africa: Hospital launches oral cancer early-detection service in expanded Level 5C dental facility",
+      "source": "TV 47 Kenya",
+      "link": "https://www.tv47.digital/first-of-its-kind-in-africa-hospital-launches-oral-cancer-early-detection-service-in-expanded-level-5c-dental-facility-171036/",
+      "published_date": "2026-12-03",
+      "country": "Kenya",
+      "topic": "Health"
+    },
+    {
+      "headline": "$55k Backs Māori-Led Change Across Aotearoa",
+      "source": "Scoop (Tapuwae Roa release)",
+      "link": "https://community.scoop.co.nz/2026/12/55k-backs-maori-led-change-across-aotearoa/",
+      "published_date": "2026-12-03",
+      "country": "New Zealand",
+      "topic": "Community initiatives"
+    }
+  ]
+}

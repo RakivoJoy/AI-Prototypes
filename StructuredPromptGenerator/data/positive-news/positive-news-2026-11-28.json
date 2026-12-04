@@ -1,0 +1,70 @@
+{
+  "date": "2026-11-28",
+  "timezone": "Europe/Stockholm",
+  "stories": [
+    {
+      "headline": "Badlands bighorn sheep show signs of recovery as park nearly eliminates pneumonia",
+      "source": "MPR News",
+      "link": "https://www.mprnews.org/story/2026/11/28/badlands-national-park-rebuilding-bighorn-sheep-population-after-pneumonia-outbreak",
+      "published_date": "2026-11-28",
+      "country": "United States",
+      "topic": "Conservation"
+    },
+    {
+      "headline": "Aboriginal women help shape culturally safe cervical screening in the Illawarra and Shoalhaven",
+      "source": "Region Illawarra",
+      "link": "https://regionillawarra.com.au/aboriginal-women-share-experiences-to-help-break-down-barriers-to-cervical-screening/109872/",
+      "published_date": "2026-11-28",
+      "country": "Australia",
+      "topic": "Health"
+    },
+    {
+      "headline": "Young people in Knysna and Bitou share their experiences and aspirations through photography",
+      "source": "Knysna-Plett Herald",
+      "link": "https://www.knysnaplettherald.com/News/Article/Local-News/youth-photovoice-exhibition-highlights-local-experiences-and-aspirations-202611271250",
+      "published_date": "2026-11-28",
+      "country": "South Africa",
+      "topic": "Culture and community"
+    },
+    {
+      "headline": "China discovers its first complete southern mammoth skull with tusks",
+      "source": "Xinhua",
+      "link": "https://english.news.cn/20261128/498aec84e2514346bfb81e0e9a366018/c.html",
+      "published_date": "2026-11-28",
+      "country": "China",
+      "topic": "Science"
+    },
+    {
+      "headline": "Japanese researchers develop wide-field imaging of cancer-prone tissue in mice",
+      "source": "Zaikei Shimbun",
+      "link": "https://www.zaikei.co.jp/article/20261128/879575.html",
+      "published_date": "2026-11-28",
+      "country": "Japan",
+      "topic": "Science"
+    },
+    {
+      "headline": "White stork breeding projects report 45 wild chicks fledged at two Sussex sites in 2026",
+      "source": "A-Z Animals",
+      "link": "https://a-z-animals.com/articles/knepp-white-storks/",
+      "published_date": "2026-11-28",
+      "country": "United Kingdom",
+      "topic": "Conservation"
+    },
+    {
+      "headline": "New ranger outpost helps Laikipia residents resume grazing, trade and beekeeping",
+      "source": "The Star",
+      "link": "https://www.the-star.co.ke/news/2026-11-28-rangers-outpost-restores-peace-profit-in-laikipia-bandit-corridor",
+      "published_date": "2026-11-28",
+      "country": "Kenya",
+      "topic": "Community safety"
+    },
+    {
+      "headline": "General Terán opens a specialty medical and outpatient surgery unit",
+      "source": "El Universal",
+      "link": "https://www.eluniversal.com.mx/estados/samuel-garcia-inaugura-unidad-de-especialidades-medicas-en-general-teran-brindara-atencion-a-mas-de-30-mil-habitantes/",
+      "published_date": "2026-11-28",
+      "country": "Mexico",
+      "topic": "Health"
+    }
+  ]
+}
