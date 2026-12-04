@@ -4,6 +4,8 @@ import json
 from datetime import UTC, datetime
 from itertools import count
 from pathlib import Path
+from shutil import copyfile
+from tempfile import TemporaryDirectory
 
 from src.exports import element_texts
 from src.generation import GenerationError, JsonObject
@@ -51,7 +53,22 @@ def save_artifacts(
             continue
         if task != "export":
             files[f"{run_name}-{task}.json"] = result
-        return _write_files(directory, files, metadata)
+        paths = _write_files(directory, files, metadata)
+        if task == "primo":
+            _publish_latest(paths, root / "latest", prefix=f"{run_name}-")
+        return paths
+
+
+def _publish_latest(paths: list[Path], latest: Path, *, prefix: str) -> None:
+    """Stage complete copies before replacing the stable paths."""
+    latest.mkdir(exist_ok=True)
+    with TemporaryDirectory(prefix=".latest-", dir=latest.parent) as temp:
+        staged = Path(temp)
+        names = [path.name.removeprefix(prefix) for path in paths]
+        for path, name in zip(paths, names, strict=True):
+            copyfile(path, staged / name)
+        for name in names:
+            (staged / name).replace(latest / name)
 
 
 def _write_files(

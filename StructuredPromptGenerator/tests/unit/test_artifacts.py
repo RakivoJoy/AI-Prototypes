@@ -56,6 +56,31 @@ def test_same_second_saves_sort_in_separate_groups(scratch_path, primo_document)
     assert {p: p.read_bytes() for p in original} == contents
 
 
+def test_primo_refreshes_stable_latest_files(scratch_path, primo_document):
+    first = save_artifacts(primo_document, task="primo", root=scratch_path, metadata={})
+    primo_document["batch"]["news"][0]["headline"] = "Updated headline"
+    second = save_artifacts(
+        primo_document, task="primo", root=scratch_path, metadata={}
+    )
+
+    latest = scratch_path / "latest"
+    assert {path.name for path in latest.iterdir()} == {
+        "primo.json",
+        "metadata.json",
+        "headlines.txt",
+        "A.txt",
+        "B.txt",
+        "C.txt",
+        "D.txt",
+    }
+    for path in second:
+        name = path.name.removeprefix(f"{path.parent.name}-")
+        assert (latest / name).read_bytes() == path.read_bytes()
+    assert "Updated headline" not in (first[0].parent / "headlines.txt").read_text(
+        encoding="utf-8"
+    )
+
+
 def test_mid_write_failure_removes_only_new_files(
     scratch_path, monkeypatch, primo_document
 ):

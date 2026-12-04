@@ -105,6 +105,8 @@ The run's `completion_tokens` adds the counts reported by LM Studio. It is `null
 
 Folders and timestamps use UTC. Each save gets a run folder named for its timestamp to the second inside the UTC hour folder. Additional saves in the same second use a suffix such as `20261128T123456_002`. Existing files are never overwritten. Validation failures return a nonzero exit code without saving a completed batch. On an ordinary write failure, the app removes the files and run folder created by that save. It writes the generation JSON last. File sets are not transactions against process crashes, so inspect leftover files after an interrupted process. There is no retry/resume mechanism; rerunning generation makes new model calls. Offline export only recreates the text files.
 
+Each successful Primo run also refreshes `artifacts/latest/` with `A.txt`, `B.txt`, `C.txt`, `D.txt`, `headlines.txt`, `primo.json`, and `metadata.json`. Use these stable paths in ComfyUI. Files are staged and replaced individually, so read the set after the run finishes. If publishing the stable copies fails, the timestamped archive is still available.
+
 Try the concepts stage with the synthetic news fixture:
 
 ```powershell
