@@ -1,4 +1,4 @@
-"""Save timestamped generation results under UTC hour directories."""
+"""Save each generation result in its own run directory under a UTC hour."""
 
 import json
 from datetime import UTC, datetime
@@ -19,8 +19,8 @@ def save_artifacts(
 ) -> list[Path]:
     """Save a complete file set, preserving prior files and cleaning up on error.
 
-    `primo` saves JSON and four exports; `export` saves only the four exports.
-    Optional generation metadata shares the output prefix. The main JSON is
+    `primo` saves JSON, four element files, and four source headlines.
+    `export` saves only the element files. The main JSON is
     written last so its presence signals completion of a generated set.
     This is ordinary filesystem I/O, not a transaction against process crashes.
     """
@@ -32,56 +32,55 @@ def save_artifacts(
         raise GenerationError("Artifact timestamp must include a timezone")
     moment = moment.astimezone(UTC)
     timestamp = moment.strftime("%Y%m%dT%H%M%S")
-    directory = root / moment.strftime("%Y-%m-%d-%H")
-    files = {f"artwork-element-{letter}.txt": text for letter, text in texts.items()}
-    if task != "export":
-        files[f"{task}.json"] = (
-            json.dumps(document, indent=2, ensure_ascii=False) + "\n"
+    hour = root / moment.strftime("%Y-%m-%d-%H")
+    files = {f"{letter}.txt": text for letter, text in texts.items()}
+    if task == "primo":
+        files["headlines.txt"] = "".join(
+            " ".join(story["headline"].splitlines()) + "\n"
+            for story in document["batch"]["news"][:4]
         )
-    directory.mkdir(parents=True, exist_ok=True)
+    if task != "export":
+        result = json.dumps(document, indent=2, ensure_ascii=False) + "\n"
+    hour.mkdir(parents=True, exist_ok=True)
     for sequence in count(1):
-        prefix = timestamp if sequence == 1 else f"{timestamp}_{sequence:03d}"
-        # Reserve the entire prefix, even for writers with different file types.
-        reservation = directory / f".{prefix}.saving"
+        run_name = timestamp if sequence == 1 else f"{timestamp}_{sequence:03d}"
+        directory = hour / run_name
         try:
-            reservation.mkdir()
+            directory.mkdir()
         except FileExistsError:
             continue
-        try:
-            if not any(directory.glob(f"{prefix}-*")):
-                return _write_files(directory, prefix, files, metadata)
-        finally:
-            reservation.rmdir()
+        if task != "export":
+            files[f"{run_name}-{task}.json"] = result
+        return _write_files(directory, files, metadata)
 
 
 def _write_files(
     directory: Path,
-    prefix: str,
     files: dict[str, str],
     metadata: JsonObject | None,
 ) -> list[Path]:
-    if metadata is not None:
-        output_files = {}
-        for name, content in files.items():
-            size = len(content.encode("utf-8"))
-            output_files[f"{prefix}-{name}"] = {
-                "bytes": size,
-                "estimated_tokens": (size + 3) // 4,
-            }
-        metadata_json = json.dumps(
-            {**metadata, "output_files": output_files}, indent=2, ensure_ascii=False
-        )
-        files = {"metadata.json": metadata_json + "\n", **files}
     created = []
     try:
+        if metadata is not None:
+            output_files = {}
+            for name, content in files.items():
+                size = len(content.encode("utf-8"))
+                output_files[name] = {
+                    "bytes": size,
+                    "estimated_tokens": (size + 3) // 4,
+                }
+            metadata_json = json.dumps(
+                {**metadata, "output_files": output_files}, indent=2, ensure_ascii=False
+            )
+            files = {f"{directory.name}-metadata.json": metadata_json + "\n", **files}
         for name, content in files.items():
-            destination = directory / f"{prefix}-{name}"
+            destination = directory / name
             with destination.open("x", encoding="utf-8", newline="\n") as artifact:
                 created.append(destination)
                 artifact.write(content)
-    except (OSError, UnicodeError):
-        # Only remove paths successfully created by this call, never collisions.
+    except (OSError, TypeError, ValueError):
         for path in reversed(created):
             path.unlink()
+        directory.rmdir()
         raise
     return created

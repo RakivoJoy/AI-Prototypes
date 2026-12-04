@@ -22,10 +22,12 @@ from src.generation import (
     validate_seed,
 )
 from src.lm_studio import load_model, loaded_model_ids, request_completion
+from src.positive_news import load_latest_news
 from src.primo import generate_primo
 
 ARTIFACTS_DIR = ROOT / "artifacts"
 CONFIG_PATH = ROOT / "config.toml"
+POSITIVE_NEWS_DIR = ROOT / "data" / "positive-news"
 
 
 def _fallback_model() -> str:
@@ -146,9 +148,18 @@ def _record_completion(
 def main() -> int:
     """Generate JSON and automatic Primo exports, or export saved JSON offline."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("task", choices=[*PROMPTS, "primo", "export"])
     parser.add_argument(
-        "input", type=Path, help="Seed JSON, or a saved Primo JSON for export"
+        "task",
+        nargs="?",
+        default="primo",
+        choices=[*PROMPTS, "primo", "export"],
+        help="Operation to run (default: primo)",
+    )
+    parser.add_argument(
+        "input",
+        nargs="?",
+        type=Path,
+        help="Seed JSON or saved Primo JSON. Primo defaults to the latest news digest.",
     )
     parser.add_argument("--model", help="ID of an already loaded LM Studio model")
     parser.add_argument(
@@ -172,10 +183,18 @@ def main() -> int:
         default=os.environ.get("LM_STUDIO_BASE_URL", "http://127.0.0.1:1234/v1"),
     )
     args = parser.parse_args()
+    if args.input is None and args.task != "primo":
+        parser.error(f"{args.task} requires an input file")
 
-    # Accept the optional UTF-8 byte order mark emitted by some Windows editors.
     try:
-        seed = json.loads(args.input.read_text(encoding="utf-8-sig"))
+        if args.input is None:
+            digest_path, seed = load_latest_news(POSITIVE_NEWS_DIR)
+            print(f"Using the first four stories from {digest_path}", file=sys.stderr)
+        else:
+            seed = json.loads(args.input.read_text(encoding="utf-8-sig"))
+    except GenerationError as error:
+        print(error, file=sys.stderr)
+        return 1
     except (OSError, UnicodeError, json.JSONDecodeError):
         print(f"Could not read a UTF-8 JSON file at {args.input}", file=sys.stderr)
         return 1

@@ -1,0 +1,70 @@
+{
+  "date": "2026-11-29",
+  "timezone": "Europe/Stockholm",
+  "stories": [
+    {
+      "headline": "Australia’s most advanced wildlife teaching hospital opens at Taronga Zoo Sydney",
+      "source": "Taronga Conservation Society Australia",
+      "link": "https://www.taronga.org.au/about/newsroom/media-releases/australias-most-advanced-wildlife-teaching-hospital-opens-at-taronga-zoo-sydney",
+      "published_date": "2026-11-29",
+      "country": "Australia",
+      "topic": "Wildlife conservation"
+    },
+    {
+      "headline": "A family-focused approach to preventing diabetes and cardiovascular disease in South Asian children",
+      "source": "BC Children’s Hospital Research Institute",
+      "link": "https://www.bcchr.ca/news-events/a-family-focused-approach-to-preventing-diabetes-and-cardiovascular-disease-in-south-asian-children/",
+      "published_date": "2026-11-29",
+      "country": "Canada",
+      "topic": "Health"
+    },
+    {
+      "headline": "Medical unit opens in General Terán, set to serve more than 30,000 residents",
+      "source": "Excélsior",
+      "link": "https://www.excelsior.com.mx/nacional/inauguran-unidad-medica-general-teran-beneficiara-mas-30-mil-habitantes",
+      "published_date": "2026-11-29",
+      "country": "Mexico",
+      "topic": "Health"
+    },
+    {
+      "headline": "Tambacounda: Bassirou Diomaye Faye opens a horticulture training centre in Nétéboulou",
+      "source": "Agence de Presse Sénégalaise",
+      "link": "https://aps.sn/tambacounda-bassirou-diomaye-faye-inaugure-un-centre-de-formation-horticole-a-neteboulou/",
+      "published_date": "2026-11-29",
+      "country": "Senegal",
+      "topic": "Vocational education"
+    },
+    {
+      "headline": "France beat Springboks to win Nations Championship in all-time classic",
+      "source": "BBC Sport",
+      "link": "https://www.bbc.com/sport/rugby-union/articles/c6zxvkg8zxggo",
+      "published_date": "2026-11-29",
+      "country": "France",
+      "topic": "Sport"
+    },
+    {
+      "headline": "Kumasi Hosts 14 Organisations to Advance Climate Education Collaboration in Ghana",
+      "source": "GhanaWebbers",
+      "link": "https://www.ghanawebbers.com/GhanaHomePage/NewsArchive/Kumasi-Hosts-14-Organisations-to-Advance-Climate-Education-Collaboration-in-Ghana-2199300",
+      "published_date": "2026-11-29",
+      "country": "Ghana",
+      "topic": "Climate education"
+    },
+    {
+      "headline": "Foundation stone laid for restoration of 250-year-old Lok Nivas in Puducherry",
+      "source": "The Hindu",
+      "link": "https://www.thehindu.com/news/cities/puducherry/foundation-stone-laid-for-restoration-of-250-year-old-lok-nivas-in-puducherry/article71757355.ece",
+      "published_date": "2026-11-29",
+      "country": "India",
+      "topic": "Cultural heritage"
+    },
+    {
+      "headline": "Tarlac Heritage Foundation awards winners of the 19th Belenismo sa Tarlac",
+      "source": "INQUIRER.net",
+      "link": "https://newsinfo.inquirer.net/2349101/tarlac-heritage-foundation-awards-19th-belenismo-sa-tarlac-winners",
+      "published_date": "2026-11-29",
+      "country": "Philippines",
+      "topic": "Cultural heritage"
+    }
+  ]
+}

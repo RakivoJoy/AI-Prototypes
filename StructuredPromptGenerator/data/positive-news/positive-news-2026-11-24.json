@@ -1,0 +1,70 @@
+{
+  "date": "2026-11-24",
+  "timezone": "Europe/Stockholm",
+  "stories": [
+    {
+      "headline": "Michigan prison gardens donate a record 127,780 pounds of fresh produce",
+      "source": "Michigan Department of Corrections",
+      "link": "https://www.michigan.gov/corrections/about/newsroom/press-releases/2026/11/24/mdoc-donates-record-breaking-127780-pounds-of-fresh-produce",
+      "country": "United States",
+      "topic": "Community food security",
+      "published_date": "2026-11-24"
+    },
+    {
+      "headline": "UC Davis researchers reveal how an experimental antibody reverses type 1 diabetes in mice",
+      "source": "UC Davis Health",
+      "link": "https://health.ucdavis.edu/news/headlines/uc-davis-health-study-reveals-how-antibody-therapy-reverses-type-1-diabetes-in-mice/2026/11",
+      "country": "United States",
+      "topic": "Health research",
+      "published_date": "2026-11-24"
+    },
+    {
+      "headline": "Low oxygen at high altitudes stops honey bee mites reproducing in Chinese study",
+      "source": "Earth.com",
+      "link": "https://www.earth.com/animals/honey-bee-hives-can-lose-their-most-destructive-pest-at-high-altitudes/",
+      "country": "China",
+      "topic": "Conservation science",
+      "published_date": "2026-11-24"
+    },
+    {
+      "headline": "Indigenous women in Bolivia plant native trees and gain literacy skills through watershed restoration",
+      "source": "Mongabay",
+      "link": "https://news.mongabay.com/2026/11/in-the-bolivian-andes-indigenous-women-plant-native-trees-to-restore-water-sources/",
+      "country": "Bolivia",
+      "topic": "Community forest restoration",
+      "published_date": "2026-11-24"
+    },
+    {
+      "headline": "Vermont wildlife education program grows to reach more than 3,000 students",
+      "source": "WCAX",
+      "link": "https://www.wcax.com/2026/11/24/vermont-wildlife-education-program-grows-reach-thousands-students/",
+      "country": "United States",
+      "topic": "Education",
+      "published_date": "2026-11-24"
+    },
+    {
+      "headline": "Australia recovers 23 stolen Zuytdorp shipwreck coins in international investigation",
+      "source": "Australian Government Department of Climate Change, Energy, the Environment and Water",
+      "link": "https://minister.dcceew.gov.au/watt/media-releases/joint-media-release-stolen-shipwreck-coins-coming-home-after-global-hunt",
+      "country": "Australia",
+      "topic": "Cultural heritage",
+      "published_date": "2026-11-24"
+    },
+    {
+      "headline": "Samatau village opens a solar-powered community nursery in Samoa",
+      "source": "United Nations Development Programme",
+      "link": "https://www.undp.org/samoa/press-releases/solar-power-helps-grow-food-and-restore-coastlines-samatau-village",
+      "country": "Samoa",
+      "topic": "Renewable energy",
+      "published_date": "2026-11-24"
+    },
+    {
+      "headline": "Five solar-powered community hubs help rural women in Gujarat maintain services during severe weather",
+      "source": "Direct Relief",
+      "link": "https://www.directrelief.org/2026/11/solar-powered-sewa-hubs-gujarat-india-monsoon-floods/",
+      "country": "India",
+      "topic": "Climate resilience",
+      "published_date": "2026-11-24"
+    }
+  ]
+}

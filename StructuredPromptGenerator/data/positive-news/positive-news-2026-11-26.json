@@ -1,0 +1,70 @@
+{
+  "date": "2026-11-26",
+  "timezone": "Europe/Stockholm",
+  "stories": [
+    {
+      "headline": "Nine cheetah cub births bring India's population to 62",
+      "source": "DD India",
+      "link": "https://ddindia.co.in/2026/11/indias-cheetah-comeback-from-extinction-to-a-growing-wild-population/",
+      "published_date": "2026-11-26",
+      "country": "India",
+      "topic": "Conservation"
+    },
+    {
+      "headline": "More than 5,000 citizen scientists help track Kangaroo Island’s recovery after bushfires",
+      "source": "Flinders University News",
+      "link": "https://news.flinders.edu.au/blog/2026/11/26/bushfire-disaster-ignites-citizen-science-tourism/",
+      "published_date": "2026-11-26",
+      "country": "Australia",
+      "topic": "Conservation"
+    },
+    {
+      "headline": "Twenty Devon and Torbay libraries offer free winter coats to anyone who needs one",
+      "source": "Devon County Council",
+      "link": "https://www.devon.gov.uk/news/libraries-offering-free-coats-this-winter/",
+      "published_date": "2026-11-26",
+      "country": "United Kingdom",
+      "topic": "Community"
+    },
+    {
+      "headline": "Rural school food programme brings kitchen-safety training and healthy-eating education to 166 students",
+      "source": "Boyacá Education Secretariat",
+      "link": "http://sedboyaca.gov.co/2026/11/26/el-pae-transforma-los-comedores-escolares-en-espacios-de-bienestar-aprendizaje-y-alimentacion-saludable-en-villa-de-leyva/",
+      "published_date": "2026-11-26",
+      "country": "Colombia",
+      "topic": "Education"
+    },
+    {
+      "headline": "Solar-powered water system opens for 73 Juruna residents in Aribaru village",
+      "source": "Brazil Ministry of Health",
+      "link": "https://www.gov.br/saude/pt-br/assuntos/noticias/2026/novembro/ministerio-da-saude-inaugura-sistema-de-abastecimento-de-agua-movido-a-energia-solar-em-aldeia-do-xingu",
+      "published_date": "2026-11-26",
+      "country": "Brazil",
+      "topic": "Water and sanitation"
+    },
+    {
+      "headline": "Solar installations improve maternity lighting at two Mukono health centres",
+      "source": "Daily Monitor",
+      "link": "https://www.monitor.co.ug/uganda/news/national/four-mukono-health-centres-get-solar-power-to-boost-maternal-care-5684666",
+      "published_date": "2026-11-26",
+      "country": "Uganda",
+      "topic": "Health"
+    },
+    {
+      "headline": "First shipments of cheaper generic twice-yearly HIV prevention medicine arrive in Zambia",
+      "source": "AP with Euronews",
+      "link": "https://www.euronews.com/2026/11/26/cheaper-generic-hiv-prevention-drug-arrives-in-zambia",
+      "published_date": "2026-11-26",
+      "country": "Zambia",
+      "topic": "Health"
+    },
+    {
+      "headline": "Samarkand crisis centre helps women escaping violence find shelter, work and legal support",
+      "source": "UN News",
+      "link": "https://news.un.org/en/story/2026/11/1168878",
+      "published_date": "2026-11-26",
+      "country": "Uzbekistan",
+      "topic": "Women’s rights"
+    }
+  ]
+}

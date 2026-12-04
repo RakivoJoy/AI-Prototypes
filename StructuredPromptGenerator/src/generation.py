@@ -27,9 +27,12 @@ def _read_schema(name: str) -> JsonObject:
     )
 
 
-def _validate(value: object, schema: JsonObject, label: str) -> None:
+def _validate(
+    value: object, schema: JsonObject, label: str, *, check_formats: bool = False
+) -> None:
+    format_checker = Draft202012Validator.FORMAT_CHECKER if check_formats else None
     try:
-        Draft202012Validator(schema).validate(value)
+        Draft202012Validator(schema, format_checker=format_checker).validate(value)
     except ValidationError as error:
         # Report the failing path and rule without echoing private inputs or output.
         raise GenerationError(

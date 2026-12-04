@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-01",
+  "timezone": "Europe/Stockholm",
+  "stories": [
+    {
+      "headline": "Guyana's innovative approach helps eliminate mother-to-child transmission of HIV and syphilis",
+      "source": "World Health Organization",
+      "link": "https://www.who.int/news/item/01-12-2026-guyana-s-innovative-approach-helps-eliminate-mother-to-child-transmission-of-hiv-and-syphilis",
+      "published_date": "2026-12-01",
+      "country": "Guyana",
+      "topic": "Public health"
+    },
+    {
+      "headline": "Chile’s Darwin’s rheas make a comeback through a women-led rewilding effort",
+      "source": "Mongabay",
+      "link": "https://news.mongabay.com/short-article/2026/12/chiles-darwins-rheas-make-a-comeback-through-a-women-led-rewilding-effort/",
+      "published_date": "2026-12-01",
+      "country": "Chile",
+      "topic": "Wildlife conservation"
+    },
+    {
+      "headline": "Key Stage 3 curriculum changes to open up opportunities for languages",
+      "source": "UCL Institute of Education",
+      "link": "https://www.ucl.ac.uk/ioe/news/2026/dec/key-stage-3-curriculum-changes-open-opportunities-languages",
+      "published_date": "2026-12-01",
+      "country": "United Kingdom",
+      "topic": "Education"
+    },
+    {
+      "headline": "FULafia unveils 1.6 MW solar hybrid plant to cut power costs",
+      "source": "Oil & Gas News Africa",
+      "link": "https://oil-gasnewsafrica.com/fulafia-unveils-1-6-mw-solar-hybrid-plant-to-cut-power-costs/",
+      "published_date": "2026-12-01",
+      "country": "Nigeria",
+      "topic": "Renewable energy"
+    },
+    {
+      "headline": "China Aid, AEPC, and UNDP join hands to promote solar-powered drinking water and resilient livelihoods in Madhesh Province",
+      "source": "UNDP Nepal",
+      "link": "https://www.undp.org/nepal/press-releases/china-aid-aepc-and-undp-join-hands-promote-solar-powered-drinking-water-and-resilient-livelihoods-madhesh-province",
+      "published_date": "2026-12-01",
+      "country": "Nepal",
+      "topic": "Water access"
+    },
+    {
+      "headline": "Record of Earth’s history more than 1.5 billion years old discovered beneath the Pacific Plate",
+      "source": "Japan Agency for Marine-Earth Science and Technology",
+      "link": "https://www.jamstec.go.jp/j/about/press_release/20261201/",
+      "published_date": "2026-12-01",
+      "country": "Japan",
+      "topic": "Earth science"
+    },
+    {
+      "headline": "Canadian, Japanese companies test balloons in Yukon that could boost connectivity",
+      "source": "CBC News",
+      "link": "https://www.cbc.ca/news/canada/north/balloons-connectivity-landing-zones-canada-meisei-arctic-training-centre-9.7442583",
+      "published_date": "2026-12-01",
+      "country": "Canada",
+      "topic": "Rural connectivity"
+    },
+    {
+      "headline": "Soil microbial treatment shows promise in forest restoration",
+      "source": "WSU Insider",
+      "link": "https://news.wsu.edu/news/2026/12/01/soil-microbial-treatment-shows-promise-in-forest-restoration/",
+      "published_date": "2026-12-01",
+      "country": "United States",
+      "topic": "Forest restoration"
+    }
+  ]
+}
