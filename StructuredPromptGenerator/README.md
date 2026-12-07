@@ -117,6 +117,22 @@ uv run --locked python -m src.cli styles path/to/style-input.json
 
 Schema validation checks the output structure, including item counts and allowed tags. The concepts stage also checks that each returned news ID was supplied. Creative quality, word counts, and adherence to the A/B/C/D writing boundaries require separate evaluation.
 
+## Queue a ComfyUI workflow
+
+Start ComfyUI and export the workflow using **File → Export Workflow (API)**.
+[ComfyUI export instructions](https://docs.comfy.org/development/api-development/workflow-api-format)
+
+Set `workflow_file` under `[comfyui]` in `config.toml` to the exported JSON.
+Use an absolute path or a path relative to `config.toml`, such as
+`data/local/my-workflow-api.json`. Set `base_url` if ComfyUI uses a different address.
+
+```powershell
+uv run --locked python -m src.comfyui
+```
+
+The script queues one run and prints its prompt ID as soon as ComfyUI accepts it.
+Follow execution and view results in ComfyUI.
+
 ## Verify changes
 
 The default test suite uses fake LM Studio responses and works offline once dependencies are installed.
