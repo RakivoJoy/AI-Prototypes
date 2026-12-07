@@ -1,0 +1,1048 @@
+{
+  "batch": {
+    "schema_version": "0.2",
+    "batch_id": "50fda6ea-f898-4c34-8ba9-78fbaf7f5954",
+    "status": "ready",
+    "news": [
+      {
+        "id": "2026-12-02-1",
+        "headline": "Namibia eliminates trachoma as a public health problem",
+        "summary": "Topic: Public health. Country: Namibia. Source: World Health Organization. Published: 2026-12-02.",
+        "url": "https://www.who.int/news/item/02-12-2026-namibia-eliminates-trachoma-as-a-public-health-problem"
+      },
+      {
+        "id": "2026-12-02-2",
+        "headline": "Helping snow leopards and humans coexist",
+        "summary": "Topic: Wildlife conservation. Country: Nepal. Source: Phys.org. Published: 2026-12-02.",
+        "url": "https://phys.org/news/2026-12-leopards-humans-coexist.html"
+      },
+      {
+        "id": "2026-12-02-3",
+        "headline": "A long-vanished fish returns to the French Broad",
+        "summary": "Topic: Freshwater recovery. Country: United States. Source: Blue Ridge Public Radio. Published: 2026-12-02.",
+        "url": "https://www.bpr.org/climate-environment/2026-12-02/a-long-vanished-fish-returns-to-the-french-broad"
+      },
+      {
+        "id": "2026-12-02-4",
+        "headline": "Minister O’Brien announces €30 million in further funding for community climate action",
+        "summary": "Topic: Community climate action. Country: Ireland. Source: Department of Climate, Energy and the Environment. Published: 2026-12-02.",
+        "url": "https://www.gov.ie/en/department-of-climate-energy-and-the-environment/press-releases/minister-obrien-announces-30-million-in-further-funding-for-community-climate-action/"
+      }
+    ],
+    "concepts": [
+      {
+        "id": "concept-1",
+        "title": "Clean Horizon",
+        "idea": "A vast, unobstructed view of a coastal landscape where the horizon line is perfectly straight and clear, suggesting total environmental recovery.",
+        "news_ids": [
+          "2026-12-02-1"
+        ],
+        "news_connection": "symbolic",
+        "themes": [
+          "clean horizon",
+          "open sky",
+          "unobstructed view"
+        ],
+        "A": {
+          "text": "An expansive coastal vista where the sea meets a perfectly straight, cloudless horizon. The composition relies on strong horizontal lines and vast negative space to emphasize clarity.",
+          "tags": [
+            "sparse",
+            "geometric",
+            "landscape"
+          ],
+          "avoid_tags": []
+        },
+        "B": {
+          "text": "A serene atmosphere of absolute clarity and quiet triumph, with a sense of finality that feels distant yet universally accessible.",
+          "tags": [
+            "solemn",
+            "hopeful",
+            "restrained"
+          ],
+          "avoid_tags": []
+        }
+      },
+      {
+        "id": "concept-2",
+        "title": "Coexistence Pattern",
+        "idea": "An abstract arrangement suggesting the intricate, non-conflicting patterns of two distinct entities sharing a single shared space.",
+        "news_ids": [
+          "2026-12-02-2"
+        ],
+        "news_connection": "symbolic",
+        "themes": [
+          "shared space",
+          "interlocking forms",
+          "non-conflict"
+        ],
+        "A": {
+          "text": "Two distinct, organic shapes interlocking within a confined circular frame. The arrangement creates a dense cluster with no overlapping boundaries.",
+          "tags": [
+            "organic",
+            "dense",
+            "asymmetrical"
+          ],
+          "avoid_tags": []
+        },
+        "B": {
+          "text": "A tense yet harmonious atmosphere where proximity does not imply threat, creating a feeling of fragile stability and mutual respect.",
+          "tags": [
+            "ambiguous",
+            "tactile",
+            "intense"
+          ],
+          "avoid_tags": []
+        }
+      },
+      {
+        "id": "concept-3",
+        "title": "Return to Flow",
+        "idea": "A visual representation of water returning to a channel, depicted through the re-emergence of a specific form within a linear structure.",
+        "news_ids": [
+          "2026-12-02-3"
+        ],
+        "news_connection": "symbolic",
+        "themes": [
+          "returning flow",
+          "linear return",
+          "recovery"
+        ],
+        "A": {
+          "text": "A narrow, winding channel cutting through a flat plain. A single, distinct vertical element rises from the center of the water's path.",
+          "tags": [
+            "architectural",
+            "sparse",
+            "geometric"
+          ],
+          "avoid_tags": []
+        },
+        "B": {
+          "text": "An atmosphere of quiet anticipation and renewal, with a sense of movement that feels both sudden and inevitable.",
+          "tags": [
+            "delicate",
+            "hopeful",
+            "restrained"
+          ],
+          "avoid_tags": []
+        }
+      },
+      {
+        "id": "concept-4",
+        "title": "Community Grid",
+        "idea": "A structured network of connected nodes representing distributed support, visualized as a grid where every point is linked.",
+        "news_ids": [
+          "2026-12-02-4"
+        ],
+        "news_connection": "symbolic",
+        "themes": [
+          "distributed support",
+          "connected nodes",
+          "network"
+        ],
+        "A": {
+          "text": "A complex grid of intersecting lines forming a dense, symmetrical pattern that fills the frame with uniform connection points.",
+          "tags": [
+            "geometric",
+            "dense",
+            "symmetrical"
+          ],
+          "avoid_tags": []
+        },
+        "B": {
+          "text": "An atmosphere of organized strength and collective effort, feeling grounded and expansive without individual focus.",
+          "tags": [
+            "monumental",
+            "restrained",
+            "solemn"
+          ],
+          "avoid_tags": []
+        }
+      },
+      {
+        "id": "concept-5",
+        "title": "Hidden Depth",
+        "idea": "A layered composition suggesting the uncovering of something previously concealed beneath a surface layer.",
+        "news_ids": [
+          "2026-12-02-3"
+        ],
+        "news_connection": "symbolic",
+        "themes": [
+          "uncovering",
+          "hidden depth",
+          "layers"
+        ],
+        "A": {
+          "text": "Multiple translucent planes stacked vertically, revealing a distinct form only when viewed from an angle that exposes the interior.",
+          "tags": [
+            "layered",
+            "organic",
+            "abstract"
+          ],
+          "avoid_tags": []
+        },
+        "B": {
+          "text": "An atmosphere of mystery resolving into revelation, with a sense of hidden energy becoming perceptible through careful observation.",
+          "tags": [
+            "ambiguous",
+            "delicate",
+            "atmospheric"
+          ],
+          "avoid_tags": []
+        }
+      },
+      {
+        "id": "concept-6",
+        "title": "Clean Slate",
+        "idea": "A minimalist composition emphasizing the removal of clutter to reveal a fundamental, underlying structure.",
+        "news_ids": [
+          "2026-12-02-1"
+        ],
+        "news_connection": "symbolic",
+        "themes": [
+          "minimalism",
+          "clutter removal",
+          "fundamental"
+        ],
+        "A": {
+          "text": "A stark, empty plane interrupted by a single, thin line that divides the space into two equal halves.",
+          "tags": [
+            "sparse",
+            "geometric",
+            "restrained"
+          ],
+          "avoid_tags": []
+        },
+        "B": {
+          "text": "An atmosphere of purity and simplicity, with a feeling of calm order that feels universally applicable.",
+          "tags": [
+            "solemn",
+            "hopeful",
+            "low_contrast"
+          ],
+          "avoid_tags": []
+        }
+      },
+      {
+        "id": "concept-7",
+        "title": "Shared Territory",
+        "idea": "A visual metaphor for two distinct entities occupying the same space without conflict, emphasizing boundary permeability.",
+        "news_ids": [
+          "2026-12-02-2"
+        ],
+        "news_connection": "symbolic",
+        "themes": [
+          "boundary permeability",
+          "shared territory",
+          "coexistence"
+        ],
+        "A": {
+          "text": "Two large, overlapping circular forms that share a central region but maintain distinct outer edges and textures.",
+          "tags": [
+            "organic",
+            "dense",
+            "layered"
+          ],
+          "avoid_tags": []
+        },
+        "B": {
+          "text": "An atmosphere of complex harmony where differences are acknowledged yet integrated, creating a sense of balanced tension.",
+          "tags": [
+            "ambiguous",
+            "tactile",
+            "intense"
+          ],
+          "avoid_tags": []
+        }
+      },
+      {
+        "id": "concept-8",
+        "title": "Recovery Stream",
+        "idea": "A depiction of water flowing through a landscape that has been restored, emphasizing the clarity and direction of movement.",
+        "news_ids": [
+          "2026-12-02-3"
+        ],
+        "news_connection": "symbolic",
+        "themes": [
+          "restored flow",
+          "directional movement",
+          "clarity"
+        ],
+        "A": {
+          "text": "A clear, winding stream cutting through a textured, light-colored terrain with sharp reflections on the water surface.",
+          "tags": [
+            "geometric",
+            "sparse",
+            "atmospheric"
+          ],
+          "avoid_tags": []
+        },
+        "B": {
+          "text": "An atmosphere of refreshing renewal and forward momentum, with a sense of lightness that feels physically present.",
+          "tags": [
+            "hopeful",
+            "delicate",
+            "restrained"
+          ],
+          "avoid_tags": []
+        }
+      }
+    ],
+    "styles": [
+      {
+        "id": "style-1-1",
+        "concept_id": "concept-1",
+        "name": "Acrylic Horizon Study",
+        "medium": "Acrylic on linen",
+        "medium_family": "oil",
+        "tags": [
+          "geometric",
+          "sparse",
+          "layered"
+        ],
+        "C": {
+          "text": "Thick impasto strokes create sharp, crisp edges along the horizon line. The surface remains matte with visible brush texture and no blending between layers.",
+          "tags": [
+            "tactile",
+            "graphic",
+            "restrained"
+          ],
+          "avoid_tags": []
+        },
+        "D": {
+          "text": "Dominant palette of cool slate blues and crisp whites with a single accent of muted gold at the horizon. Colors are flat and evenly distributed without gradients, maintaining high contrast between sky and sea.",
+          "tags": [
+            "high_contrast",
+            "low_contrast"
+          ],
+          "avoid_tags": []
+        }
+      },
+      {
+        "id": "style-2-1",
+        "concept_id": "concept-2",
+        "name": "Impasto Interweave",
+        "medium": "Oil on linen",
+        "medium_family": "oil",
+        "tags": [
+          "organic",
+          "dense",
+          "tactile"
+        ],
+        "C": {
+          "text": "Thick, raised ridges of paint build physical barriers that merge into one another. The brushwork is aggressive and directional, creating a rough texture where the two forms press against each other without merging boundaries.",
+          "tags": [
+            "organic",
+            "dense",
+            "tactile"
+          ],
+          "avoid_tags": []
+        },
+        "D": {
+          "text": "A palette of burnt umber and raw sienna establishes a warm, earthy foundation. Deep ochre accents contrast sharply with patches of unblended white, creating high-contrast zones where the forms meet. The lighting feels direct and harsh, emphasizing texture over atmospheric softness.",
+          "tags": [
+            "organic",
+            "dense",
+            "tactile"
+          ],
+          "avoid_tags": []
+        }
+      },
+      {
+        "id": "style-3-1",
+        "concept_id": "concept-3",
+        "name": "Acrylic Pouring",
+        "medium": "acrylic paint",
+        "medium_family": "oil",
+        "tags": [
+          "organic",
+          "layered",
+          "rhythmic"
+        ],
+        "C": {
+          "text": "Thick impasto strokes create ridges and peaks on a primed canvas. Fluid acrylics bleed into the weave, forming organic pools that mimic water movement without mimicking liquid physics.",
+          "tags": [
+            "tactile",
+            "smooth",
+            "atmospheric"
+          ],
+          "avoid_tags": []
+        },
+        "D": {
+          "text": "Dominant palette of electric turquoise and deep indigo with a sharp accent of burnt orange. Colors possess high saturation and cool temperature, creating depth through tonal separation rather than atmospheric haze.",
+          "tags": [
+            "high_contrast",
+            "intense"
+          ],
+          "avoid_tags": []
+        }
+      },
+      {
+        "id": "style-4-1",
+        "concept_id": "concept-4",
+        "name": "Industrial Wireframe",
+        "medium": "Oil on rigid panel",
+        "medium_family": "oil",
+        "tags": [
+          "geometric",
+          "dense",
+          "graphical"
+        ],
+        "C": {
+          "text": "Thick, hard-edged lines applied with a palette knife create a rigid lattice structure. The surface remains matte and unblemished, emphasizing the mechanical precision of the grid without organic flow or soft blending.",
+          "tags": [
+            "tactile",
+            "graphic",
+            "restrained"
+          ],
+          "avoid_tags": [
+            "organic",
+            "atmospheric"
+          ]
+        },
+        "D": {
+          "text": "A palette of charcoal graphite and stark titanium white establishes a monochromatic foundation. Sharp, electric cyan lines cut through the darkness with zero gradient transition, creating high-contrast zones where structure meets void.",
+          "tags": [
+            "high_contrast",
+            "monumental"
+          ],
+          "avoid_tags": [
+            "low_contrast"
+          ]
+        }
+      },
+      {
+        "id": "style-5-1",
+        "concept_id": "concept-5",
+        "name": "Acrylic Glaze Stacking",
+        "medium": "Acrylic paint",
+        "medium_family": "oil",
+        "tags": [
+          "layered",
+          "organic",
+          "atmospheric"
+        ],
+        "C": {
+          "text": "Translucent layers of acrylic glaze applied over a primed canvas, allowing underlying pigment to bleed slightly at edges. Brushstrokes remain visible beneath the semi-opaque finish, creating a soft, diffused texture that mimics light passing through water or glass.",
+          "tags": [
+            "layered",
+            "organic",
+            "atmospheric"
+          ],
+          "avoid_tags": []
+        },
+        "D": {
+          "text": "A palette of pearlescent lavender and misty teal establishes a cool, ethereal foundation. Soft rose quartz accents emerge only where the translucent planes intersect, creating a luminous glow rather than sharp highlights. Saturation remains moderate to prevent visual noise, with tonal harmony derived from complementary undertones that suggest depth without distinct boundaries.",
+          "tags": [
+            "layered",
+            "organic",
+            "atmospheric"
+          ],
+          "avoid_tags": []
+        }
+      },
+      {
+        "id": "style-6-1",
+        "concept_id": "concept-6",
+        "name": "Acrylic Monolith",
+        "medium": "acrylic on rigid panel",
+        "medium_family": "oil",
+        "tags": [
+          "geometric",
+          "sparse",
+          "restrained"
+        ],
+        "C": {
+          "text": "Thick, opaque layers of acrylic applied in sharp, straight strokes that mimic architectural grid lines. The surface remains matte and unglazed to emphasize the flatness of the plane. Edges are cut cleanly with no bleeding between sections.",
+          "tags": [
+            "geometric",
+            "sparse",
+            "restrained"
+          ],
+          "avoid_tags": []
+        },
+        "D": {
+          "text": "A palette of titanium white and graphite charcoal establishes a stark, neutral foundation. A single band of electric cyan cuts horizontally across the center, creating an immediate visual break without saturation shifts. The relationship relies on value contrast rather than hue harmony.",
+          "tags": [
+            "geometric",
+            "sparse",
+            "restrained"
+          ],
+          "avoid_tags": []
+        }
+      },
+      {
+        "id": "style-7-1",
+        "concept_id": "concept-7",
+        "name": "Acrylic Impasto Overlap",
+        "medium": "Acrylic paint on linen canvas",
+        "medium_family": "acrylic",
+        "tags": [
+          "organic",
+          "dense",
+          "layered"
+        ],
+        "C": {
+          "text": "Thick impasto applications create raised ridges where forms intersect, with visible brushstrokes running in opposing directions. The surface is rough and tactile, built through multiple opaque layers that catch light unevenly.",
+          "tags": [
+            "organic",
+            "dense",
+            "layered"
+          ],
+          "avoid_tags": []
+        },
+        "D": {
+          "text": "Dominant palette of burnt sienna and oxidized iron red forms a warm, earthy base. Sharp accents of lemon yellow and viridian green appear only at the intersections of thick planes, creating high-contrast zones that simulate light catching raised surfaces. Saturation is intense in focal areas while surrounding tones remain mid-range to emphasize material texture over atmospheric softness.",
+          "tags": [
+            "organic",
+            "dense",
+            "layered"
+          ],
+          "avoid_tags": []
+        }
+      },
+      {
+        "id": "style-8-1",
+        "concept_id": "concept-8",
+        "name": "Acrylic Wash",
+        "medium": "acrylic",
+        "medium_family": "oil",
+        "tags": [
+          "geometric",
+          "sparse",
+          "atmospheric"
+        ],
+        "C": {
+          "text": "A matte, water-soluble medium applied with flat brushes and dry-brush techniques over a primed linen canvas. The surface remains largely smooth with subtle grain from the paper texture, avoiding heavy impasto or mixed media elements.",
+          "tags": [
+            "smooth",
+            "graphic",
+            "restrained"
+          ],
+          "avoid_tags": []
+        },
+        "D": {
+          "text": "A foundation of pale aquamarine and misty gray establishes a cool, luminous base. Sharp accents of lemon yellow appear only where the translucent planes intersect, creating high-contrast zones that simulate light catching raised surfaces. Saturation is moderate to prevent visual noise, with tonal harmony derived from complementary undertones that suggest depth without distinct boundaries.",
+          "tags": [
+            "high_contrast",
+            "low_contrast"
+          ],
+          "avoid_tags": []
+        }
+      },
+      {
+        "id": "style-1-2",
+        "concept_id": "concept-1",
+        "name": "Enamel Landscape Panel",
+        "medium": "Fired enamel on metal",
+        "medium_family": "mixed_media",
+        "tags": [
+          "geometric",
+          "sparse",
+          "monumental"
+        ],
+        "C": {
+          "text": "Smooth, glass-like surfaces with hard, defined edges. The paint is fused to the substrate creating a seamless finish that reflects light uniformly.",
+          "tags": [
+            "smooth",
+            "graphic",
+            "solemn"
+          ],
+          "avoid_tags": []
+        },
+        "D": {
+          "text": "Palette shifts from deep oceanic indigo to pale cerulean with an accent of warm amber. Colors possess high saturation and cool temperature, creating a sense of depth through tonal separation rather than atmospheric haze.",
+          "tags": [
+            "high_contrast",
+            "low_contrast"
+          ],
+          "avoid_tags": []
+        }
+      },
+      {
+        "id": "style-2-2",
+        "concept_id": "concept-2",
+        "name": "Glaze Flow",
+        "medium": "Acrylic on canvas",
+        "medium_family": "acrylic",
+        "tags": [
+          "organic",
+          "layered",
+          "atmospheric"
+        ],
+        "C": {
+          "text": "Translucent layers of paint are applied in thin, sweeping motions that suggest movement beneath the surface. The forms appear to float within a viscous medium, with visible underlayers peeking through to create depth without solid mass.",
+          "tags": [
+            "organic",
+            "layered",
+            "atmospheric"
+          ],
+          "avoid_tags": []
+        },
+        "D": {
+          "text": "Cool tones of teal and slate gray dominate the composition, layered over a pale lavender base. Muted violet accents provide subtle highlights that catch the light without creating harsh shadows. The color relationships rely on tonal harmony rather than saturation to define the interlocking shapes.",
+          "tags": [
+            "organic",
+            "layered",
+            "atmospheric"
+          ],
+          "avoid_tags": []
+        }
+      },
+      {
+        "id": "style-3-2",
+        "concept_id": "concept-3",
+        "name": "Oil Glazing",
+        "medium": "oil paint",
+        "medium_family": "oil",
+        "tags": [
+          "geometric",
+          "sparse",
+          "restrained"
+        ],
+        "C": {
+          "text": "Thin, translucent layers of oil build up a glass-like surface. Brushstrokes are minimal and precise, revealing the weave of the linen canvas beneath while maintaining a smooth finish.",
+          "tags": [
+            "delicate",
+            "solemn",
+            "graphic"
+          ],
+          "avoid_tags": []
+        },
+        "D": {
+          "text": "Dominant palette of cool slate blues and crisp whites with a single accent of muted gold at the horizon. Colors are flat and evenly distributed without gradients, maintaining high contrast between sky and sea.",
+          "tags": [
+            "low_contrast",
+            "restrained"
+          ],
+          "avoid_tags": []
+        }
+      },
+      {
+        "id": "style-4-2",
+        "concept_id": "concept-4",
+        "name": "Ceramic Glaze Relief",
+        "medium": "Glazed ceramic slip",
+        "medium_family": "mixed_media",
+        "tags": [
+          "geometric",
+          "layered",
+          "textured"
+        ],
+        "C": {
+          "text": "Viscous clay slips are layered and fired to create a hard, glossy surface with subtle relief ridges. The paint handling mimics the weight of molten material cooling into solid form, avoiding soft brushwork or fluid abstraction.",
+          "tags": [
+            "tactile",
+            "monumental",
+            "solemn"
+          ],
+          "avoid_tags": [
+            "smooth"
+          ]
+        },
+        "D": {
+          "text": "Dominant palette of matte terracotta and glossy obsidian black forms the structural base. Vibrant cobalt blue accents appear only at intersection points, creating a sharp focal contrast against the earthy ground tones without atmospheric diffusion.",
+          "tags": [
+            "high_contrast",
+            "dense"
+          ],
+          "avoid_tags": [
+            "low_contrast"
+          ]
+        }
+      },
+      {
+        "id": "style-5-2",
+        "concept_id": "concept-5",
+        "name": "Oil Impasto Reveal",
+        "medium": "Oil paint",
+        "medium_family": "oil",
+        "tags": [
+          "geometric",
+          "dense",
+          "tactile"
+        ],
+        "C": {
+          "text": "Thick impasto applications of oil paint build up distinct, solid planes that cast physical shadows on the canvas surface. Visible knife marks and ridges create a rugged texture, contrasting with smoother areas where pigment is thinly spread to suggest transparency.",
+          "tags": [
+            "geometric",
+            "dense",
+            "tactile"
+          ],
+          "avoid_tags": []
+        },
+        "D": {
+          "text": "Dominant palette of burnt umber and oxidized copper forms a warm, earthy base. Sharp accents of lemon yellow and viridian green appear only at the intersections of thick planes, creating high-contrast zones that simulate light catching raised surfaces. Saturation is intense in focal areas while surrounding tones remain mid-range to emphasize material texture over atmospheric softness.",
+          "tags": [
+            "geometric",
+            "dense",
+            "tactile"
+          ],
+          "avoid_tags": []
+        }
+      },
+      {
+        "id": "style-6-2",
+        "concept_id": "concept-6",
+        "name": "Oil Minimalist",
+        "medium": "oil on linen",
+        "medium_family": "oil",
+        "tags": [
+          "organic",
+          "delicate",
+          "layered"
+        ],
+        "C": {
+          "text": "Translucent oil glazes are applied in thin, even washes that build depth through cumulative opacity. The brushwork is fluid and follows the grain of the linen, creating subtle undulations beneath the surface. Edges blur slightly to suggest softness.",
+          "tags": [
+            "organic",
+            "delicate",
+            "layered"
+          ],
+          "avoid_tags": []
+        },
+        "D": {
+          "text": "Dominant palette of pale alabaster and warm bone white forms a luminous base. A narrow ribbon of burnt umber runs through the middle, providing a grounding anchor that contrasts with the surrounding brightness without harsh edges. Saturation is low to maintain an ethereal quality.",
+          "tags": [
+            "organic",
+            "delicate",
+            "layered"
+          ],
+          "avoid_tags": []
+        }
+      },
+      {
+        "id": "style-7-2",
+        "concept_id": "concept-7",
+        "name": "Oil Glaze Fusion",
+        "medium": "Linseed oil on archival paper",
+        "medium_family": "oil",
+        "tags": [
+          "geometric",
+          "sparse",
+          "atmospheric"
+        ],
+        "C": {
+          "text": "Translucent glazes are layered over a matte ground, allowing underlying shapes to bleed slightly into one another. The surface is smooth and glass-like, with subtle cracking patterns forming at the edges of the overlapping zones.",
+          "tags": [
+            "geometric",
+            "sparse",
+            "atmospheric"
+          ],
+          "avoid_tags": []
+        },
+        "D": {
+          "text": "Dominant palette of cool slate blues and crisp whites establishes a luminous base. A single band of electric cyan cuts horizontally across the center, creating an immediate visual break without saturation shifts. The relationship relies on value contrast rather than hue harmony, with soft edges defined by thin glaze layers.",
+          "tags": [
+            "geometric",
+            "sparse",
+            "atmospheric"
+          ],
+          "avoid_tags": []
+        }
+      },
+      {
+        "id": "style-8-2",
+        "concept_id": "concept-8",
+        "name": "Oil Glaze",
+        "medium": "oil",
+        "medium_family": "acrylic",
+        "tags": [
+          "organic",
+          "layered",
+          "atmospheric"
+        ],
+        "C": {
+          "text": "A viscous, slow-drying medium applied in thin, translucent layers over a gesso-coated canvas. The surface exhibits subtle depth through glazing and soft blending, avoiding hard edges or graphic line work.",
+          "tags": [
+            "tactile",
+            "smooth",
+            "delicate"
+          ],
+          "avoid_tags": []
+        },
+        "D": {
+          "text": "A foundation of cool slate blues and crisp whites establishes a luminous base. A single band of electric cyan cuts horizontally across the center, creating an immediate visual break without saturation shifts. The relationship relies on value contrast rather than hue harmony, with soft edges defined by thin glaze layers.",
+          "tags": [
+            "high_contrast",
+            "low_contrast"
+          ],
+          "avoid_tags": []
+        }
+      }
+    ]
+  },
+  "primos": [
+    {
+      "id": "primo-1",
+      "concept_id": "concept-1",
+      "style_id": "style-1-1",
+      "prompt": "An expansive coastal vista where the sea meets a perfectly straight, cloudless horizon. The composition relies on strong horizontal lines and vast negative space to emphasize clarity. A serene atmosphere of absolute clarity and quiet triumph, with a sense of finality that feels distant yet universally accessible. Thick impasto strokes create sharp, crisp edges along the horizon line. The surface remains matte with visible brush texture and no blending between layers. Dominant palette of cool slate blues and crisp whites with a single accent of muted gold at the horizon. Colors are flat and evenly distributed without gradients, maintaining high contrast between sky and sea."
+    },
+    {
+      "id": "primo-2",
+      "concept_id": "concept-2",
+      "style_id": "style-2-1",
+      "prompt": "Two distinct, organic shapes interlocking within a confined circular frame. The arrangement creates a dense cluster with no overlapping boundaries. A tense yet harmonious atmosphere where proximity does not imply threat, creating a feeling of fragile stability and mutual respect. Thick, raised ridges of paint build physical barriers that merge into one another. The brushwork is aggressive and directional, creating a rough texture where the two forms press against each other without merging boundaries. A palette of burnt umber and raw sienna establishes a warm, earthy foundation. Deep ochre accents contrast sharply with patches of unblended white, creating high-contrast zones where the forms meet. The lighting feels direct and harsh, emphasizing texture over atmospheric softness."
+    },
+    {
+      "id": "primo-3",
+      "concept_id": "concept-3",
+      "style_id": "style-3-1",
+      "prompt": "A narrow, winding channel cutting through a flat plain. A single, distinct vertical element rises from the center of the water's path. An atmosphere of quiet anticipation and renewal, with a sense of movement that feels both sudden and inevitable. Thick impasto strokes create ridges and peaks on a primed canvas. Fluid acrylics bleed into the weave, forming organic pools that mimic water movement without mimicking liquid physics. Dominant palette of electric turquoise and deep indigo with a sharp accent of burnt orange. Colors possess high saturation and cool temperature, creating depth through tonal separation rather than atmospheric haze."
+    },
+    {
+      "id": "primo-4",
+      "concept_id": "concept-4",
+      "style_id": "style-4-1",
+      "prompt": "A complex grid of intersecting lines forming a dense, symmetrical pattern that fills the frame with uniform connection points. An atmosphere of organized strength and collective effort, feeling grounded and expansive without individual focus. Thick, hard-edged lines applied with a palette knife create a rigid lattice structure. The surface remains matte and unblemished, emphasizing the mechanical precision of the grid without organic flow or soft blending. A palette of charcoal graphite and stark titanium white establishes a monochromatic foundation. Sharp, electric cyan lines cut through the darkness with zero gradient transition, creating high-contrast zones where structure meets void."
+    },
+    {
+      "id": "primo-5",
+      "concept_id": "concept-5",
+      "style_id": "style-5-1",
+      "prompt": "Multiple translucent planes stacked vertically, revealing a distinct form only when viewed from an angle that exposes the interior. An atmosphere of mystery resolving into revelation, with a sense of hidden energy becoming perceptible through careful observation. Translucent layers of acrylic glaze applied over a primed canvas, allowing underlying pigment to bleed slightly at edges. Brushstrokes remain visible beneath the semi-opaque finish, creating a soft, diffused texture that mimics light passing through water or glass. A palette of pearlescent lavender and misty teal establishes a cool, ethereal foundation. Soft rose quartz accents emerge only where the translucent planes intersect, creating a luminous glow rather than sharp highlights. Saturation remains moderate to prevent visual noise, with tonal harmony derived from complementary undertones that suggest depth without distinct boundaries."
+    },
+    {
+      "id": "primo-6",
+      "concept_id": "concept-6",
+      "style_id": "style-6-1",
+      "prompt": "A stark, empty plane interrupted by a single, thin line that divides the space into two equal halves. An atmosphere of purity and simplicity, with a feeling of calm order that feels universally applicable. Thick, opaque layers of acrylic applied in sharp, straight strokes that mimic architectural grid lines. The surface remains matte and unglazed to emphasize the flatness of the plane. Edges are cut cleanly with no bleeding between sections. A palette of titanium white and graphite charcoal establishes a stark, neutral foundation. A single band of electric cyan cuts horizontally across the center, creating an immediate visual break without saturation shifts. The relationship relies on value contrast rather than hue harmony."
+    },
+    {
+      "id": "primo-7",
+      "concept_id": "concept-7",
+      "style_id": "style-7-1",
+      "prompt": "Two large, overlapping circular forms that share a central region but maintain distinct outer edges and textures. An atmosphere of complex harmony where differences are acknowledged yet integrated, creating a sense of balanced tension. Thick impasto applications create raised ridges where forms intersect, with visible brushstrokes running in opposing directions. The surface is rough and tactile, built through multiple opaque layers that catch light unevenly. Dominant palette of burnt sienna and oxidized iron red forms a warm, earthy base. Sharp accents of lemon yellow and viridian green appear only at the intersections of thick planes, creating high-contrast zones that simulate light catching raised surfaces. Saturation is intense in focal areas while surrounding tones remain mid-range to emphasize material texture over atmospheric softness."
+    },
+    {
+      "id": "primo-8",
+      "concept_id": "concept-8",
+      "style_id": "style-8-1",
+      "prompt": "A clear, winding stream cutting through a textured, light-colored terrain with sharp reflections on the water surface. An atmosphere of refreshing renewal and forward momentum, with a sense of lightness that feels physically present. A matte, water-soluble medium applied with flat brushes and dry-brush techniques over a primed linen canvas. The surface remains largely smooth with subtle grain from the paper texture, avoiding heavy impasto or mixed media elements. A foundation of pale aquamarine and misty gray establishes a cool, luminous base. Sharp accents of lemon yellow appear only where the translucent planes intersect, creating high-contrast zones that simulate light catching raised surfaces. Saturation is moderate to prevent visual noise, with tonal harmony derived from complementary undertones that suggest depth without distinct boundaries."
+    },
+    {
+      "id": "primo-9",
+      "concept_id": "concept-1",
+      "style_id": "style-1-2",
+      "prompt": "An expansive coastal vista where the sea meets a perfectly straight, cloudless horizon. The composition relies on strong horizontal lines and vast negative space to emphasize clarity. A serene atmosphere of absolute clarity and quiet triumph, with a sense of finality that feels distant yet universally accessible. Smooth, glass-like surfaces with hard, defined edges. The paint is fused to the substrate creating a seamless finish that reflects light uniformly. Palette shifts from deep oceanic indigo to pale cerulean with an accent of warm amber. Colors possess high saturation and cool temperature, creating a sense of depth through tonal separation rather than atmospheric haze."
+    },
+    {
+      "id": "primo-10",
+      "concept_id": "concept-2",
+      "style_id": "style-2-2",
+      "prompt": "Two distinct, organic shapes interlocking within a confined circular frame. The arrangement creates a dense cluster with no overlapping boundaries. A tense yet harmonious atmosphere where proximity does not imply threat, creating a feeling of fragile stability and mutual respect. Translucent layers of paint are applied in thin, sweeping motions that suggest movement beneath the surface. The forms appear to float within a viscous medium, with visible underlayers peeking through to create depth without solid mass. Cool tones of teal and slate gray dominate the composition, layered over a pale lavender base. Muted violet accents provide subtle highlights that catch the light without creating harsh shadows. The color relationships rely on tonal harmony rather than saturation to define the interlocking shapes."
+    },
+    {
+      "id": "primo-11",
+      "concept_id": "concept-3",
+      "style_id": "style-3-2",
+      "prompt": "A narrow, winding channel cutting through a flat plain. A single, distinct vertical element rises from the center of the water's path. An atmosphere of quiet anticipation and renewal, with a sense of movement that feels both sudden and inevitable. Thin, translucent layers of oil build up a glass-like surface. Brushstrokes are minimal and precise, revealing the weave of the linen canvas beneath while maintaining a smooth finish. Dominant palette of cool slate blues and crisp whites with a single accent of muted gold at the horizon. Colors are flat and evenly distributed without gradients, maintaining high contrast between sky and sea."
+    },
+    {
+      "id": "primo-12",
+      "concept_id": "concept-4",
+      "style_id": "style-4-2",
+      "prompt": "A complex grid of intersecting lines forming a dense, symmetrical pattern that fills the frame with uniform connection points. An atmosphere of organized strength and collective effort, feeling grounded and expansive without individual focus. Viscous clay slips are layered and fired to create a hard, glossy surface with subtle relief ridges. The paint handling mimics the weight of molten material cooling into solid form, avoiding soft brushwork or fluid abstraction. Dominant palette of matte terracotta and glossy obsidian black forms the structural base. Vibrant cobalt blue accents appear only at intersection points, creating a sharp focal contrast against the earthy ground tones without atmospheric diffusion."
+    },
+    {
+      "id": "primo-13",
+      "concept_id": "concept-5",
+      "style_id": "style-5-2",
+      "prompt": "Multiple translucent planes stacked vertically, revealing a distinct form only when viewed from an angle that exposes the interior. An atmosphere of mystery resolving into revelation, with a sense of hidden energy becoming perceptible through careful observation. Thick impasto applications of oil paint build up distinct, solid planes that cast physical shadows on the canvas surface. Visible knife marks and ridges create a rugged texture, contrasting with smoother areas where pigment is thinly spread to suggest transparency. Dominant palette of burnt umber and oxidized copper forms a warm, earthy base. Sharp accents of lemon yellow and viridian green appear only at the intersections of thick planes, creating high-contrast zones that simulate light catching raised surfaces. Saturation is intense in focal areas while surrounding tones remain mid-range to emphasize material texture over atmospheric softness."
+    },
+    {
+      "id": "primo-14",
+      "concept_id": "concept-6",
+      "style_id": "style-6-2",
+      "prompt": "A stark, empty plane interrupted by a single, thin line that divides the space into two equal halves. An atmosphere of purity and simplicity, with a feeling of calm order that feels universally applicable. Translucent oil glazes are applied in thin, even washes that build depth through cumulative opacity. The brushwork is fluid and follows the grain of the linen, creating subtle undulations beneath the surface. Edges blur slightly to suggest softness. Dominant palette of pale alabaster and warm bone white forms a luminous base. A narrow ribbon of burnt umber runs through the middle, providing a grounding anchor that contrasts with the surrounding brightness without harsh edges. Saturation is low to maintain an ethereal quality."
+    },
+    {
+      "id": "primo-15",
+      "concept_id": "concept-7",
+      "style_id": "style-7-2",
+      "prompt": "Two large, overlapping circular forms that share a central region but maintain distinct outer edges and textures. An atmosphere of complex harmony where differences are acknowledged yet integrated, creating a sense of balanced tension. Translucent glazes are layered over a matte ground, allowing underlying shapes to bleed slightly into one another. The surface is smooth and glass-like, with subtle cracking patterns forming at the edges of the overlapping zones. Dominant palette of cool slate blues and crisp whites establishes a luminous base. A single band of electric cyan cuts horizontally across the center, creating an immediate visual break without saturation shifts. The relationship relies on value contrast rather than hue harmony, with soft edges defined by thin glaze layers."
+    },
+    {
+      "id": "primo-16",
+      "concept_id": "concept-8",
+      "style_id": "style-8-2",
+      "prompt": "A clear, winding stream cutting through a textured, light-colored terrain with sharp reflections on the water surface. An atmosphere of refreshing renewal and forward momentum, with a sense of lightness that feels physically present. A viscous, slow-drying medium applied in thin, translucent layers over a gesso-coated canvas. The surface exhibits subtle depth through glazing and soft blending, avoiding hard edges or graphic line work. A foundation of cool slate blues and crisp whites establishes a luminous base. A single band of electric cyan cuts horizontally across the center, creating an immediate visual break without saturation shifts. The relationship relies on value contrast rather than hue harmony, with soft edges defined by thin glaze layers."
+    }
+  ],
+  "metadata": {
+    "version": 1,
+    "task": "primo",
+    "started_at_utc": "2026-12-07T20:20:15.983462+00:00",
+    "requested_model": "qwen3.5-4b-instruct",
+    "elapsed_seconds": 71.93766230007168,
+    "completion_tokens": 5390,
+    "calls": [
+      {
+        "stage": "concepts",
+        "requested_model": "qwen3.5-4b-instruct",
+        "elapsed_seconds": 21.73339790001046,
+        "settings": {
+          "temperature": 0.3,
+          "max_tokens": 4096,
+          "reasoning_effort": "none",
+          "stream": false,
+          "response_format": "json_schema"
+        },
+        "reported_model": "qwen3.5-4b-instruct",
+        "usage": {
+          "prompt_tokens": 1088,
+          "completion_tokens": 1782,
+          "total_tokens": 2870
+        }
+      },
+      {
+        "stage": "styles",
+        "requested_model": "qwen3.5-4b-instruct",
+        "elapsed_seconds": 4.926908800029196,
+        "settings": {
+          "temperature": 0.3,
+          "max_tokens": 4096,
+          "reasoning_effort": "none",
+          "stream": false,
+          "response_format": "json_schema"
+        },
+        "reported_model": "qwen3.5-4b-instruct",
+        "usage": {
+          "prompt_tokens": 1016,
+          "completion_tokens": 384,
+          "total_tokens": 1400
+        }
+      },
+      {
+        "stage": "styles",
+        "requested_model": "qwen3.5-4b-instruct",
+        "elapsed_seconds": 5.153799399966374,
+        "settings": {
+          "temperature": 0.3,
+          "max_tokens": 4096,
+          "reasoning_effort": "none",
+          "stream": false,
+          "response_format": "json_schema"
+        },
+        "reported_model": "qwen3.5-4b-instruct",
+        "usage": {
+          "prompt_tokens": 1085,
+          "completion_tokens": 455,
+          "total_tokens": 1540
+        }
+      },
+      {
+        "stage": "styles",
+        "requested_model": "qwen3.5-4b-instruct",
+        "elapsed_seconds": 4.792843899922445,
+        "settings": {
+          "temperature": 0.3,
+          "max_tokens": 4096,
+          "reasoning_effort": "none",
+          "stream": false,
+          "response_format": "json_schema"
+        },
+        "reported_model": "qwen3.5-4b-instruct",
+        "usage": {
+          "prompt_tokens": 1200,
+          "completion_tokens": 406,
+          "total_tokens": 1606
+        }
+      },
+      {
+        "stage": "styles",
+        "requested_model": "qwen3.5-4b-instruct",
+        "elapsed_seconds": 5.2857652000384405,
+        "settings": {
+          "temperature": 0.3,
+          "max_tokens": 4096,
+          "reasoning_effort": "none",
+          "stream": false,
+          "response_format": "json_schema"
+        },
+        "reported_model": "qwen3.5-4b-instruct",
+        "usage": {
+          "prompt_tokens": 1262,
+          "completion_tokens": 430,
+          "total_tokens": 1692
+        }
+      },
+      {
+        "stage": "styles",
+        "requested_model": "qwen3.5-4b-instruct",
+        "elapsed_seconds": 6.65138279995881,
+        "settings": {
+          "temperature": 0.3,
+          "max_tokens": 4096,
+          "reasoning_effort": "none",
+          "stream": false,
+          "response_format": "json_schema"
+        },
+        "reported_model": "qwen3.5-4b-instruct",
+        "usage": {
+          "prompt_tokens": 1344,
+          "completion_tokens": 514,
+          "total_tokens": 1858
+        }
+      },
+      {
+        "stage": "styles",
+        "requested_model": "qwen3.5-4b-instruct",
+        "elapsed_seconds": 5.6155240999069065,
+        "settings": {
+          "temperature": 0.3,
+          "max_tokens": 4096,
+          "reasoning_effort": "none",
+          "stream": false,
+          "response_format": "json_schema"
+        },
+        "reported_model": "qwen3.5-4b-instruct",
+        "usage": {
+          "prompt_tokens": 1484,
+          "completion_tokens": 456,
+          "total_tokens": 1940
+        }
+      },
+      {
+        "stage": "styles",
+        "requested_model": "qwen3.5-4b-instruct",
+        "elapsed_seconds": 5.975785999908112,
+        "settings": {
+          "temperature": 0.3,
+          "max_tokens": 4096,
+          "reasoning_effort": "none",
+          "stream": false,
+          "response_format": "json_schema"
+        },
+        "reported_model": "qwen3.5-4b-instruct",
+        "usage": {
+          "prompt_tokens": 1588,
+          "completion_tokens": 492,
+          "total_tokens": 2080
+        }
+      },
+      {
+        "stage": "styles",
+        "requested_model": "qwen3.5-4b-instruct",
+        "elapsed_seconds": 5.912815600051545,
+        "settings": {
+          "temperature": 0.3,
+          "max_tokens": 4096,
+          "reasoning_effort": "none",
+          "stream": false,
+          "response_format": "json_schema"
+        },
+        "reported_model": "qwen3.5-4b-instruct",
+        "usage": {
+          "prompt_tokens": 1729,
+          "completion_tokens": 471,
+          "total_tokens": 2200
+        }
+      }
+    ],
+    "fallback": {
+      "previous_model": null,
+      "configured_model": "qwen3.5-4b-instruct"
+    }
+  }
+}

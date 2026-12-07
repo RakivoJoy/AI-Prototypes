@@ -1,0 +1,1205 @@
+{
+  "batch": {
+    "schema_version": "0.2",
+    "batch_id": "9dced932-e442-45b6-9206-1297b08f8bf8",
+    "status": "ready",
+    "news": [
+      {
+        "id": "2026-12-03-1",
+        "headline": "Enormous wildlife crossing opens in Los Angeles",
+        "summary": "Topic: Conservation. Country: United States. Source: AFP. Published: 2026-12-03.",
+        "url": "https://www.afp.com/en/enormous-wildlife-crossing-opens-los-angeles"
+      },
+      {
+        "id": "2026-12-03-2",
+        "headline": "Haiti opens new public hospital in major triumph over violent gangs",
+        "summary": "Topic: Health. Country: Haiti. Source: Associated Press via WTOP. Published: 2026-12-03.",
+        "url": "https://wtop.com/world/2026/12/haiti-opens-new-public-hospital-in-major-triumph-over-violent-gangs/"
+      },
+      {
+        "id": "2026-12-03-3",
+        "headline": "Groups invited to apply for $500,000 grants for community human rights projects",
+        "summary": "Topic: Human rights. Country: Guyana. Source: Guyana Times. Published: 2026-12-03.",
+        "url": "https://guyanatimesgy.com/groups-invited-to-apply-for-500000-grants-for-community-human-rights-projects/"
+      },
+      {
+        "id": "2026-12-03-4",
+        "headline": "New funding to help persons with disabilities to find and keep good jobs",
+        "summary": "Topic: Employment. Country: Canada. Source: Employment and Social Development Canada. Published: 2026-12-03.",
+        "url": "https://www.canada.ca/en/employment-social-development/news/2026/12/new-funding-to-help-persons-with-disabilities-to-find-and-keep-good-jobs.html"
+      }
+    ],
+    "concepts": [
+      {
+        "id": "concept-1",
+        "title": "Crossing Threshold",
+        "idea": "A wide corridor of repeating arches recedes into a bright void, suggesting movement through barriers. The perspective emphasizes depth and the act of passage rather than specific figures.",
+        "news_ids": [
+          "2026-12-03-1"
+        ],
+        "news_connection": "symbolic",
+        "themes": [
+          "sparse",
+          "geometric",
+          "rhythmic",
+          "open"
+        ],
+        "A": {
+          "text": "An endless sequence of identical arches forms a tunnel leading to a luminous white void. The perspective creates strong linear depth, drawing the eye toward an unseen horizon where the structure dissolves into light.",
+          "tags": [
+            "geometric",
+            "symmetrical",
+            "sparse",
+            "restrained"
+          ],
+          "avoid_tags": [
+            "figurative",
+            "dense",
+            "layered"
+          ]
+        },
+        "B": {
+          "text": "A sense of forward momentum and quiet anticipation fills the space. There is a tension between the confined foreground and the boundless destination, creating an atmosphere of hopeful passage without specific emotional labeling.",
+          "tags": [
+            "hopeful",
+            "ambiguous",
+            "solemn",
+            "delicate"
+          ],
+          "avoid_tags": [
+            "intense",
+            "playful",
+            "high_contrast"
+          ]
+        }
+      },
+      {
+        "id": "concept-2",
+        "title": "Healing Structure",
+        "idea": "A complex lattice framework stands against a muted background, its open grid suggesting support and connection. The form implies shelter and the assembly of parts into a whole.",
+        "news_ids": [
+          "2026-12-03-4"
+        ],
+        "news_connection": "symbolic",
+        "themes": [
+          "dense",
+          "organic",
+          "layered",
+          "tactile"
+        ],
+        "A": {
+          "text": "An intricate open framework composed of intersecting rods creates a porous surface that filters light. The structure stands as a central anchor, its geometric complexity contrasting with the surrounding emptiness.",
+          "tags": [
+            "geometric",
+            "sparse",
+            "asymmetrical",
+            "restrained"
+          ],
+          "avoid_tags": [
+            "figurative",
+            "monumental",
+            "dense"
+          ]
+        },
+        "B": {
+          "text": "The atmosphere feels sturdy yet fragile, evoking a sense of careful construction and potential resilience. There is a perceived energy of assembly that lingers in the air, balancing support with vulnerability.",
+          "tags": [
+            "delicate",
+            "hopeful",
+            "ambiguous",
+            "solemn"
+          ],
+          "avoid_tags": [
+            "intense",
+            "playful",
+            "high_contrast"
+          ]
+        }
+      },
+      {
+        "id": "concept-3",
+        "title": "Rights Boundary",
+        "idea": "A sharp divide marks two distinct zones, one textured and rough, the other smooth and flat. The boundary line is precise but unadorned, separating areas of differing conditions.",
+        "news_ids": [
+          "2026-12-03-3"
+        ],
+        "news_connection": "symbolic",
+        "themes": [
+          "sparse",
+          "geometric",
+          "asymmetrical",
+          "restrained"
+        ],
+        "A": {
+          "text": "Two large planes meet at a hard edge; one side displays rough, uneven texture while the other remains perfectly flat. The composition relies on this stark division to organize the visual field.",
+          "tags": [
+            "geometric",
+            "symmetrical",
+            "sparse",
+            "restrained"
+          ],
+          "avoid_tags": [
+            "figurative",
+            "dense",
+            "layered"
+          ]
+        },
+        "B": {
+          "text": "A feeling of defined limits and clear separation permeates the scene. There is a tension between the roughness and smoothness that suggests inequality without depicting specific subjects or narratives.",
+          "tags": [
+            "ambiguous",
+            "solemn",
+            "delicate",
+            "hopeful"
+          ],
+          "avoid_tags": [
+            "intense",
+            "playful",
+            "high_contrast"
+          ]
+        }
+      },
+      {
+        "id": "concept-4",
+        "title": "Hospital Light",
+        "idea": "A central column rises from a dark base into an expansive ceiling, casting long shadows. The verticality dominates the frame, creating a sense of height and isolation within a large space.",
+        "news_ids": [
+          "2026-12-03-2"
+        ],
+        "news_connection": "symbolic",
+        "themes": [
+          "dense",
+          "organic",
+          "layered",
+          "tactile"
+        ],
+        "A": {
+          "text": "A singular vertical element emerges from darkness into an open expanse above. The composition uses strong negative space to highlight the column's isolation and structural presence.",
+          "tags": [
+            "geometric",
+            "sparse",
+            "asymmetrical",
+            "restrained"
+          ],
+          "avoid_tags": [
+            "figurative",
+            "dense",
+            "layered"
+          ]
+        },
+        "B": {
+          "text": "The mood is one of quiet solitude and focused attention. There is a tension between the dark foundation and the illuminated upper section, creating an atmosphere of careful observation.",
+          "tags": [
+            "delicate",
+            "hopeful",
+            "ambiguous",
+            "solemn"
+          ],
+          "avoid_tags": [
+            "intense",
+            "playful",
+            "high_contrast"
+          ]
+        }
+      },
+      {
+        "id": "concept-5",
+        "title": "Wildlife Path",
+        "idea": "A winding trail cuts through varied terrain, leading from a dense foreground to a distant horizon. The path curves gently, guiding the viewer's gaze along its length.",
+        "news_ids": [
+          "2026-12-03-1"
+        ],
+        "news_connection": "symbolic",
+        "themes": [
+          "dense",
+          "organic",
+          "layered",
+          "tactile"
+        ],
+        "A": {
+          "text": "A curving track winds through textured ground that transitions from rough to smooth. The perspective leads the eye along a gentle arc toward a vanishing point in the distance.",
+          "tags": [
+            "organic",
+            "sparse",
+            "asymmetrical",
+            "restrained"
+          ],
+          "avoid_tags": [
+            "figurative",
+            "dense",
+            "layered"
+          ]
+        },
+        "B": {
+          "text": "An atmosphere of natural movement and quiet exploration fills the space. There is a sense of journey and direction without depicting specific animals or human activity.",
+          "tags": [
+            "hopeful",
+            "ambiguous",
+            "solemn",
+            "delicate"
+          ],
+          "avoid_tags": [
+            "intense",
+            "playful",
+            "high_contrast"
+          ]
+        }
+      },
+      {
+        "id": "concept-6",
+        "title": "Community Grid",
+        "idea": "A series of identical rectangular blocks are arranged in a staggered formation, creating a rhythmic pattern. The repetition suggests order and collective effort within a structured environment.",
+        "news_ids": [
+          "2026-12-03-4"
+        ],
+        "news_connection": "symbolic",
+        "themes": [
+          "dense",
+          "geometric",
+          "layered",
+          "tactile"
+        ],
+        "A": {
+          "text": "Multiple rectangular forms are stacked in a staggered arrangement that creates a repeating rhythm. The composition emphasizes the relationship between individual units and their collective structure.",
+          "tags": [
+            "geometric",
+            "symmetrical",
+            "sparse",
+            "restrained"
+          ],
+          "avoid_tags": [
+            "figurative",
+            "dense",
+            "layered"
+          ]
+        },
+        "B": {
+          "text": "The feeling is one of organized activity and shared purpose. There is a tension between the rigid forms and the implied human scale, creating an atmosphere of structured collaboration.",
+          "tags": [
+            "delicate",
+            "hopeful",
+            "ambiguous",
+            "solemn"
+          ],
+          "avoid_tags": [
+            "intense",
+            "playful",
+            "high_contrast"
+          ]
+        }
+      },
+      {
+        "id": "concept-7",
+        "title": "Human Shield",
+        "idea": "A solid wall blocks the view beyond, its surface marked by subtle variations in texture. The mass dominates the frame, creating a sense of protection and separation.",
+        "news_ids": [
+          "2026-12-03-3"
+        ],
+        "news_connection": "symbolic",
+        "themes": [
+          "dense",
+          "organic",
+          "layered",
+          "tactile"
+        ],
+        "A": {
+          "text": "A massive vertical plane occupies most of the frame, its surface showing subtle textural variations. The composition uses this solid form to create a barrier against the background void.",
+          "tags": [
+            "geometric",
+            "sparse",
+            "asymmetrical",
+            "restrained"
+          ],
+          "avoid_tags": [
+            "figurative",
+            "dense",
+            "layered"
+          ]
+        },
+        "B": {
+          "text": "The atmosphere is one of protection and quiet resolve. There is a tension between the imposing mass and the space behind it, suggesting safety without depicting specific people or events.",
+          "tags": [
+            "delicate",
+            "hopeful",
+            "ambiguous",
+            "solemn"
+          ],
+          "avoid_tags": [
+            "intense",
+            "playful",
+            "high_contrast"
+          ]
+        }
+      },
+      {
+        "id": "concept-8",
+        "title": "Job Access",
+        "idea": "A series of identical doors are aligned in a row, leading into dark interiors. The repetition suggests opportunity and the threshold between states.",
+        "news_ids": [
+          "2026-12-03-4"
+        ],
+        "news_connection": "symbolic",
+        "themes": [
+          "dense",
+          "geometric",
+          "layered",
+          "tactile"
+        ],
+        "A": {
+          "text": "Multiple uniform doorways stand side by side in a straight line, each leading to shadowed spaces. The composition emphasizes the repetition and the act of crossing thresholds.",
+          "tags": [
+            "geometric",
+            "symmetrical",
+            "sparse",
+            "restrained"
+          ],
+          "avoid_tags": [
+            "figurative",
+            "dense",
+            "layered"
+          ]
+        },
+        "B": {
+          "text": "The mood is one of potential and careful transition. There is a tension between the inviting openings and the unknown beyond, creating an atmosphere of measured opportunity.",
+          "tags": [
+            "delicate",
+            "hopeful",
+            "ambiguous",
+            "solemn"
+          ],
+          "avoid_tags": [
+            "intense",
+            "playful",
+            "high_contrast"
+          ]
+        }
+      }
+    ],
+    "styles": [
+      {
+        "id": "style-1-1",
+        "concept_id": "concept-1",
+        "name": "Luminous Stencil",
+        "medium": "Acrylic on primed wood panel",
+        "medium_family": "acrylic",
+        "tags": [
+          "geometric",
+          "sparse",
+          "symmetrical",
+          "graphic"
+        ],
+        "C": {
+          "text": "Sharp, uniform brushstrokes create crisp edges where white acrylic meets pale blue undercoat. The surface remains largely flat with minimal texture, relying on the precision of the stroke to define the arch shapes rather than physical layering or impasto.",
+          "tags": [
+            "smooth",
+            "graphic",
+            "restrained",
+            "layered"
+          ],
+          "avoid_tags": []
+        },
+        "D": {
+          "text": "A palette dominated by cool whites and pale cerulean blues. The void is rendered as an absolute white that bleeds into the arches, creating a low-contrast atmosphere where light feels diffused and continuous rather than directional or dramatic.",
+          "tags": [
+            "low_contrast",
+            "atmospheric",
+            "delicate",
+            "hopeful"
+          ],
+          "avoid_tags": []
+        }
+      },
+      {
+        "id": "style-2-1",
+        "concept_id": "concept-2",
+        "name": "Acrylic Layering",
+        "medium": "acrylic paint",
+        "medium_family": "oil",
+        "tags": [
+          "geometric",
+          "layered",
+          "tactile",
+          "sparse"
+        ],
+        "C": {
+          "text": "Thick impasto strokes build the rods with visible texture, while translucent glazes create depth. The surface shows brush marks and uneven application where paint pools in intersections.",
+          "tags": [
+            "layered",
+            "tactile",
+            "graphic",
+            "smooth"
+          ],
+          "avoid_tags": []
+        },
+        "D": {
+          "text": "A palette of slate gray, charcoal, and muted indigo with accents of silver. Cool tones dominate the structure against a background of soft lavender. Saturation remains low to emphasize the porous nature of the lattice.",
+          "tags": [
+            "low_contrast",
+            "atmospheric",
+            "delicate"
+          ],
+          "avoid_tags": []
+        }
+      },
+      {
+        "id": "style-3-1",
+        "concept_id": "concept-3",
+        "name": "Acrylic Impasto Contrast",
+        "medium": "Acrylic on canvas",
+        "medium_family": "oil",
+        "tags": [
+          "geometric",
+          "sparse",
+          "tactile",
+          "restrained"
+        ],
+        "C": {
+          "text": "Heavy, thick impasto strokes create a rugged, ridged surface on one plane with visible brush marks and texture. The opposite side features thin, translucent washes applied smoothly to maintain a flat, matte finish. Layering is minimal, focusing on the physical difference in paint thickness rather than depth.",
+          "tags": [
+            "geometric",
+            "sparse",
+            "tactile",
+            "restrained"
+          ],
+          "avoid_tags": [
+            "figurative",
+            "dense",
+            "layered"
+          ]
+        },
+        "D": {
+          "text": "The rough plane utilizes a palette of slate gray, charcoal, and muted indigo with accents of silver. Cool tones dominate the structure against a background of soft lavender. Saturation remains low to emphasize the porous nature of the lattice.",
+          "tags": [
+            "geometric",
+            "sparse",
+            "tactile",
+            "restrained"
+          ],
+          "avoid_tags": [
+            "figurative",
+            "dense",
+            "layered"
+          ]
+        }
+      },
+      {
+        "id": "style-4-1",
+        "concept_id": "concept-4",
+        "name": "Luminous Concrete",
+        "medium": "Acrylic on gesso-coated concrete panel",
+        "medium_family": "mixed_media",
+        "tags": [
+          "geometric",
+          "sparse",
+          "tactile",
+          "restrained"
+        ],
+        "C": {
+          "text": "The surface mimics a raw industrial wall with visible aggregate texture. Thick impasto strokes define the column's edge while the ceiling remains a flat, matte wash of white. Brush marks are directional and sharp, contrasting with the smooth background.",
+          "tags": [
+            "geometric",
+            "sparse",
+            "tactile",
+            "restrained"
+          ],
+          "avoid_tags": []
+        },
+        "D": {
+          "text": "A palette of stark white, pale gray, and cool steel blue. The column reflects a diffuse, flat light that lacks distinct shadows, creating a low-contrast environment. Cool temperatures unify the space while the base remains slightly darker than the ceiling to suggest depth without dramatic illumination.",
+          "tags": [
+            "geometric",
+            "sparse",
+            "tactile",
+            "restrained"
+          ],
+          "avoid_tags": []
+        }
+      },
+      {
+        "id": "style-5-1",
+        "concept_id": "concept-5",
+        "name": "Textured Oil Path",
+        "medium": "Oil on linen",
+        "medium_family": "oil",
+        "tags": [
+          "organic",
+          "layered",
+          "tactile",
+          "sparse"
+        ],
+        "C": {
+          "text": "The surface mimics weathered earth with thick impasto ridges in the foreground that dissolve into thin glazes. Visible brushstrokes create a rough, granular texture in the near ground while distant areas blend smoothly. Layering creates depth through physical buildup rather than perspective alone.",
+          "tags": [
+            "organic",
+            "layered",
+            "tactile",
+            "sparse"
+          ],
+          "avoid_tags": []
+        },
+        "D": {
+          "text": "A palette of moss green, slate gray, and ochre transitions into pale sage. The path color deepens to charcoal in the foreground, lightening to silver-gray at the horizon. Cool undertones dominate with low saturation, creating a muted atmosphere where shadows are soft and indistinct.",
+          "tags": [
+            "organic",
+            "layered",
+            "tactile",
+            "sparse"
+          ],
+          "avoid_tags": []
+        }
+      },
+      {
+        "id": "style-6-1",
+        "concept_id": "concept-6",
+        "name": "Acrylic Block Construction",
+        "medium": "acrylic on rigid panel",
+        "medium_family": "mixed_media",
+        "tags": [
+          "geometric",
+          "layered",
+          "symmetrical",
+          "restrained"
+        ],
+        "C": {
+          "text": "Thick impasto layers of opaque acrylic create hard, geometric edges that stand in relief against a flat background. The surface texture is rough and tactile, with visible brushstrokes forming the grid structure.",
+          "tags": [
+            "tactile",
+            "graphic",
+            "layered",
+            "geometric"
+          ],
+          "avoid_tags": []
+        },
+        "D": {
+          "text": "A palette of cool slate blue, charcoal gray, and pale steel white. The blocks possess a metallic sheen that reflects diffuse light without casting deep shadows. Low saturation unifies the composition while the contrast between the dark forms and bright background remains moderate.",
+          "tags": [
+            "low_contrast",
+            "atmospheric",
+            "geometric"
+          ],
+          "avoid_tags": []
+        }
+      },
+      {
+        "id": "style-7-1",
+        "concept_id": "concept-7",
+        "name": "Impasto Barrier",
+        "medium": "Acrylic and oil on canvas",
+        "medium_family": "oil",
+        "tags": [
+          "tactile",
+          "layered",
+          "organic",
+          "restrained"
+        ],
+        "C": {
+          "text": "Thick impasto applications build a rugged surface where brushstrokes create subtle ridges across the vertical plane. The paint layers in horizontal bands that suggest erosion without depicting specific geological features, allowing light to catch the raised texture.",
+          "tags": [
+            "tactile",
+            "layered",
+            "organic",
+            "restrained"
+          ],
+          "avoid_tags": []
+        },
+        "D": {
+          "text": "A palette of warm sienna, burnt ochre, and deep umber mixed with pale cream. The structure glows in amber while the background shifts to soft beige. Low saturation unifies the composition where light appears to emanate from within the thick paint itself.",
+          "tags": [
+            "low_contrast",
+            "tactile",
+            "organic"
+          ],
+          "avoid_tags": []
+        }
+      },
+      {
+        "id": "style-8-1",
+        "concept_id": "concept-8",
+        "name": "Impasto Thresholds",
+        "medium": "Oil on linen",
+        "medium_family": "oil",
+        "tags": [
+          "tactile",
+          "layered",
+          "geometric",
+          "restrained"
+        ],
+        "C": {
+          "text": "Thick impasto strokes build the door frames, creating a rough texture that catches light unevenly. Layers of paint are applied in horizontal bands to suggest depth without perspective lines. The surface remains matte with visible brushwork interrupting the geometric forms.",
+          "tags": [
+            "tactile",
+            "layered",
+            "geometric",
+            "restrained"
+          ],
+          "avoid_tags": [
+            "smooth",
+            "graphic"
+          ]
+        },
+        "D": {
+          "text": "A palette of deep forest green, burnt umber, and slate gray with accents of ochre. The doors absorb light while the surrounding walls reflect a soft, cool glow. Saturation is moderate to create a grounded atmosphere where shadows are defined by paint thickness rather than directional illumination.",
+          "tags": [
+            "tactile",
+            "layered",
+            "geometric",
+            "restrained"
+          ],
+          "avoid_tags": [
+            "smooth",
+            "graphic"
+          ]
+        }
+      },
+      {
+        "id": "style-1-2",
+        "concept_id": "concept-1",
+        "name": "Rustic Arches",
+        "medium": "Oil on linen canvas",
+        "medium_family": "oil",
+        "tags": [
+          "geometric",
+          "organic",
+          "sparse",
+          "textured"
+        ],
+        "C": {
+          "text": "Thick, visible brushwork builds up the arches in warm ochre and burnt sienna tones. The paint application is uneven, with raised ridges suggesting weathered stone or aged plaster, creating a tactile surface that contrasts with the smoother background.",
+          "tags": [
+            "tactile",
+            "layered",
+            "organic",
+            "monumental"
+          ],
+          "avoid_tags": []
+        },
+        "D": {
+          "text": "Warm earth tones including ochre, terracotta, and deep umber against a backdrop of soft cream. The light is implied through the luminosity of the white highlights on the arch edges, maintaining low contrast while evoking an ancient, sun-drenched interior.",
+          "tags": [
+            "low_contrast",
+            "solemn",
+            "delicate",
+            "atmospheric"
+          ],
+          "avoid_tags": []
+        }
+      },
+      {
+        "id": "style-2-2",
+        "concept_id": "concept-2",
+        "name": "Oil Glazing",
+        "medium": "oil paint",
+        "medium_family": "watercolor",
+        "tags": [
+          "organic",
+          "geometric",
+          "dense",
+          "restrained"
+        ],
+        "C": {
+          "text": "Thin transparent layers accumulate over time to form the grid. The surface appears smooth with subtle variations in viscosity creating a sense of depth without heavy texture.",
+          "tags": [
+            "smooth",
+            "atmospheric",
+            "layered",
+            "delicate"
+          ],
+          "avoid_tags": []
+        },
+        "D": {
+          "text": "Warm sienna, burnt orange, and ochre mixed with cream. The structure glows in amber while the background shifts to pale gold. High saturation in the highlights contrasts with deep shadows for a sun-drenched effect.",
+          "tags": [
+            "high_contrast",
+            "hopeful",
+            "solemn"
+          ],
+          "avoid_tags": []
+        }
+      },
+      {
+        "id": "style-3-2",
+        "concept_id": "concept-3",
+        "name": "Oil Glaze Division",
+        "medium": "Oil on linen",
+        "medium_family": "oil",
+        "tags": [
+          "geometric",
+          "sparse",
+          "atmospheric",
+          "delicate"
+        ],
+        "C": {
+          "text": "One side employs heavy, opaque glazing to build a dense, uneven surface with subtle cracking patterns. The other plane remains a single, seamless layer of thin oil applied evenly. Mark-making is restricted to the texture created by light passing through translucent layers on one side only.",
+          "tags": [
+            "geometric",
+            "sparse",
+            "atmospheric",
+            "delicate"
+          ],
+          "avoid_tags": [
+            "figurative",
+            "dense",
+            "layered"
+          ]
+        },
+        "D": {
+          "text": "The rough plane utilizes a palette of warm sienna, burnt orange, and ochre mixed with cream. The structure glows in amber while the background shifts to pale gold. High saturation in the highlights contrasts with deep shadows for a sun-drenched effect.",
+          "tags": [
+            "geometric",
+            "sparse",
+            "atmospheric",
+            "delicate"
+          ],
+          "avoid_tags": [
+            "figurative",
+            "dense",
+            "layered"
+          ]
+        }
+      },
+      {
+        "id": "style-4-2",
+        "concept_id": "concept-4",
+        "name": "Organic Clay",
+        "medium": "Oil on linen canvas",
+        "medium_family": "oil",
+        "tags": [
+          "organic",
+          "layered",
+          "delicate",
+          "ambiguous"
+        ],
+        "C": {
+          "text": "The surface features soft, blended glazes that mimic the porous texture of dried mud. The column is suggested through subtle variations in opacity rather than hard lines. Layers are thin and translucent, allowing light to penetrate the paint film.",
+          "tags": [
+            "organic",
+            "layered",
+            "delicate",
+            "ambiguous"
+          ],
+          "avoid_tags": []
+        },
+        "D": {
+          "text": "A palette of warm beige, soft ochre, and dusty rose. The column glows with a faint amber hue against a background of pale cream and muted taupe. Low saturation and warm temperatures create an intimate atmosphere where light appears to emanate from within the material itself.",
+          "tags": [
+            "organic",
+            "layered",
+            "delicate",
+            "ambiguous"
+          ],
+          "avoid_tags": []
+        }
+      },
+      {
+        "id": "style-5-2",
+        "concept_id": "concept-5",
+        "name": "Acrylic Landscape Study",
+        "medium": "Acrylic on canvas",
+        "medium_family": "acrylic",
+        "tags": [
+          "geometric",
+          "asymmetrical",
+          "dense",
+          "restrained"
+        ],
+        "C": {
+          "text": "Flat, matte surfaces with hard edges define the terrain. Streaks of acrylic flow in controlled directions to suggest movement without texture buildup. The ground plane is divided into distinct zones separated by sharp lines rather than gradual transitions.",
+          "tags": [
+            "geometric",
+            "asymmetrical",
+            "dense",
+            "restrained"
+          ],
+          "avoid_tags": []
+        },
+        "D": {
+          "text": "Warm sienna, burnt orange, and deep umber shift into pale gold and cream. The foreground uses high saturation earth tones that fade to luminous highlights at the vanishing point. Contrast remains moderate with a warm temperature unifying the distant horizon.",
+          "tags": [
+            "geometric",
+            "asymmetrical",
+            "dense",
+            "restrained"
+          ],
+          "avoid_tags": []
+        }
+      },
+      {
+        "id": "style-6-2",
+        "concept_id": "concept-6",
+        "name": "Oil Stencil Grid",
+        "medium": "oil on linen canvas",
+        "medium_family": "mixed_media",
+        "tags": [
+          "organic",
+          "asymmetrical",
+          "delicate",
+          "ambiguous"
+        ],
+        "C": {
+          "text": "Fluid oil paint is applied through a custom grid stencil, resulting in soft, bleeding edges that blur the rigid rectangular forms. The surface shows subtle cracks and glazes that suggest age and organic movement.",
+          "tags": [
+            "organic",
+            "tactile",
+            "delicate",
+            "ambiguous"
+          ],
+          "avoid_tags": []
+        },
+        "D": {
+          "text": "A palette of warm sienna, burnt ochre, and dusty rose against a background of pale cream. The light appears to emanate from within the paint itself, creating a soft glow with minimal shadows. Moderate contrast highlights the texture while maintaining an intimate atmosphere.",
+          "tags": [
+            "low_contrast",
+            "atmospheric",
+            "organic"
+          ],
+          "avoid_tags": []
+        }
+      },
+      {
+        "id": "style-7-2",
+        "concept_id": "concept-7",
+        "name": "Lacquered Plane",
+        "medium": "Enamel and acrylic on wood panel",
+        "medium_family": "acrylic",
+        "tags": [
+          "geometric",
+          "smooth",
+          "sparse",
+          "delicate"
+        ],
+        "C": {
+          "text": "Smooth, glossy applications create a seamless surface with minimal brushwork. The paint is applied in thin, even layers that reflect light uniformly across the vertical plane, emphasizing its solid form over textural variation.",
+          "tags": [
+            "geometric",
+            "smooth",
+            "sparse",
+            "delicate"
+          ],
+          "avoid_tags": []
+        },
+        "D": {
+          "text": "A palette of cool slate gray, charcoal, and muted indigo with accents of silver. Cool tones dominate the structure against a background of soft lavender. Saturation remains low to emphasize the flat nature of the surface while light reflects diffusely.",
+          "tags": [
+            "low_contrast",
+            "geometric",
+            "atmospheric"
+          ],
+          "avoid_tags": []
+        }
+      },
+      {
+        "id": "style-8-2",
+        "concept_id": "concept-8",
+        "name": "Acrylic Monoliths",
+        "medium": "Acrylic on canvas",
+        "medium_family": "acrylic",
+        "tags": [
+          "geometric",
+          "sparse",
+          "delicate",
+          "ambiguous"
+        ],
+        "C": {
+          "text": "Smooth, uniform layers of acrylic create a seamless surface with minimal visible brushstrokes. Edges are sharp and precise, suggesting digital precision translated to paint. The canvas texture is hidden beneath the even application of pigment.",
+          "tags": [
+            "geometric",
+            "sparse",
+            "delicate",
+            "ambiguous"
+          ],
+          "avoid_tags": [
+            "tactile",
+            "layered"
+          ]
+        },
+        "D": {
+          "text": "A palette of pale lavender, soft cream, and dusty rose with hints of silver. The doors appear as flat planes that barely catch the light, creating a dreamlike ambiguity between solid and void. Saturation is low to maintain an ethereal quality where boundaries dissolve into adjacent tones.",
+          "tags": [
+            "geometric",
+            "sparse",
+            "delicate",
+            "ambiguous"
+          ],
+          "avoid_tags": [
+            "tactile",
+            "layered"
+          ]
+        }
+      }
+    ]
+  },
+  "primos": [
+    {
+      "id": "primo-1",
+      "concept_id": "concept-1",
+      "style_id": "style-1-1",
+      "prompt": "An endless sequence of identical arches forms a tunnel leading to a luminous white void. The perspective creates strong linear depth, drawing the eye toward an unseen horizon where the structure dissolves into light. A sense of forward momentum and quiet anticipation fills the space. There is a tension between the confined foreground and the boundless destination, creating an atmosphere of hopeful passage without specific emotional labeling. Sharp, uniform brushstrokes create crisp edges where white acrylic meets pale blue undercoat. The surface remains largely flat with minimal texture, relying on the precision of the stroke to define the arch shapes rather than physical layering or impasto. A palette dominated by cool whites and pale cerulean blues. The void is rendered as an absolute white that bleeds into the arches, creating a low-contrast atmosphere where light feels diffused and continuous rather than directional or dramatic."
+    },
+    {
+      "id": "primo-2",
+      "concept_id": "concept-2",
+      "style_id": "style-2-1",
+      "prompt": "An intricate open framework composed of intersecting rods creates a porous surface that filters light. The structure stands as a central anchor, its geometric complexity contrasting with the surrounding emptiness. The atmosphere feels sturdy yet fragile, evoking a sense of careful construction and potential resilience. There is a perceived energy of assembly that lingers in the air, balancing support with vulnerability. Thick impasto strokes build the rods with visible texture, while translucent glazes create depth. The surface shows brush marks and uneven application where paint pools in intersections. A palette of slate gray, charcoal, and muted indigo with accents of silver. Cool tones dominate the structure against a background of soft lavender. Saturation remains low to emphasize the porous nature of the lattice."
+    },
+    {
+      "id": "primo-3",
+      "concept_id": "concept-3",
+      "style_id": "style-3-1",
+      "prompt": "Two large planes meet at a hard edge; one side displays rough, uneven texture while the other remains perfectly flat. The composition relies on this stark division to organize the visual field. A feeling of defined limits and clear separation permeates the scene. There is a tension between the roughness and smoothness that suggests inequality without depicting specific subjects or narratives. Heavy, thick impasto strokes create a rugged, ridged surface on one plane with visible brush marks and texture. The opposite side features thin, translucent washes applied smoothly to maintain a flat, matte finish. Layering is minimal, focusing on the physical difference in paint thickness rather than depth. The rough plane utilizes a palette of slate gray, charcoal, and muted indigo with accents of silver. Cool tones dominate the structure against a background of soft lavender. Saturation remains low to emphasize the porous nature of the lattice."
+    },
+    {
+      "id": "primo-4",
+      "concept_id": "concept-4",
+      "style_id": "style-4-1",
+      "prompt": "A singular vertical element emerges from darkness into an open expanse above. The composition uses strong negative space to highlight the column's isolation and structural presence. The mood is one of quiet solitude and focused attention. There is a tension between the dark foundation and the illuminated upper section, creating an atmosphere of careful observation. The surface mimics a raw industrial wall with visible aggregate texture. Thick impasto strokes define the column's edge while the ceiling remains a flat, matte wash of white. Brush marks are directional and sharp, contrasting with the smooth background. A palette of stark white, pale gray, and cool steel blue. The column reflects a diffuse, flat light that lacks distinct shadows, creating a low-contrast environment. Cool temperatures unify the space while the base remains slightly darker than the ceiling to suggest depth without dramatic illumination."
+    },
+    {
+      "id": "primo-5",
+      "concept_id": "concept-5",
+      "style_id": "style-5-1",
+      "prompt": "A curving track winds through textured ground that transitions from rough to smooth. The perspective leads the eye along a gentle arc toward a vanishing point in the distance. An atmosphere of natural movement and quiet exploration fills the space. There is a sense of journey and direction without depicting specific animals or human activity. The surface mimics weathered earth with thick impasto ridges in the foreground that dissolve into thin glazes. Visible brushstrokes create a rough, granular texture in the near ground while distant areas blend smoothly. Layering creates depth through physical buildup rather than perspective alone. A palette of moss green, slate gray, and ochre transitions into pale sage. The path color deepens to charcoal in the foreground, lightening to silver-gray at the horizon. Cool undertones dominate with low saturation, creating a muted atmosphere where shadows are soft and indistinct."
+    },
+    {
+      "id": "primo-6",
+      "concept_id": "concept-6",
+      "style_id": "style-6-1",
+      "prompt": "Multiple rectangular forms are stacked in a staggered arrangement that creates a repeating rhythm. The composition emphasizes the relationship between individual units and their collective structure. The feeling is one of organized activity and shared purpose. There is a tension between the rigid forms and the implied human scale, creating an atmosphere of structured collaboration. Thick impasto layers of opaque acrylic create hard, geometric edges that stand in relief against a flat background. The surface texture is rough and tactile, with visible brushstrokes forming the grid structure. A palette of cool slate blue, charcoal gray, and pale steel white. The blocks possess a metallic sheen that reflects diffuse light without casting deep shadows. Low saturation unifies the composition while the contrast between the dark forms and bright background remains moderate."
+    },
+    {
+      "id": "primo-7",
+      "concept_id": "concept-7",
+      "style_id": "style-7-1",
+      "prompt": "A massive vertical plane occupies most of the frame, its surface showing subtle textural variations. The composition uses this solid form to create a barrier against the background void. The atmosphere is one of protection and quiet resolve. There is a tension between the imposing mass and the space behind it, suggesting safety without depicting specific people or events. Thick impasto applications build a rugged surface where brushstrokes create subtle ridges across the vertical plane. The paint layers in horizontal bands that suggest erosion without depicting specific geological features, allowing light to catch the raised texture. A palette of warm sienna, burnt ochre, and deep umber mixed with pale cream. The structure glows in amber while the background shifts to soft beige. Low saturation unifies the composition where light appears to emanate from within the thick paint itself."
+    },
+    {
+      "id": "primo-8",
+      "concept_id": "concept-8",
+      "style_id": "style-8-1",
+      "prompt": "Multiple uniform doorways stand side by side in a straight line, each leading to shadowed spaces. The composition emphasizes the repetition and the act of crossing thresholds. The mood is one of potential and careful transition. There is a tension between the inviting openings and the unknown beyond, creating an atmosphere of measured opportunity. Thick impasto strokes build the door frames, creating a rough texture that catches light unevenly. Layers of paint are applied in horizontal bands to suggest depth without perspective lines. The surface remains matte with visible brushwork interrupting the geometric forms. A palette of deep forest green, burnt umber, and slate gray with accents of ochre. The doors absorb light while the surrounding walls reflect a soft, cool glow. Saturation is moderate to create a grounded atmosphere where shadows are defined by paint thickness rather than directional illumination."
+    },
+    {
+      "id": "primo-9",
+      "concept_id": "concept-1",
+      "style_id": "style-1-2",
+      "prompt": "An endless sequence of identical arches forms a tunnel leading to a luminous white void. The perspective creates strong linear depth, drawing the eye toward an unseen horizon where the structure dissolves into light. A sense of forward momentum and quiet anticipation fills the space. There is a tension between the confined foreground and the boundless destination, creating an atmosphere of hopeful passage without specific emotional labeling. Thick, visible brushwork builds up the arches in warm ochre and burnt sienna tones. The paint application is uneven, with raised ridges suggesting weathered stone or aged plaster, creating a tactile surface that contrasts with the smoother background. Warm earth tones including ochre, terracotta, and deep umber against a backdrop of soft cream. The light is implied through the luminosity of the white highlights on the arch edges, maintaining low contrast while evoking an ancient, sun-drenched interior."
+    },
+    {
+      "id": "primo-10",
+      "concept_id": "concept-2",
+      "style_id": "style-2-2",
+      "prompt": "An intricate open framework composed of intersecting rods creates a porous surface that filters light. The structure stands as a central anchor, its geometric complexity contrasting with the surrounding emptiness. The atmosphere feels sturdy yet fragile, evoking a sense of careful construction and potential resilience. There is a perceived energy of assembly that lingers in the air, balancing support with vulnerability. Thin transparent layers accumulate over time to form the grid. The surface appears smooth with subtle variations in viscosity creating a sense of depth without heavy texture. Warm sienna, burnt orange, and ochre mixed with cream. The structure glows in amber while the background shifts to pale gold. High saturation in the highlights contrasts with deep shadows for a sun-drenched effect."
+    },
+    {
+      "id": "primo-11",
+      "concept_id": "concept-3",
+      "style_id": "style-3-2",
+      "prompt": "Two large planes meet at a hard edge; one side displays rough, uneven texture while the other remains perfectly flat. The composition relies on this stark division to organize the visual field. A feeling of defined limits and clear separation permeates the scene. There is a tension between the roughness and smoothness that suggests inequality without depicting specific subjects or narratives. One side employs heavy, opaque glazing to build a dense, uneven surface with subtle cracking patterns. The other plane remains a single, seamless layer of thin oil applied evenly. Mark-making is restricted to the texture created by light passing through translucent layers on one side only. The rough plane utilizes a palette of warm sienna, burnt orange, and ochre mixed with cream. The structure glows in amber while the background shifts to pale gold. High saturation in the highlights contrasts with deep shadows for a sun-drenched effect."
+    },
+    {
+      "id": "primo-12",
+      "concept_id": "concept-4",
+      "style_id": "style-4-2",
+      "prompt": "A singular vertical element emerges from darkness into an open expanse above. The composition uses strong negative space to highlight the column's isolation and structural presence. The mood is one of quiet solitude and focused attention. There is a tension between the dark foundation and the illuminated upper section, creating an atmosphere of careful observation. The surface features soft, blended glazes that mimic the porous texture of dried mud. The column is suggested through subtle variations in opacity rather than hard lines. Layers are thin and translucent, allowing light to penetrate the paint film. A palette of warm beige, soft ochre, and dusty rose. The column glows with a faint amber hue against a background of pale cream and muted taupe. Low saturation and warm temperatures create an intimate atmosphere where light appears to emanate from within the material itself."
+    },
+    {
+      "id": "primo-13",
+      "concept_id": "concept-5",
+      "style_id": "style-5-2",
+      "prompt": "A curving track winds through textured ground that transitions from rough to smooth. The perspective leads the eye along a gentle arc toward a vanishing point in the distance. An atmosphere of natural movement and quiet exploration fills the space. There is a sense of journey and direction without depicting specific animals or human activity. Flat, matte surfaces with hard edges define the terrain. Streaks of acrylic flow in controlled directions to suggest movement without texture buildup. The ground plane is divided into distinct zones separated by sharp lines rather than gradual transitions. Warm sienna, burnt orange, and deep umber shift into pale gold and cream. The foreground uses high saturation earth tones that fade to luminous highlights at the vanishing point. Contrast remains moderate with a warm temperature unifying the distant horizon."
+    },
+    {
+      "id": "primo-14",
+      "concept_id": "concept-6",
+      "style_id": "style-6-2",
+      "prompt": "Multiple rectangular forms are stacked in a staggered arrangement that creates a repeating rhythm. The composition emphasizes the relationship between individual units and their collective structure. The feeling is one of organized activity and shared purpose. There is a tension between the rigid forms and the implied human scale, creating an atmosphere of structured collaboration. Fluid oil paint is applied through a custom grid stencil, resulting in soft, bleeding edges that blur the rigid rectangular forms. The surface shows subtle cracks and glazes that suggest age and organic movement. A palette of warm sienna, burnt ochre, and dusty rose against a background of pale cream. The light appears to emanate from within the paint itself, creating a soft glow with minimal shadows. Moderate contrast highlights the texture while maintaining an intimate atmosphere."
+    },
+    {
+      "id": "primo-15",
+      "concept_id": "concept-7",
+      "style_id": "style-7-2",
+      "prompt": "A massive vertical plane occupies most of the frame, its surface showing subtle textural variations. The composition uses this solid form to create a barrier against the background void. The atmosphere is one of protection and quiet resolve. There is a tension between the imposing mass and the space behind it, suggesting safety without depicting specific people or events. Smooth, glossy applications create a seamless surface with minimal brushwork. The paint is applied in thin, even layers that reflect light uniformly across the vertical plane, emphasizing its solid form over textural variation. A palette of cool slate gray, charcoal, and muted indigo with accents of silver. Cool tones dominate the structure against a background of soft lavender. Saturation remains low to emphasize the flat nature of the surface while light reflects diffusely."
+    },
+    {
+      "id": "primo-16",
+      "concept_id": "concept-8",
+      "style_id": "style-8-2",
+      "prompt": "Multiple uniform doorways stand side by side in a straight line, each leading to shadowed spaces. The composition emphasizes the repetition and the act of crossing thresholds. The mood is one of potential and careful transition. There is a tension between the inviting openings and the unknown beyond, creating an atmosphere of measured opportunity. Smooth, uniform layers of acrylic create a seamless surface with minimal visible brushstrokes. Edges are sharp and precise, suggesting digital precision translated to paint. The canvas texture is hidden beneath the even application of pigment. A palette of pale lavender, soft cream, and dusty rose with hints of silver. The doors appear as flat planes that barely catch the light, creating a dreamlike ambiguity between solid and void. Saturation is low to maintain an ethereal quality where boundaries dissolve into adjacent tones."
+    }
+  ],
+  "metadata": {
+    "version": 1,
+    "task": "primo",
+    "started_at_utc": "2026-12-04T22:04:46.045344+00:00",
+    "requested_model": "qwen3.5-4b-instruct",
+    "elapsed_seconds": 254.27920420002192,
+    "completion_tokens": 5527,
+    "calls": [
+      {
+        "stage": "concepts",
+        "requested_model": "qwen3.5-4b-instruct",
+        "elapsed_seconds": 34.59713389998069,
+        "settings": {
+          "temperature": 0.3,
+          "max_tokens": 4096,
+          "reasoning_effort": "none",
+          "stream": false,
+          "response_format": "json_schema"
+        },
+        "reported_model": "qwen3.5-4b-instruct",
+        "usage": {
+          "prompt_tokens": 1078,
+          "completion_tokens": 1624,
+          "total_tokens": 2702
+        }
+      },
+      {
+        "stage": "styles",
+        "requested_model": "qwen3.5-4b-instruct",
+        "elapsed_seconds": 11.345651899988297,
+        "settings": {
+          "temperature": 0.3,
+          "max_tokens": 4096,
+          "reasoning_effort": "none",
+          "stream": false,
+          "response_format": "json_schema"
+        },
+        "reported_model": "qwen3.5-4b-instruct",
+        "usage": {
+          "prompt_tokens": 1076,
+          "completion_tokens": 491,
+          "total_tokens": 1567
+        }
+      },
+      {
+        "stage": "styles",
+        "requested_model": "qwen3.5-4b-instruct",
+        "elapsed_seconds": 9.146158099989407,
+        "settings": {
+          "temperature": 0.3,
+          "max_tokens": 4096,
+          "reasoning_effort": "none",
+          "stream": false,
+          "response_format": "json_schema"
+        },
+        "reported_model": "qwen3.5-4b-instruct",
+        "usage": {
+          "prompt_tokens": 1173,
+          "completion_tokens": 410,
+          "total_tokens": 1583
+        }
+      },
+      {
+        "stage": "styles",
+        "requested_model": "qwen3.5-4b-instruct",
+        "elapsed_seconds": 11.661045699962415,
+        "settings": {
+          "temperature": 0.3,
+          "max_tokens": 4096,
+          "reasoning_effort": "none",
+          "stream": false,
+          "response_format": "json_schema"
+        },
+        "reported_model": "qwen3.5-4b-instruct",
+        "usage": {
+          "prompt_tokens": 1262,
+          "completion_tokens": 534,
+          "total_tokens": 1796
+        }
+      },
+      {
+        "stage": "styles",
+        "requested_model": "qwen3.5-4b-instruct",
+        "elapsed_seconds": 10.918658500013407,
+        "settings": {
+          "temperature": 0.3,
+          "max_tokens": 4096,
+          "reasoning_effort": "none",
+          "stream": false,
+          "response_format": "json_schema"
+        },
+        "reported_model": "qwen3.5-4b-instruct",
+        "usage": {
+          "prompt_tokens": 1353,
+          "completion_tokens": 486,
+          "total_tokens": 1839
+        }
+      },
+      {
+        "stage": "styles",
+        "requested_model": "qwen3.5-4b-instruct",
+        "elapsed_seconds": 10.936543699994218,
+        "settings": {
+          "temperature": 0.3,
+          "max_tokens": 4096,
+          "reasoning_effort": "none",
+          "stream": false,
+          "response_format": "json_schema"
+        },
+        "reported_model": "qwen3.5-4b-instruct",
+        "usage": {
+          "prompt_tokens": 1460,
+          "completion_tokens": 499,
+          "total_tokens": 1959
+        }
+      },
+      {
+        "stage": "styles",
+        "requested_model": "qwen3.5-4b-instruct",
+        "elapsed_seconds": 10.88130840001395,
+        "settings": {
+          "temperature": 0.3,
+          "max_tokens": 4096,
+          "reasoning_effort": "none",
+          "stream": false,
+          "response_format": "json_schema"
+        },
+        "reported_model": "qwen3.5-4b-instruct",
+        "usage": {
+          "prompt_tokens": 1570,
+          "completion_tokens": 478,
+          "total_tokens": 2048
+        }
+      },
+      {
+        "stage": "styles",
+        "requested_model": "qwen3.5-4b-instruct",
+        "elapsed_seconds": 10.899803199979942,
+        "settings": {
+          "temperature": 0.3,
+          "max_tokens": 4096,
+          "reasoning_effort": "none",
+          "stream": false,
+          "response_format": "json_schema"
+        },
+        "reported_model": "qwen3.5-4b-instruct",
+        "usage": {
+          "prompt_tokens": 1678,
+          "completion_tokens": 484,
+          "total_tokens": 2162
+        }
+      },
+      {
+        "stage": "styles",
+        "requested_model": "qwen3.5-4b-instruct",
+        "elapsed_seconds": 11.907568399969023,
+        "settings": {
+          "temperature": 0.3,
+          "max_tokens": 4096,
+          "reasoning_effort": "none",
+          "stream": false,
+          "response_format": "json_schema"
+        },
+        "reported_model": "qwen3.5-4b-instruct",
+        "usage": {
+          "prompt_tokens": 1772,
+          "completion_tokens": 521,
+          "total_tokens": 2293
+        }
+      }
+    ],
+    "fallback": {
+      "previous_model": "google/gemma-4-12b",
+      "configured_model": "qwen3.5-4b-instruct"
+    }
+  }
+}

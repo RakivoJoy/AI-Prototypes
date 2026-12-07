@@ -1,0 +1,1102 @@
+{
+  "batch": {
+    "schema_version": "0.2",
+    "batch_id": "f626210f-24f0-4988-bd64-cb0fa0f49421",
+    "status": "ready",
+    "news": [
+      {
+        "id": "2026-12-03-1",
+        "headline": "Enormous wildlife crossing opens in Los Angeles",
+        "summary": "Topic: Conservation. Country: United States. Source: AFP. Published: 2026-12-03.",
+        "url": "https://www.afp.com/en/enormous-wildlife-crossing-opens-los-angeles"
+      },
+      {
+        "id": "2026-12-03-2",
+        "headline": "Haiti opens new public hospital in major triumph over violent gangs",
+        "summary": "Topic: Health. Country: Haiti. Source: Associated Press via WTOP. Published: 2026-12-03.",
+        "url": "https://wtop.com/world/2026/12/haiti-opens-new-public-hospital-in-major-triumph-over-violent-gangs/"
+      },
+      {
+        "id": "2026-12-03-3",
+        "headline": "Groups invited to apply for $500,000 grants for community human rights projects",
+        "summary": "Topic: Human rights. Country: Guyana. Source: Guyana Times. Published: 2026-12-03.",
+        "url": "https://guyanatimesgy.com/groups-invited-to-apply-for-500000-grants-for-community-human-rights-projects/"
+      },
+      {
+        "id": "2026-12-03-4",
+        "headline": "New funding to help persons with disabilities to find and keep good jobs",
+        "summary": "Topic: Employment. Country: Canada. Source: Employment and Social Development Canada. Published: 2026-12-03.",
+        "url": "https://www.canada.ca/en/employment-social-development/news/2026/12/new-funding-to-help-persons-with-disabilities-to-find-and-keep-good-jobs.html"
+      }
+    ],
+    "concepts": [
+      {
+        "id": "concept-1",
+        "title": "The Threshold of Passage",
+        "idea": "A wide, arched bridge structure spanning a vast divide where wild fauna move freely between two distinct zones.",
+        "news_ids": [
+          "2026-12-03-1"
+        ],
+        "news_connection": "symbolic",
+        "themes": [
+          "liberation",
+          "connectivity",
+          "wildlife"
+        ],
+        "A": {
+          "text": "A massive arched bridge spans a wide chasm. Below, a grassy plain meets a dense forest edge. The structure is framed by distant hills. A large central void emphasizes the path of movement between two distinct topographical zones.",
+          "tags": [
+            "architectural",
+            "landscape",
+            "monumental"
+          ],
+          "avoid_tags": [
+            "dense"
+          ]
+        },
+        "B": {
+          "text": "A sense of expansive freedom and openness. The atmosphere is calm yet purposeful, suggesting a long-term transition from one state to another. A feeling of safe passage through a previously divided space.",
+          "tags": [
+            "hopeful",
+            "restrained"
+          ],
+          "avoid_tags": [
+            "intense"
+          ]
+        }
+      },
+      {
+        "id": "concept-2",
+        "title": "Sanctuary of Care",
+        "idea": "A modern, clean medical facility rising from an urban landscape as a beacon of stability.",
+        "news_ids": [
+          "2026-12-03-2"
+        ],
+        "news_connection": "explicit",
+        "themes": [
+          "healing",
+          "resilience",
+          "safety"
+        ],
+        "A": {
+          "text": "A multi-story building with large glass panes and clean geometric lines stands centered in a city block. The surrounding area is organized and orderly. A wide plaza leads to the main entrance, creating a clear focal point.",
+          "tags": [
+            "architectural",
+            "geometric",
+            "symmetrical"
+          ],
+          "avoid_tags": [
+            "organic"
+          ]
+        },
+        "B": {
+          "text": "A steady, protective presence. The atmosphere is one of quiet strength and reliability. A feeling of safety emerging from a complex environment, providing a stable anchor for the viewer.",
+          "tags": [
+            "solemn",
+            "restrained"
+          ],
+          "avoid_tags": [
+            "playful"
+          ]
+        }
+      },
+      {
+        "id": "concept-3",
+        "title": "The Collective Seed",
+        "idea": "A cluster of diverse hands planting small saplings in a communal garden, representing community growth.",
+        "news_ids": [
+          "2026-12-03-3"
+        ],
+        "news_connection": "symbolic",
+        "themes": [
+          "growth",
+          "community",
+          "empowerment"
+        ],
+        "A": {
+          "text": "Several hands reach into a tilled plot of earth, holding small green sprouts. The arrangement is dense and clustered in the foreground. A soft horizon line suggests an expansive field beyond the immediate planting area.",
+          "tags": [
+            "human",
+            "botanical",
+            "dense"
+          ],
+          "avoid_tags": [
+            "architectural"
+          ]
+        },
+        "B": {
+          "text": "A feeling of collaborative energy and nurturing. The atmosphere is warm and grounded, suggesting a shared purpose and the slow, steady progress of communal growth and cultivation.",
+          "tags": [
+            "hopeful",
+            "tactile"
+          ],
+          "avoid_tags": [
+            "sparse"
+          ]
+        }
+      },
+      {
+        "id": "concept-4",
+        "title": "The Inclusive Path",
+        "idea": "A series of interconnected gears and wheels moving in harmony to power a shared machine.",
+        "news_ids": [
+          "2026-12-03-4"
+        ],
+        "news_connection": "symbolic",
+        "themes": [
+          "inclusion",
+          "mechanics",
+          "opportunity"
+        ],
+        "A": {
+          "text": "Interlocking gears of various sizes and textures mesh together. The composition is a rhythmic arrangement of circles and teeth. A large central gear drives several smaller ones, creating a sense of mechanical cooperation.",
+          "tags": [
+            "object",
+            "geometric",
+            "rhythmic"
+          ],
+          "avoid_tags": [
+            "organic"
+          ]
+        },
+        "B": {
+          "text": "A steady, rhythmic pulse of motion. The atmosphere is one of functional harmony and integration. A sense of parts working together to create a unified, productive whole.",
+          "tags": [
+            "restrained",
+            "rhythmic"
+          ],
+          "avoid_tags": [
+            "intense"
+          ]
+        }
+      },
+      {
+        "id": "concept-5",
+        "title": "Wild Corridor",
+        "idea": "A long, linear corridor where the walls transition from concrete to living vines and moss.",
+        "news_ids": [
+          "2026-12-03-1"
+        ],
+        "news_connection": "symbolic",
+        "themes": [
+          "nature",
+          "reclamation",
+          "transition"
+        ],
+        "A": {
+          "text": "A long perspective view down a corridor. The left side is smooth and gray; the right side is textured with green foliage. The ground transitions from stone to soft earth as it recedes into the distance.",
+          "tags": [
+            "architectural",
+            "organic",
+            "symmetrical"
+          ],
+          "avoid_tags": [
+            "dense"
+          ]
+        },
+        "B": {
+          "text": "A sense of transformation and merging. The atmosphere is quiet, capturing a moment of transition between man-made structures and the natural world reclaiming space.",
+          "tags": [
+            "atmospheric",
+            "restrained"
+          ],
+          "avoid_tags": [
+            "playful"
+          ]
+        }
+      },
+      {
+        "id": "concept-6",
+        "title": "Beacon of Restoration",
+        "idea": "A lighthouse standing on a rocky shore, its light cutting through a thick fog.",
+        "news_ids": [
+          "2026-12-03-2"
+        ],
+        "news_connection": "symbolic",
+        "themes": [
+          "guidance",
+          "clarity",
+          "safety"
+        ],
+        "A": {
+          "text": "A tall, tapered tower stands on a jagged shoreline. A wide beam of light projects horizontally across the frame. The foreground is dominated by dark rocks; the background is obscured by a hazy atmosphere.",
+          "tags": [
+            "architectural",
+            "landscape",
+            "monumental"
+          ],
+          "avoid_tags": [
+            "dense"
+          ]
+        },
+        "B": {
+          "text": "A feeling of guidance and relief. The atmosphere is heavy but pierced by clarity. A sense of a safe harbor being established in a difficult environment.",
+          "tags": [
+            "solemn",
+            "hopeful"
+          ],
+          "avoid_tags": [
+            "playful"
+          ]
+        }
+      },
+      {
+        "id": "concept-7",
+        "title": "The Weaver's Grant",
+        "idea": "A complex tapestry of many different colors and textures being woven into a single large fabric.",
+        "news_ids": [
+          "2026-12-03-3"
+        ],
+        "news_connection": "symbolic",
+        "themes": [
+          "unity",
+          "diversity",
+          "weaving"
+        ],
+        "A": {
+          "text": "Multiple strands of thick yarn cross and overlap in a dense weave. The composition is filled with intersecting lines and varied textures. A large, central area shows the integration of many distinct colors.",
+          "tags": [
+            "abstract",
+            "dense",
+            "tactile"
+          ],
+          "avoid_tags": [
+            "sparse"
+          ]
+        },
+        "B": {
+          "text": "A sense of complexity and unity. The atmosphere is rich and textured, suggesting a multitude of individual parts coming together to form a stronger whole.",
+          "tags": [
+            "intense",
+            "tactile"
+          ],
+          "avoid_tags": [
+            "restrained"
+          ]
+        }
+      },
+      {
+        "id": "concept-8",
+        "title": "The Leveling Ground",
+        "idea": "A series of ramps and wide paths leading to an open, sunlit plaza.",
+        "news_ids": [
+          "2026-12-03-4"
+        ],
+        "news_connection": "symbolic",
+        "themes": [
+          "accessibility",
+          "equality",
+          "pathway"
+        ],
+        "A": {
+          "text": "Wide, gentle ramps curve toward a large open square. The geometry is smooth and flowing. There are no stairs or barriers; the path is continuous and unobstructed from the foreground to the distant center.",
+          "tags": [
+            "architectural",
+            "geometric",
+            "symmetrical"
+          ],
+          "avoid_tags": [
+            "organic"
+          ]
+        },
+        "B": {
+          "text": "A feeling of ease and inclusion. The atmosphere is open and welcoming, suggesting a removal of obstacles and the creation of an accessible path for everyone.",
+          "tags": [
+            "hopeful",
+            "restrained"
+          ],
+          "avoid_tags": [
+            "intense"
+          ]
+        }
+      }
+    ],
+    "styles": [
+      {
+        "id": "style-1-1",
+        "concept_id": "concept-1",
+        "name": "Impressionist Tonalism",
+        "medium": "Oil on canvas",
+        "medium_family": "oil",
+        "tags": [
+          "tactile",
+          "atmospheric"
+        ],
+        "C": {
+          "text": "Thickly applied oil paint with visible, directional brushstrokes. Layered impasto creates a textured surface where colors blend physically. Soft edges and feathered marks create depth through overlapping strokes of heavy pigment.",
+          "tags": [
+            "layered",
+            "tactile"
+          ],
+          "avoid_tags": [
+            "smooth",
+            "graphic"
+          ]
+        },
+        "D": {
+          "text": "A palette of muted ochre, sage green, and dusty sienna. Soft highlights of pale gold are set against deep umber shadows in the recessed areas. The color transitions are gradual, creating a hazy, low-contrast atmosphere where warm earth tones dominate the foreground and cool, desaturated greens define the distant horizon.",
+          "tags": [
+            "low_contrast",
+            "atmospheric"
+          ],
+          "avoid_tags": [
+            "high_contrast"
+          ]
+        }
+      },
+      {
+        "id": "style-2-1",
+        "concept_id": "concept-2",
+        "name": "Luminous Impressionist",
+        "medium": "Oil on canvas",
+        "medium_family": "oil",
+        "tags": [
+          "layered",
+          "atmospheric"
+        ],
+        "C": {
+          "text": "Thickly applied oil paint with visible, rhythmic brushstrokes. Impasto techniques create texture on the surfaces. Soft blending of edges creates a sense of depth through layered glazes and heavy body strokes.",
+          "tags": [
+            "tactile",
+            "layered"
+          ],
+          "avoid_tags": [
+            "smooth",
+            "graphic"
+          ]
+        },
+        "D": {
+          "text": "A palette of soft lavender, pale mint, and dusty rose. Muted tones are balanced by highlights of creamy white. The color relationships are harmonious and low-contrast, with cool pastels dominating the midground while warm peach accents provide subtle warmth in the foreground.",
+          "tags": [
+            "low_contrast",
+            "atmospheric"
+          ],
+          "avoid_tags": [
+            "high_contrast"
+          ]
+        }
+      },
+      {
+        "id": "style-3-1",
+        "concept_id": "concept-3",
+        "name": "Impressionist Earth",
+        "medium": "Oil on Canvas",
+        "medium_family": "oil",
+        "tags": [
+          "layered",
+          "tactile",
+          "organic"
+        ],
+        "C": {
+          "text": "Thickly applied oil paint with visible, textured brushstrokes. Impasto techniques create physical depth in the soil and foliage. Scumbled layers of pigment suggest movement and organic growth through heavy, gestural application on a coarse canvas.",
+          "tags": [
+            "tactile",
+            "layered"
+          ],
+          "avoid_tags": [
+            "smooth",
+            "graphic"
+          ]
+        },
+        "D": {
+          "text": "A palette of deep olive, burnt sienna, and rich mahogany. Warm earth tones dominate the lower half, while vibrant moss greens define the foliage. Muted golden highlights suggest a low-hanging sun, creating a warm, saturated atmosphere with soft transitions between adjacent colors.",
+          "tags": [
+            "high_contrast",
+            "organic"
+          ],
+          "avoid_tags": [
+            "low_contrast"
+          ]
+        }
+      },
+      {
+        "id": "style-4-1",
+        "concept_id": "concept-4",
+        "name": "Industrial Impasto",
+        "medium": "Oil Paint",
+        "medium_family": "oil",
+        "tags": [
+          "tactile",
+          "dense",
+          "layered"
+        ],
+        "C": {
+          "text": "Thickly applied oil paint with heavy impasto techniques. Visible, textured brushstrokes and palette knife marks create a physical surface. Layered applications build volume on the edges of shapes, creating a rugged, three-dimensional feel through material accumulation.",
+          "tags": [
+            "tactile",
+            "layered"
+          ],
+          "avoid_tags": [
+            "smooth"
+          ]
+        },
+        "D": {
+          "text": "A palette of deep copper, oxidized bronze, and charcoal gray. Warm metallic tones are contrasted against cool, dark grays in the recessed areas. Saturated highlights of burnt orange provide a sense of glowing friction. The tonal range is wide, with high-contrast transitions between polished surfaces and matte, shadowed crevices.",
+          "tags": [
+            "high_contrast",
+            "dense"
+          ],
+          "avoid_tags": [
+            "low_contrast"
+          ]
+        }
+      },
+      {
+        "id": "style-5-1",
+        "concept_id": "concept-5",
+        "name": "Impressionist Overgrowth",
+        "medium": "Oil Painting",
+        "medium_family": "oil",
+        "tags": [
+          "organic",
+          "layered",
+          "atmospheric"
+        ],
+        "C": {
+          "text": "Heavy oil paint applied with visible, textured brushstrokes. Thick impasto layers create physical depth on the surfaces. Scumbled textures blend colors together to suggest movement and growth. The surface is rich with tactile marks from palette knives and stiff brushes.",
+          "tags": [
+            "tactile",
+            "layered"
+          ],
+          "avoid_tags": [
+            "smooth"
+          ]
+        },
+        "D": {
+          "text": "A palette of deep emerald, moss green, and charcoal gray. These cool greens are juxtaposed against warm accents of copper and burnt sienna. The tonal range is wide with high-contrast transitions between the dark shadows of the recessed areas and bright, saturated highlights of goldenrod. Light appears to filter through a dense canopy.",
+          "tags": [
+            "high_contrast",
+            "intense"
+          ],
+          "avoid_tags": [
+            "low_contrast"
+          ]
+        }
+      },
+      {
+        "id": "style-6-1",
+        "concept_id": "concept-6",
+        "name": "Impressionist Maritime",
+        "medium": "Oil on canvas",
+        "medium_family": "oil",
+        "tags": [
+          "organic",
+          "atmospheric",
+          "layered"
+        ],
+        "C": {
+          "text": "Thickly applied oil paint with visible, expressive brushstrokes. Impasto techniques create physical texture on the surface. Layers of wet-on-wet application produce soft edges and blended transitions between forms.",
+          "tags": [
+            "tactile",
+            "dense"
+          ],
+          "avoid_tags": [
+            "smooth",
+            "graphic"
+          ]
+        },
+        "D": {
+          "text": "A palette of deep indigo, charcoal gray, and muted violet. These cool tones are punctuated by a brilliant beam of cadmium yellow and warm amber. The contrast between the dark, heavy shadows of the shoreline and the intense, glowing warmth of the light source creates a dramatic sense of depth.",
+          "tags": [
+            "high_contrast",
+            "intense"
+          ],
+          "avoid_tags": [
+            "low_contrast"
+          ]
+        }
+      },
+      {
+        "id": "style-7-1",
+        "concept_id": "concept-7",
+        "name": "Impasto Weave",
+        "medium": "Oil Paint",
+        "medium_family": "acrylic",
+        "tags": [
+          "tactile",
+          "dense",
+          "layered"
+        ],
+        "C": {
+          "text": "Heavy impasto oil paint applied with palette knives and stiff brushes. Thick, sculptural layers of pigment create physical ridges and deep grooves. The surface is highly textured, showing visible peaks and troughs where the medium has been layered to build volume.",
+          "tags": [
+            "tactile",
+            "dense"
+          ],
+          "avoid_tags": [
+            "smooth"
+          ]
+        },
+        "D": {
+          "text": "A vibrant palette of magenta, deep violet, and goldenrod. Saturated hues are layered together with high-contrast transitions between bright highlights and dark shadows. Warm gold accents provide a glowing contrast against the cool purple base. The color relationships are intense and energetic, creating a rich, saturated atmosphere.",
+          "tags": [
+            "intense",
+            "high_contrast"
+          ],
+          "avoid_tags": [
+            "low_contrast"
+          ]
+        }
+      },
+      {
+        "id": "style-8-1",
+        "concept_id": "concept-8",
+        "name": "Impressionist Promenade",
+        "medium": "Oil on canvas",
+        "medium_family": "oil",
+        "tags": [
+          "tactile",
+          "layered"
+        ],
+        "C": {
+          "text": "Heavy impasto application of oil paint creates a physical texture. Broad, visible brushstrokes build layers of pigment, creating a thick surface where the movement of the hand is evident in every stroke.",
+          "tags": [
+            "tactile",
+            "layered"
+          ],
+          "avoid_tags": [
+            "smooth",
+            "graphic"
+          ]
+        },
+        "D": {
+          "text": "A warm palette of cadmium orange and deep sienna. These earthy tones are contrasted against a mid-ground of dusty turquoise and muted teal. High-saturation highlights of pale gold suggest direct sunlight, while deep mahogany provides depth in the recessed areas. The color transitions are soft but distinct, creating a vibrant, sun-drenched atmosphere.",
+          "tags": [
+            "high_contrast",
+            "symmetrical"
+          ],
+          "avoid_tags": [
+            "low_contrast"
+          ]
+        }
+      },
+      {
+        "id": "style-1-2",
+        "concept_id": "concept-1",
+        "name": "Graphic Fresco",
+        "medium": "Tempera on plaster",
+        "medium_family": "mixed_media",
+        "tags": [
+          "graphic",
+          "rhythmic"
+        ],
+        "C": {
+          "text": "Flat, matte tempera application on a slightly textured plaster surface. Sharp edges and deliberate, controlled strokes define shapes. The technique emphasizes flat planes of color with minimal blending, creating a stylized, graphic appearance.",
+          "tags": [
+            "graphic",
+            "rhythmic"
+          ],
+          "avoid_tags": [
+            "tactile",
+            "layered"
+          ]
+        },
+        "D": {
+          "text": "High-contrast palette featuring deep cobalt blue and burnt orange. Sharp transitions between vibrant terracotta and cool cerulean create a bold visual rhythm. Bright, saturated highlights of lemon yellow punctuate the composition against dark charcoal shadows, creating a crisp, clear sense of depth through distinct color blocks.",
+          "tags": [
+            "high_contrast",
+            "rhythmic"
+          ],
+          "avoid_tags": [
+            "low_contrast"
+          ]
+        }
+      },
+      {
+        "id": "style-2-2",
+        "concept_id": "concept-2",
+        "name": "Graphic Tempera",
+        "medium": "Tempera on wood panel",
+        "medium_family": "watercolor",
+        "tags": [
+          "graphic",
+          "rhythmic"
+        ],
+        "C": {
+          "text": "Flat, opaque tempera application with precise, controlled edges. Matte surface finish with minimal blending. Layering is used to build depth through distinct planes of color rather than blended gradients.",
+          "tags": [
+            "smooth",
+            "graphic"
+          ],
+          "avoid_tags": [
+            "tactile",
+            "layered"
+          ]
+        },
+        "D": {
+          "text": "A high-contrast palette featuring deep forest green, crisp white, and muted slate gray. Sharp transitions between dark shadows and bright highlights create a clear sense of form. Saturated emerald accents provide pops of color against the neutral gray and white base.",
+          "tags": [
+            "high_contrast",
+            "rhythmic"
+          ],
+          "avoid_tags": [
+            "low_contrast"
+          ]
+        }
+      },
+      {
+        "id": "style-3-2",
+        "concept_id": "concept-3",
+        "name": "Luminous Fresco",
+        "medium": "Tempera and Pigment",
+        "medium_family": "mixed_media",
+        "tags": [
+          "smooth",
+          "rhythmic"
+        ],
+        "C": {
+          "text": "Flat, matte tempera application with smooth transitions. Layered washes of pigment create a soft, velvety surface texture. Precise, controlled strokes define edges without visible brushwork, resulting in a clean and unified surface appearance.",
+          "tags": [
+            "smooth",
+            "rhythmic"
+          ],
+          "avoid_tags": [
+            "tactile",
+            "layered"
+          ]
+        },
+        "D": {
+          "text": "A palette of dusty teal, terracotta, and pale ochre. Cool blue-greens are contrasted against warm, earthy oranges in the midground. Soft, diffused light creates a low-contrast environment where pastel highlights of cream provide a gentle glow across the scene.",
+          "tags": [
+            "low_contrast",
+            "rhythmic"
+          ],
+          "avoid_tags": [
+            "high_contrast"
+          ]
+        }
+      },
+      {
+        "id": "style-4-2",
+        "concept_id": "concept-4",
+        "name": "Etched Fresco",
+        "medium": "Tempera",
+        "medium_family": "acrylic",
+        "tags": [
+          "graphic",
+          "flat",
+          "precise"
+        ],
+        "C": {
+          "text": "Matte tempera paint applied in flat, controlled layers. Sharp edges and precise applications define every boundary. The surface is smooth with minimal visible brushwork, emphasizing the graphic clarity of the forms through consistent, opaque coverage.",
+          "tags": [
+            "graphic",
+            "smooth"
+          ],
+          "avoid_tags": [
+            "tactile"
+          ]
+        },
+        "D": {
+          "text": "A palette of muted slate blue, pale silver, and dusty plum. Cool tones dominate the composition with soft, low-contrast transitions between adjacent colors. Subtle highlights of pale gray provide a soft glow. The overall atmosphere is cool and restrained, using a desaturated range to create a unified, calm visual field.",
+          "tags": [
+            "low_contrast",
+            "restrained"
+          ],
+          "avoid_tags": [
+            "high_contrast"
+          ]
+        }
+      },
+      {
+        "id": "style-5-2",
+        "concept_id": "concept-5",
+        "name": "Minimalist Tenebrism",
+        "medium": "Acrylic Painting",
+        "medium_family": "acrylic",
+        "tags": [
+          "geometric",
+          "restrained",
+          "graphic"
+        ],
+        "C": {
+          "text": "Flat acrylic application with smooth, matte finishes. Precise edges define the boundaries between surfaces. Thin washes are used to create subtle gradients in the background. The surface is even and controlled, emphasizing form through clean, deliberate marks.",
+          "tags": [
+            "smooth",
+            "graphic"
+          ],
+          "avoid_tags": [
+            "tactile"
+          ]
+        },
+        "D": {
+          "text": "A palette of slate gray, muted olive, and pale stone. The colors are desaturated and low-contrast, creating a somber, monochromatic feel. Soft highlights of dusty white provide subtle definition to the edges. The lighting is diffused and even, eliminating harsh shadows to create a unified, calm atmosphere.",
+          "tags": [
+            "low_contrast",
+            "restrained"
+          ],
+          "avoid_tags": [
+            "high_contrast"
+          ]
+        }
+      },
+      {
+        "id": "style-6-2",
+        "concept_id": "concept-6",
+        "name": "Tonalist Etching Style",
+        "medium": "Gouache and ink wash",
+        "medium_family": "watercolor",
+        "tags": [
+          "restrained",
+          "graphic",
+          "monumental"
+        ],
+        "C": {
+          "text": "Flat washes of gouache layered with precise, linear ink outlines. The surface is smooth with controlled gradations. Minimalist application focuses on form through tonal variation and starker boundaries.",
+          "tags": [
+            "smooth",
+            "sparse"
+          ],
+          "avoid_tags": [
+            "tactile",
+            "dense"
+          ]
+        },
+        "D": {
+          "text": "A palette of misty gray, pale cerulean, and muted silver. The colors are desaturated and low-contrast, creating a hazy, monochromatic atmosphere. A single streak of stark white defines the light path, providing a sharp focal point against the soft, cool tones of the fog.",
+          "tags": [
+            "low_contrast",
+            "delicate"
+          ],
+          "avoid_tags": [
+            "high_contrast"
+          ]
+        }
+      },
+      {
+        "id": "style-7-2",
+        "concept_id": "concept-7",
+        "name": "Textured Fresco",
+        "medium": "Tempera",
+        "medium_family": "acrylic",
+        "tags": [
+          "matte",
+          "layered",
+          "rhythmic"
+        ],
+        "C": {
+          "text": "Matte tempera paint applied in flat, overlapping strokes. The surface features a dry, grainy texture from the addition of fine minerals. Layering creates a subtle depth without heavy volume, focusing on the interplay of neighboring planes and edges.",
+          "tags": [
+            "layered",
+            "rhythmic"
+          ],
+          "avoid_tags": [
+            "smooth"
+          ]
+        },
+        "D": {
+          "text": "A harmonious palette of turquoise, burnt sienna, and muted ochre. Earthy tones are balanced by cool blue-greens in a low-contrast environment. Soft transitions between colors create a unified field, with pale cream highlights providing subtle definition to the edges of overlapping shapes.",
+          "tags": [
+            "low_contrast",
+            "rhythmic"
+          ],
+          "avoid_tags": [
+            "high_contrast"
+          ]
+        }
+      },
+      {
+        "id": "style-8-2",
+        "concept_id": "concept-8",
+        "name": "Minimalist Fresco",
+        "medium": "Tempera on plaster",
+        "medium_family": "acrylic",
+        "tags": [
+          "smooth",
+          "graphic"
+        ],
+        "C": {
+          "text": "Flat, matte application of tempera paint on a textured plaster surface. The technique emphasizes clean edges and smooth transitions, creating a graphic quality where the focus is on form and large planes of color.",
+          "tags": [
+            "smooth",
+            "graphic"
+          ],
+          "avoid_tags": [
+            "tactile",
+            "layered"
+          ]
+        },
+        "D": {
+          "text": "A cool palette of slate gray, pale periwinkle, and muted seafoam. These desaturated tones are balanced by soft highlights of cream and ivory. The color relationships are low-contrast, creating a serene, airy atmosphere where the light feels diffused and even across the entire composition.",
+          "tags": [
+            "low_contrast",
+            "restrained"
+          ],
+          "avoid_tags": [
+            "high_contrast"
+          ]
+        }
+      }
+    ]
+  },
+  "primos": [
+    {
+      "id": "primo-1",
+      "concept_id": "concept-1",
+      "style_id": "style-1-1",
+      "prompt": "A massive arched bridge spans a wide chasm. Below, a grassy plain meets a dense forest edge. The structure is framed by distant hills. A large central void emphasizes the path of movement between two distinct topographical zones. A sense of expansive freedom and openness. The atmosphere is calm yet purposeful, suggesting a long-term transition from one state to another. A feeling of safe passage through a previously divided space. Thickly applied oil paint with visible, directional brushstrokes. Layered impasto creates a textured surface where colors blend physically. Soft edges and feathered marks create depth through overlapping strokes of heavy pigment. A palette of muted ochre, sage green, and dusty sienna. Soft highlights of pale gold are set against deep umber shadows in the recessed areas. The color transitions are gradual, creating a hazy, low-contrast atmosphere where warm earth tones dominate the foreground and cool, desaturated greens define the distant horizon."
+    },
+    {
+      "id": "primo-2",
+      "concept_id": "concept-2",
+      "style_id": "style-2-1",
+      "prompt": "A multi-story building with large glass panes and clean geometric lines stands centered in a city block. The surrounding area is organized and orderly. A wide plaza leads to the main entrance, creating a clear focal point. A steady, protective presence. The atmosphere is one of quiet strength and reliability. A feeling of safety emerging from a complex environment, providing a stable anchor for the viewer. Thickly applied oil paint with visible, rhythmic brushstrokes. Impasto techniques create texture on the surfaces. Soft blending of edges creates a sense of depth through layered glazes and heavy body strokes. A palette of soft lavender, pale mint, and dusty rose. Muted tones are balanced by highlights of creamy white. The color relationships are harmonious and low-contrast, with cool pastels dominating the midground while warm peach accents provide subtle warmth in the foreground."
+    },
+    {
+      "id": "primo-3",
+      "concept_id": "concept-3",
+      "style_id": "style-3-1",
+      "prompt": "Several hands reach into a tilled plot of earth, holding small green sprouts. The arrangement is dense and clustered in the foreground. A soft horizon line suggests an expansive field beyond the immediate planting area. A feeling of collaborative energy and nurturing. The atmosphere is warm and grounded, suggesting a shared purpose and the slow, steady progress of communal growth and cultivation. Thickly applied oil paint with visible, textured brushstrokes. Impasto techniques create physical depth in the soil and foliage. Scumbled layers of pigment suggest movement and organic growth through heavy, gestural application on a coarse canvas. A palette of deep olive, burnt sienna, and rich mahogany. Warm earth tones dominate the lower half, while vibrant moss greens define the foliage. Muted golden highlights suggest a low-hanging sun, creating a warm, saturated atmosphere with soft transitions between adjacent colors."
+    },
+    {
+      "id": "primo-4",
+      "concept_id": "concept-4",
+      "style_id": "style-4-1",
+      "prompt": "Interlocking gears of various sizes and textures mesh together. The composition is a rhythmic arrangement of circles and teeth. A large central gear drives several smaller ones, creating a sense of mechanical cooperation. A steady, rhythmic pulse of motion. The atmosphere is one of functional harmony and integration. A sense of parts working together to create a unified, productive whole. Thickly applied oil paint with heavy impasto techniques. Visible, textured brushstrokes and palette knife marks create a physical surface. Layered applications build volume on the edges of shapes, creating a rugged, three-dimensional feel through material accumulation. A palette of deep copper, oxidized bronze, and charcoal gray. Warm metallic tones are contrasted against cool, dark grays in the recessed areas. Saturated highlights of burnt orange provide a sense of glowing friction. The tonal range is wide, with high-contrast transitions between polished surfaces and matte, shadowed crevices."
+    },
+    {
+      "id": "primo-5",
+      "concept_id": "concept-5",
+      "style_id": "style-5-1",
+      "prompt": "A long perspective view down a corridor. The left side is smooth and gray; the right side is textured with green foliage. The ground transitions from stone to soft earth as it recedes into the distance. A sense of transformation and merging. The atmosphere is quiet, capturing a moment of transition between man-made structures and the natural world reclaiming space. Heavy oil paint applied with visible, textured brushstrokes. Thick impasto layers create physical depth on the surfaces. Scumbled textures blend colors together to suggest movement and growth. The surface is rich with tactile marks from palette knives and stiff brushes. A palette of deep emerald, moss green, and charcoal gray. These cool greens are juxtaposed against warm accents of copper and burnt sienna. The tonal range is wide with high-contrast transitions between the dark shadows of the recessed areas and bright, saturated highlights of goldenrod. Light appears to filter through a dense canopy."
+    },
+    {
+      "id": "primo-6",
+      "concept_id": "concept-6",
+      "style_id": "style-6-1",
+      "prompt": "A tall, tapered tower stands on a jagged shoreline. A wide beam of light projects horizontally across the frame. The foreground is dominated by dark rocks; the background is obscured by a hazy atmosphere. A feeling of guidance and relief. The atmosphere is heavy but pierced by clarity. A sense of a safe harbor being established in a difficult environment. Thickly applied oil paint with visible, expressive brushstrokes. Impasto techniques create physical texture on the surface. Layers of wet-on-wet application produce soft edges and blended transitions between forms. A palette of deep indigo, charcoal gray, and muted violet. These cool tones are punctuated by a brilliant beam of cadmium yellow and warm amber. The contrast between the dark, heavy shadows of the shoreline and the intense, glowing warmth of the light source creates a dramatic sense of depth."
+    },
+    {
+      "id": "primo-7",
+      "concept_id": "concept-7",
+      "style_id": "style-7-1",
+      "prompt": "Multiple strands of thick yarn cross and overlap in a dense weave. The composition is filled with intersecting lines and varied textures. A large, central area shows the integration of many distinct colors. A sense of complexity and unity. The atmosphere is rich and textured, suggesting a multitude of individual parts coming together to form a stronger whole. Heavy impasto oil paint applied with palette knives and stiff brushes. Thick, sculptural layers of pigment create physical ridges and deep grooves. The surface is highly textured, showing visible peaks and troughs where the medium has been layered to build volume. A vibrant palette of magenta, deep violet, and goldenrod. Saturated hues are layered together with high-contrast transitions between bright highlights and dark shadows. Warm gold accents provide a glowing contrast against the cool purple base. The color relationships are intense and energetic, creating a rich, saturated atmosphere."
+    },
+    {
+      "id": "primo-8",
+      "concept_id": "concept-8",
+      "style_id": "style-8-1",
+      "prompt": "Wide, gentle ramps curve toward a large open square. The geometry is smooth and flowing. There are no stairs or barriers; the path is continuous and unobstructed from the foreground to the distant center. A feeling of ease and inclusion. The atmosphere is open and welcoming, suggesting a removal of obstacles and the creation of an accessible path for everyone. Heavy impasto application of oil paint creates a physical texture. Broad, visible brushstrokes build layers of pigment, creating a thick surface where the movement of the hand is evident in every stroke. A warm palette of cadmium orange and deep sienna. These earthy tones are contrasted against a mid-ground of dusty turquoise and muted teal. High-saturation highlights of pale gold suggest direct sunlight, while deep mahogany provides depth in the recessed areas. The color transitions are soft but distinct, creating a vibrant, sun-drenched atmosphere."
+    },
+    {
+      "id": "primo-9",
+      "concept_id": "concept-1",
+      "style_id": "style-1-2",
+      "prompt": "A massive arched bridge spans a wide chasm. Below, a grassy plain meets a dense forest edge. The structure is framed by distant hills. A large central void emphasizes the path of movement between two distinct topographical zones. A sense of expansive freedom and openness. The atmosphere is calm yet purposeful, suggesting a long-term transition from one state to another. A feeling of safe passage through a previously divided space. Flat, matte tempera application on a slightly textured plaster surface. Sharp edges and deliberate, controlled strokes define shapes. The technique emphasizes flat planes of color with minimal blending, creating a stylized, graphic appearance. High-contrast palette featuring deep cobalt blue and burnt orange. Sharp transitions between vibrant terracotta and cool cerulean create a bold visual rhythm. Bright, saturated highlights of lemon yellow punctuate the composition against dark charcoal shadows, creating a crisp, clear sense of depth through distinct color blocks."
+    },
+    {
+      "id": "primo-10",
+      "concept_id": "concept-2",
+      "style_id": "style-2-2",
+      "prompt": "A multi-story building with large glass panes and clean geometric lines stands centered in a city block. The surrounding area is organized and orderly. A wide plaza leads to the main entrance, creating a clear focal point. A steady, protective presence. The atmosphere is one of quiet strength and reliability. A feeling of safety emerging from a complex environment, providing a stable anchor for the viewer. Flat, opaque tempera application with precise, controlled edges. Matte surface finish with minimal blending. Layering is used to build depth through distinct planes of color rather than blended gradients. A high-contrast palette featuring deep forest green, crisp white, and muted slate gray. Sharp transitions between dark shadows and bright highlights create a clear sense of form. Saturated emerald accents provide pops of color against the neutral gray and white base."
+    },
+    {
+      "id": "primo-11",
+      "concept_id": "concept-3",
+      "style_id": "style-3-2",
+      "prompt": "Several hands reach into a tilled plot of earth, holding small green sprouts. The arrangement is dense and clustered in the foreground. A soft horizon line suggests an expansive field beyond the immediate planting area. A feeling of collaborative energy and nurturing. The atmosphere is warm and grounded, suggesting a shared purpose and the slow, steady progress of communal growth and cultivation. Flat, matte tempera application with smooth transitions. Layered washes of pigment create a soft, velvety surface texture. Precise, controlled strokes define edges without visible brushwork, resulting in a clean and unified surface appearance. A palette of dusty teal, terracotta, and pale ochre. Cool blue-greens are contrasted against warm, earthy oranges in the midground. Soft, diffused light creates a low-contrast environment where pastel highlights of cream provide a gentle glow across the scene."
+    },
+    {
+      "id": "primo-12",
+      "concept_id": "concept-4",
+      "style_id": "style-4-2",
+      "prompt": "Interlocking gears of various sizes and textures mesh together. The composition is a rhythmic arrangement of circles and teeth. A large central gear drives several smaller ones, creating a sense of mechanical cooperation. A steady, rhythmic pulse of motion. The atmosphere is one of functional harmony and integration. A sense of parts working together to create a unified, productive whole. Matte tempera paint applied in flat, controlled layers. Sharp edges and precise applications define every boundary. The surface is smooth with minimal visible brushwork, emphasizing the graphic clarity of the forms through consistent, opaque coverage. A palette of muted slate blue, pale silver, and dusty plum. Cool tones dominate the composition with soft, low-contrast transitions between adjacent colors. Subtle highlights of pale gray provide a soft glow. The overall atmosphere is cool and restrained, using a desaturated range to create a unified, calm visual field."
+    },
+    {
+      "id": "primo-13",
+      "concept_id": "concept-5",
+      "style_id": "style-5-2",
+      "prompt": "A long perspective view down a corridor. The left side is smooth and gray; the right side is textured with green foliage. The ground transitions from stone to soft earth as it recedes into the distance. A sense of transformation and merging. The atmosphere is quiet, capturing a moment of transition between man-made structures and the natural world reclaiming space. Flat acrylic application with smooth, matte finishes. Precise edges define the boundaries between surfaces. Thin washes are used to create subtle gradients in the background. The surface is even and controlled, emphasizing form through clean, deliberate marks. A palette of slate gray, muted olive, and pale stone. The colors are desaturated and low-contrast, creating a somber, monochromatic feel. Soft highlights of dusty white provide subtle definition to the edges. The lighting is diffused and even, eliminating harsh shadows to create a unified, calm atmosphere."
+    },
+    {
+      "id": "primo-14",
+      "concept_id": "concept-6",
+      "style_id": "style-6-2",
+      "prompt": "A tall, tapered tower stands on a jagged shoreline. A wide beam of light projects horizontally across the frame. The foreground is dominated by dark rocks; the background is obscured by a hazy atmosphere. A feeling of guidance and relief. The atmosphere is heavy but pierced by clarity. A sense of a safe harbor being established in a difficult environment. Flat washes of gouache layered with precise, linear ink outlines. The surface is smooth with controlled gradations. Minimalist application focuses on form through tonal variation and starker boundaries. A palette of misty gray, pale cerulean, and muted silver. The colors are desaturated and low-contrast, creating a hazy, monochromatic atmosphere. A single streak of stark white defines the light path, providing a sharp focal point against the soft, cool tones of the fog."
+    },
+    {
+      "id": "primo-15",
+      "concept_id": "concept-7",
+      "style_id": "style-7-2",
+      "prompt": "Multiple strands of thick yarn cross and overlap in a dense weave. The composition is filled with intersecting lines and varied textures. A large, central area shows the integration of many distinct colors. A sense of complexity and unity. The atmosphere is rich and textured, suggesting a multitude of individual parts coming together to form a stronger whole. Matte tempera paint applied in flat, overlapping strokes. The surface features a dry, grainy texture from the addition of fine minerals. Layering creates a subtle depth without heavy volume, focusing on the interplay of neighboring planes and edges. A harmonious palette of turquoise, burnt sienna, and muted ochre. Earthy tones are balanced by cool blue-greens in a low-contrast environment. Soft transitions between colors create a unified field, with pale cream highlights providing subtle definition to the edges of overlapping shapes."
+    },
+    {
+      "id": "primo-16",
+      "concept_id": "concept-8",
+      "style_id": "style-8-2",
+      "prompt": "Wide, gentle ramps curve toward a large open square. The geometry is smooth and flowing. There are no stairs or barriers; the path is continuous and unobstructed from the foreground to the distant center. A feeling of ease and inclusion. The atmosphere is open and welcoming, suggesting a removal of obstacles and the creation of an accessible path for everyone. Flat, matte application of tempera paint on a textured plaster surface. The technique emphasizes clean edges and smooth transitions, creating a graphic quality where the focus is on form and large planes of color. A cool palette of slate gray, pale periwinkle, and muted seafoam. These desaturated tones are balanced by soft highlights of cream and ivory. The color relationships are low-contrast, creating a serene, airy atmosphere where the light feels diffused and even across the entire composition."
+    }
+  ],
+  "metadata": {
+    "version": 1,
+    "task": "primo",
+    "started_at_utc": "2026-12-04T22:24:32.509176+00:00",
+    "requested_model": "google/gemma-4-12b",
+    "elapsed_seconds": 802.7593522999668,
+    "completion_tokens": 5789,
+    "calls": [
+      {
+        "stage": "concepts",
+        "requested_model": "google/gemma-4-12b",
+        "elapsed_seconds": 223.6896815999644,
+        "settings": {
+          "temperature": 0.3,
+          "max_tokens": 4096,
+          "reasoning_effort": "none",
+          "stream": false,
+          "response_format": "json_schema"
+        },
+        "reported_model": "google/gemma-4-12b",
+        "usage": {
+          "prompt_tokens": 1112,
+          "completion_tokens": 1936,
+          "total_tokens": 3048
+        }
+      },
+      {
+        "stage": "styles",
+        "requested_model": "google/gemma-4-12b",
+        "elapsed_seconds": 90.56288430001587,
+        "settings": {
+          "temperature": 0.3,
+          "max_tokens": 4096,
+          "reasoning_effort": "none",
+          "stream": false,
+          "response_format": "json_schema"
+        },
+        "reported_model": "google/gemma-4-12b",
+        "usage": {
+          "prompt_tokens": 1049,
+          "completion_tokens": 484,
+          "total_tokens": 1533
+        }
+      },
+      {
+        "stage": "styles",
+        "requested_model": "google/gemma-4-12b",
+        "elapsed_seconds": 72.27625940000871,
+        "settings": {
+          "temperature": 0.3,
+          "max_tokens": 4096,
+          "reasoning_effort": "none",
+          "stream": false,
+          "response_format": "json_schema"
+        },
+        "reported_model": "google/gemma-4-12b",
+        "usage": {
+          "prompt_tokens": 1160,
+          "completion_tokens": 455,
+          "total_tokens": 1615
+        }
+      },
+      {
+        "stage": "styles",
+        "requested_model": "google/gemma-4-12b",
+        "elapsed_seconds": 82.65507099998649,
+        "settings": {
+          "temperature": 0.3,
+          "max_tokens": 4096,
+          "reasoning_effort": "none",
+          "stream": false,
+          "response_format": "json_schema"
+        },
+        "reported_model": "google/gemma-4-12b",
+        "usage": {
+          "prompt_tokens": 1259,
+          "completion_tokens": 480,
+          "total_tokens": 1739
+        }
+      },
+      {
+        "stage": "styles",
+        "requested_model": "google/gemma-4-12b",
+        "elapsed_seconds": 91.14663639996434,
+        "settings": {
+          "temperature": 0.3,
+          "max_tokens": 4096,
+          "reasoning_effort": "none",
+          "stream": false,
+          "response_format": "json_schema"
+        },
+        "reported_model": "google/gemma-4-12b",
+        "usage": {
+          "prompt_tokens": 1362,
+          "completion_tokens": 490,
+          "total_tokens": 1852
+        }
+      },
+      {
+        "stage": "styles",
+        "requested_model": "google/gemma-4-12b",
+        "elapsed_seconds": 101.52193799999077,
+        "settings": {
+          "temperature": 0.3,
+          "max_tokens": 4096,
+          "reasoning_effort": "none",
+          "stream": false,
+          "response_format": "json_schema"
+        },
+        "reported_model": "google/gemma-4-12b",
+        "usage": {
+          "prompt_tokens": 1488,
+          "completion_tokens": 496,
+          "total_tokens": 1984
+        }
+      },
+      {
+        "stage": "styles",
+        "requested_model": "google/gemma-4-12b",
+        "elapsed_seconds": 109.21242840000195,
+        "settings": {
+          "temperature": 0.3,
+          "max_tokens": 4096,
+          "reasoning_effort": "none",
+          "stream": false,
+          "response_format": "json_schema"
+        },
+        "reported_model": "google/gemma-4-12b",
+        "usage": {
+          "prompt_tokens": 1617,
+          "completion_tokens": 481,
+          "total_tokens": 2098
+        }
+      },
+      {
+        "stage": "styles",
+        "requested_model": "google/gemma-4-12b",
+        "elapsed_seconds": 16.23601029999554,
+        "settings": {
+          "temperature": 0.3,
+          "max_tokens": 4096,
+          "reasoning_effort": "none",
+          "stream": false,
+          "response_format": "json_schema"
+        },
+        "reported_model": "google/gemma-4-12b",
+        "usage": {
+          "prompt_tokens": 1730,
+          "completion_tokens": 488,
+          "total_tokens": 2218
+        }
+      },
+      {
+        "stage": "styles",
+        "requested_model": "google/gemma-4-12b",
+        "elapsed_seconds": 15.319505500025116,
+        "settings": {
+          "temperature": 0.3,
+          "max_tokens": 4096,
+          "reasoning_effort": "none",
+          "stream": false,
+          "response_format": "json_schema"
+        },
+        "reported_model": "google/gemma-4-12b",
+        "usage": {
+          "prompt_tokens": 1849,
+          "completion_tokens": 479,
+          "total_tokens": 2328
+        }
+      }
+    ]
+  }
+}

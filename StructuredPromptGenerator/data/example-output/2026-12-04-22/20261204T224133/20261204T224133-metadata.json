@@ -1,0 +1,198 @@
+{
+  "version": 1,
+  "task": "primo",
+  "started_at_utc": "2026-12-04T22:38:49.100990+00:00",
+  "requested_model": "google/gemma-4-12b",
+  "elapsed_seconds": 164.52254729997367,
+  "completion_tokens": 5747,
+  "calls": [
+    {
+      "stage": "concepts",
+      "requested_model": "google/gemma-4-12b",
+      "elapsed_seconds": 48.42317209998146,
+      "settings": {
+        "temperature": 0.3,
+        "max_tokens": 4096,
+        "reasoning_effort": "none",
+        "stream": false,
+        "response_format": "json_schema"
+      },
+      "reported_model": "google/gemma-4-12b",
+      "usage": {
+        "prompt_tokens": 1112,
+        "completion_tokens": 1819,
+        "total_tokens": 2931
+      }
+    },
+    {
+      "stage": "styles",
+      "requested_model": "google/gemma-4-12b",
+      "elapsed_seconds": 13.771376599965151,
+      "settings": {
+        "temperature": 0.3,
+        "max_tokens": 4096,
+        "reasoning_effort": "none",
+        "stream": false,
+        "response_format": "json_schema"
+      },
+      "reported_model": "google/gemma-4-12b",
+      "usage": {
+        "prompt_tokens": 1034,
+        "completion_tokens": 493,
+        "total_tokens": 1527
+      }
+    },
+    {
+      "stage": "styles",
+      "requested_model": "google/gemma-4-12b",
+      "elapsed_seconds": 13.250319099985063,
+      "settings": {
+        "temperature": 0.3,
+        "max_tokens": 4096,
+        "reasoning_effort": "none",
+        "stream": false,
+        "response_format": "json_schema"
+      },
+      "reported_model": "google/gemma-4-12b",
+      "usage": {
+        "prompt_tokens": 1144,
+        "completion_tokens": 473,
+        "total_tokens": 1617
+      }
+    },
+    {
+      "stage": "styles",
+      "requested_model": "google/gemma-4-12b",
+      "elapsed_seconds": 13.527325099974405,
+      "settings": {
+        "temperature": 0.3,
+        "max_tokens": 4096,
+        "reasoning_effort": "none",
+        "stream": false,
+        "response_format": "json_schema"
+      },
+      "reported_model": "google/gemma-4-12b",
+      "usage": {
+        "prompt_tokens": 1252,
+        "completion_tokens": 477,
+        "total_tokens": 1729
+      }
+    },
+    {
+      "stage": "styles",
+      "requested_model": "google/gemma-4-12b",
+      "elapsed_seconds": 13.801845100009814,
+      "settings": {
+        "temperature": 0.3,
+        "max_tokens": 4096,
+        "reasoning_effort": "none",
+        "stream": false,
+        "response_format": "json_schema"
+      },
+      "reported_model": "google/gemma-4-12b",
+      "usage": {
+        "prompt_tokens": 1371,
+        "completion_tokens": 475,
+        "total_tokens": 1846
+      }
+    },
+    {
+      "stage": "styles",
+      "requested_model": "google/gemma-4-12b",
+      "elapsed_seconds": 14.103428000002168,
+      "settings": {
+        "temperature": 0.3,
+        "max_tokens": 4096,
+        "reasoning_effort": "none",
+        "stream": false,
+        "response_format": "json_schema"
+      },
+      "reported_model": "google/gemma-4-12b",
+      "usage": {
+        "prompt_tokens": 1492,
+        "completion_tokens": 470,
+        "total_tokens": 1962
+      }
+    },
+    {
+      "stage": "styles",
+      "requested_model": "google/gemma-4-12b",
+      "elapsed_seconds": 14.612253400031477,
+      "settings": {
+        "temperature": 0.3,
+        "max_tokens": 4096,
+        "reasoning_effort": "none",
+        "stream": false,
+        "response_format": "json_schema"
+      },
+      "reported_model": "google/gemma-4-12b",
+      "usage": {
+        "prompt_tokens": 1614,
+        "completion_tokens": 476,
+        "total_tokens": 2090
+      }
+    },
+    {
+      "stage": "styles",
+      "requested_model": "google/gemma-4-12b",
+      "elapsed_seconds": 17.151037800009362,
+      "settings": {
+        "temperature": 0.3,
+        "max_tokens": 4096,
+        "reasoning_effort": "none",
+        "stream": false,
+        "response_format": "json_schema"
+      },
+      "reported_model": "google/gemma-4-12b",
+      "usage": {
+        "prompt_tokens": 1737,
+        "completion_tokens": 565,
+        "total_tokens": 2302
+      }
+    },
+    {
+      "stage": "styles",
+      "requested_model": "google/gemma-4-12b",
+      "elapsed_seconds": 15.735949800000526,
+      "settings": {
+        "temperature": 0.3,
+        "max_tokens": 4096,
+        "reasoning_effort": "none",
+        "stream": false,
+        "response_format": "json_schema"
+      },
+      "reported_model": "google/gemma-4-12b",
+      "usage": {
+        "prompt_tokens": 1861,
+        "completion_tokens": 499,
+        "total_tokens": 2360
+      }
+    }
+  ],
+  "output_files": {
+    "A.txt": {
+      "bytes": 1551,
+      "estimated_tokens": 388
+    },
+    "B.txt": {
+      "bytes": 1093,
+      "estimated_tokens": 274
+    },
+    "C.txt": {
+      "bytes": 3838,
+      "estimated_tokens": 960
+    },
+    "D.txt": {
+      "bytes": 5004,
+      "estimated_tokens": 1251
+    },
+    "headlines.txt": {
+      "bytes": 269,
+      "estimated_tokens": 68
+    },
+    "20261204T224133-primo.json": {
+      "bytes": 51144,
+      "estimated_tokens": 12786
+    }
+  }
+}

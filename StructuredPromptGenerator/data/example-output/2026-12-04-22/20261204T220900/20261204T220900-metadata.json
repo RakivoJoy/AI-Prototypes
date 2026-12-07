@@ -1,0 +1,202 @@
+{
+  "version": 1,
+  "task": "primo",
+  "started_at_utc": "2026-12-04T22:04:46.045344+00:00",
+  "requested_model": "qwen3.5-4b-instruct",
+  "elapsed_seconds": 254.27920420002192,
+  "completion_tokens": 5527,
+  "calls": [
+    {
+      "stage": "concepts",
+      "requested_model": "qwen3.5-4b-instruct",
+      "elapsed_seconds": 34.59713389998069,
+      "settings": {
+        "temperature": 0.3,
+        "max_tokens": 4096,
+        "reasoning_effort": "none",
+        "stream": false,
+        "response_format": "json_schema"
+      },
+      "reported_model": "qwen3.5-4b-instruct",
+      "usage": {
+        "prompt_tokens": 1078,
+        "completion_tokens": 1624,
+        "total_tokens": 2702
+      }
+    },
+    {
+      "stage": "styles",
+      "requested_model": "qwen3.5-4b-instruct",
+      "elapsed_seconds": 11.345651899988297,
+      "settings": {
+        "temperature": 0.3,
+        "max_tokens": 4096,
+        "reasoning_effort": "none",
+        "stream": false,
+        "response_format": "json_schema"
+      },
+      "reported_model": "qwen3.5-4b-instruct",
+      "usage": {
+        "prompt_tokens": 1076,
+        "completion_tokens": 491,
+        "total_tokens": 1567
+      }
+    },
+    {
+      "stage": "styles",
+      "requested_model": "qwen3.5-4b-instruct",
+      "elapsed_seconds": 9.146158099989407,
+      "settings": {
+        "temperature": 0.3,
+        "max_tokens": 4096,
+        "reasoning_effort": "none",
+        "stream": false,
+        "response_format": "json_schema"
+      },
+      "reported_model": "qwen3.5-4b-instruct",
+      "usage": {
+        "prompt_tokens": 1173,
+        "completion_tokens": 410,
+        "total_tokens": 1583
+      }
+    },
+    {
+      "stage": "styles",
+      "requested_model": "qwen3.5-4b-instruct",
+      "elapsed_seconds": 11.661045699962415,
+      "settings": {
+        "temperature": 0.3,
+        "max_tokens": 4096,
+        "reasoning_effort": "none",
+        "stream": false,
+        "response_format": "json_schema"
+      },
+      "reported_model": "qwen3.5-4b-instruct",
+      "usage": {
+        "prompt_tokens": 1262,
+        "completion_tokens": 534,
+        "total_tokens": 1796
+      }
+    },
+    {
+      "stage": "styles",
+      "requested_model": "qwen3.5-4b-instruct",
+      "elapsed_seconds": 10.918658500013407,
+      "settings": {
+        "temperature": 0.3,
+        "max_tokens": 4096,
+        "reasoning_effort": "none",
+        "stream": false,
+        "response_format": "json_schema"
+      },
+      "reported_model": "qwen3.5-4b-instruct",
+      "usage": {
+        "prompt_tokens": 1353,
+        "completion_tokens": 486,
+        "total_tokens": 1839
+      }
+    },
+    {
+      "stage": "styles",
+      "requested_model": "qwen3.5-4b-instruct",
+      "elapsed_seconds": 10.936543699994218,
+      "settings": {
+        "temperature": 0.3,
+        "max_tokens": 4096,
+        "reasoning_effort": "none",
+        "stream": false,
+        "response_format": "json_schema"
+      },
+      "reported_model": "qwen3.5-4b-instruct",
+      "usage": {
+        "prompt_tokens": 1460,
+        "completion_tokens": 499,
+        "total_tokens": 1959
+      }
+    },
+    {
+      "stage": "styles",
+      "requested_model": "qwen3.5-4b-instruct",
+      "elapsed_seconds": 10.88130840001395,
+      "settings": {
+        "temperature": 0.3,
+        "max_tokens": 4096,
+        "reasoning_effort": "none",
+        "stream": false,
+        "response_format": "json_schema"
+      },
+      "reported_model": "qwen3.5-4b-instruct",
+      "usage": {
+        "prompt_tokens": 1570,
+        "completion_tokens": 478,
+        "total_tokens": 2048
+      }
+    },
+    {
+      "stage": "styles",
+      "requested_model": "qwen3.5-4b-instruct",
+      "elapsed_seconds": 10.899803199979942,
+      "settings": {
+        "temperature": 0.3,
+        "max_tokens": 4096,
+        "reasoning_effort": "none",
+        "stream": false,
+        "response_format": "json_schema"
+      },
+      "reported_model": "qwen3.5-4b-instruct",
+      "usage": {
+        "prompt_tokens": 1678,
+        "completion_tokens": 484,
+        "total_tokens": 2162
+      }
+    },
+    {
+      "stage": "styles",
+      "requested_model": "qwen3.5-4b-instruct",
+      "elapsed_seconds": 11.907568399969023,
+      "settings": {
+        "temperature": 0.3,
+        "max_tokens": 4096,
+        "reasoning_effort": "none",
+        "stream": false,
+        "response_format": "json_schema"
+      },
+      "reported_model": "qwen3.5-4b-instruct",
+      "usage": {
+        "prompt_tokens": 1772,
+        "completion_tokens": 521,
+        "total_tokens": 2293
+      }
+    }
+  ],
+  "fallback": {
+    "previous_model": "google/gemma-4-12b",
+    "configured_model": "qwen3.5-4b-instruct"
+  },
+  "output_files": {
+    "A.txt": {
+      "bytes": 1546,
+      "estimated_tokens": 387
+    },
+    "B.txt": {
+      "bytes": 1543,
+      "estimated_tokens": 386
+    },
+    "C.txt": {
+      "bytes": 3967,
+      "estimated_tokens": 992
+    },
+    "D.txt": {
+      "bytes": 4209,
+      "estimated_tokens": 1053
+    },
+    "headlines.txt": {
+      "bytes": 269,
+      "estimated_tokens": 68
+    },
+    "20261204T220900-primo.json": {
+      "bytes": 54529,
+      "estimated_tokens": 13633
+    }
+  }
+}
