@@ -9,10 +9,13 @@ from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
 CONFIG_FILE = Path(__file__).resolve().parents[1] / "config.toml"
+RUN_COUNT = 16
+SEED_RANGE = 2**64
 
 
 def main(config_file: Path = CONFIG_FILE) -> int:
-    """Submit one API export and print the prompt ID returned by ComfyUI."""
+    """Queue sixteen seeded runs and print each accepted prompt ID."""
+    queued = 0
     try:
         with config_file.open("rb") as file:
             settings = tomllib.load(file).get("comfyui")
@@ -50,27 +53,48 @@ def main(config_file: Path = CONFIG_FILE) -> int:
         ):
             raise ValueError(f"{workflow_path}: use File > Export Workflow (API).")
 
-        request = Request(
-            f"{base_url.rstrip('/')}/prompt",
-            data=json.dumps({"prompt": workflow}).encode("utf-8"),
-            headers={"Content-Type": "application/json"},
-            method="POST",
-        )
-        with urlopen(request, timeout=30) as response:
-            result = json.load(response)
-        prompt_id = result.get("prompt_id") if isinstance(result, dict) else None
-        if not isinstance(prompt_id, str) or not prompt_id:
-            raise ValueError("ComfyUI returned no prompt ID.")
+        seeds = [
+            (node["inputs"], key, value)
+            for node in workflow.values()
+            for key, value in node["inputs"].items()
+            if key in ("seed", "noise_seed") and type(value) is int
+        ]
+        if not seeds:
+            raise ValueError(
+                f"{workflow_path}: expected an integer seed or noise_seed."
+            )
+
+        for offset in range(RUN_COUNT):
+            for inputs, key, initial in seeds:
+                inputs[key] = (initial + offset) % SEED_RANGE
+            request = Request(
+                f"{base_url.rstrip('/')}/prompt",
+                data=json.dumps({"prompt": workflow}).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            with urlopen(request, timeout=30) as response:
+                result = json.load(response)
+            prompt_id = result.get("prompt_id") if isinstance(result, dict) else None
+            if not isinstance(prompt_id, str) or not prompt_id:
+                raise ValueError("ComfyUI returned no prompt ID.")
+            queued += 1
+            print(f"Queued {workflow_path.name} ({queued}/{RUN_COUNT}) ({prompt_id})")
     except HTTPError as error:
         with error:
             detail = error.read().decode("utf-8", errors="replace")
-        print(f"ComfyUI returned HTTP {error.code}: {detail}", file=sys.stderr)
+        print(
+            f"Queued {queued}/{RUN_COUNT} before ComfyUI returned "
+            f"HTTP {error.code}: {detail}",
+            file=sys.stderr,
+        )
         return 1
     except (OSError, TypeError, ValueError) as error:
-        print(f"Could not queue workflow: {error}", file=sys.stderr)
+        print(
+            f"Queued {queued}/{RUN_COUNT}. Could not continue: {error}", file=sys.stderr
+        )
         return 1
 
-    print(f"Queued {workflow_path.name} (prompt ID: {prompt_id})")
     return 0
 
 

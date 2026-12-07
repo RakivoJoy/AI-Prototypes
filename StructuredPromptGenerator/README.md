@@ -130,8 +130,13 @@ Use an absolute path or a path relative to `config.toml`, such as
 uv run --locked python -m src.comfyui
 ```
 
-The script queues one run and prints its prompt ID as soon as ComfyUI accepts it.
-Follow execution and view results in ComfyUI.
+Use a workflow that saves one image per execution. For a typical image workflow,
+set its latent batch size to 1 and use a single Save Image output. The API export
+must include an integer `seed` or `noise_seed` input.
+
+The script queues 16 runs and prints each accepted prompt ID. It starts with the
+exported seeds and increments them for each run so ComfyUI gets a different seed
+each time. Follow execution and view the 16 images in ComfyUI.
 
 ## Verify changes
 

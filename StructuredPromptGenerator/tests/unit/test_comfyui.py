@@ -4,9 +4,14 @@ import json
 from src import comfyui
 
 
-def test_queues_configured_workflow(tmp_path, monkeypatch, capsys):
-    workflow = {"12": {"class_type": "SaveImage", "inputs": {}}}
-    (tmp_path / "my workflow.json").write_text(json.dumps(workflow), "utf-8")
+def test_queues_sixteen_runs_with_distinct_seeds(tmp_path, monkeypatch, capsys):
+    workflow = {
+        "3": {"class_type": "KSampler", "inputs": {"seed": 100}},
+        "4": {"class_type": "RandomNoise", "inputs": {"noise_seed": 200}},
+        "12": {"class_type": "SaveImage", "inputs": {"images": ["3", 0]}},
+    }
+    export = tmp_path / "my workflow.json"
+    export.write_text(json.dumps(workflow), "utf-8")
     config = tmp_path / "config.toml"
     config.write_text(
         '[comfyui]\nbase_url = "http://localhost:9000/"\n'
@@ -17,13 +22,22 @@ def test_queues_configured_workflow(tmp_path, monkeypatch, capsys):
 
     def submit(request, *, timeout):
         requests.append((request.method, request.full_url, json.loads(request.data)))
-        return io.BytesIO(b'{"prompt_id": "job-123"}')
+        return io.BytesIO(json.dumps({"prompt_id": f"job-{len(requests)}"}).encode())
 
     monkeypatch.setattr(comfyui, "urlopen", submit)
 
     assert comfyui.main(config) == 0
-    assert requests == [("POST", "http://localhost:9000/prompt", {"prompt": workflow})]
-    assert "job-123" in capsys.readouterr().out
+    assert len(requests) == 16
+    for offset, (method, url, body) in enumerate(requests):
+        assert (method, url) == ("POST", "http://localhost:9000/prompt")
+        prompt = body["prompt"]
+        assert prompt["3"]["inputs"]["seed"] == 100 + offset
+        assert prompt["4"]["inputs"]["noise_seed"] == 200 + offset
+        assert prompt["12"] == workflow["12"]
+    assert json.loads(export.read_text("utf-8")) == workflow
+    output = capsys.readouterr().out
+    assert "(1/16)" in output and "job-1)" in output
+    assert "(16/16)" in output and "job-16)" in output
 
 
 def test_rejects_editor_export_before_submission(tmp_path, monkeypatch, capsys):
