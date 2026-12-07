@@ -122,9 +122,10 @@ Schema validation checks the output structure, including item counts and allowed
 Start ComfyUI and export the workflow using **File → Export Workflow (API)**.
 [ComfyUI export instructions](https://docs.comfy.org/development/api-development/workflow-api-format)
 
-Set `workflow_file` under `[comfyui]` in `config.toml` to the exported JSON.
-Use an absolute path or a path relative to `config.toml`, such as
-`data/local/my-workflow-api.json`. Set `base_url` if ComfyUI uses a different address.
+The `[comfyui]` table in `config.toml` sets the default workflow and server URL.
+To override `workflow_file` or `base_url` on your machine, set them under
+`[comfyui]` in the Git-ignored `config.local.toml`. Relative workflow paths
+start at the project root.
 
 ```powershell
 uv run --locked python -m src.comfyui

@@ -1,10 +1,15 @@
 import io
 import json
 
+import pytest
+
 from src import comfyui
 
 
-def test_queues_sixteen_runs_with_distinct_seeds(tmp_path, monkeypatch, capsys):
+@pytest.mark.parametrize("use_local_config", [False, True])
+def test_queues_sixteen_runs_with_distinct_seeds(
+    tmp_path, monkeypatch, capsys, use_local_config
+):
     workflow = {
         "3": {"class_type": "KSampler", "inputs": {"seed": 100}},
         "4": {"class_type": "RandomNoise", "inputs": {"noise_seed": 200}},
@@ -13,11 +18,16 @@ def test_queues_sixteen_runs_with_distinct_seeds(tmp_path, monkeypatch, capsys):
     export = tmp_path / "my workflow.json"
     export.write_text(json.dumps(workflow), "utf-8")
     config = tmp_path / "config.toml"
+    shared_workflow = "missing.json" if use_local_config else export.name
     config.write_text(
         '[comfyui]\nbase_url = "http://localhost:9000/"\n'
-        'workflow_file = "my workflow.json"\n',
+        f'workflow_file = "{shared_workflow}"\n',
         "utf-8",
     )
+    if use_local_config:
+        config.with_name("config.local.toml").write_text(
+            f'[comfyui]\nworkflow_file = "{export.name}"\n', "utf-8"
+        )
     requests = []
 
     def submit(request, *, timeout):

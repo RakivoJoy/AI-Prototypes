@@ -12,6 +12,7 @@ dist/
 *.egg-info/
 
 # Local configuration
+/config.local.toml
 .env
 .env.*
 !.env.example

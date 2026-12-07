@@ -4,4 +4,4 @@ fallback_model = "qwen3.5-4b-instruct"
 [comfyui]
 base_url = "http://127.0.0.1:8188"
 # Set this to an API-exported workflow. Relative paths start at this file.
-# workflow_file = "data/local/my-workflow-api.json"
+workflow_file = "data/comfyui-workflows/GenIF 06 - Recombina Node.json"

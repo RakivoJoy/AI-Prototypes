@@ -18,13 +18,25 @@ def main(config_file: Path = CONFIG_FILE) -> int:
     queued = 0
     try:
         with config_file.open("rb") as file:
-            settings = tomllib.load(file).get("comfyui")
-        if not isinstance(settings, dict):
-            raise TypeError(f"Add a [comfyui] table to {config_file}.")
+            settings = tomllib.load(file).get("comfyui", {})
+        local_file = config_file.with_name("config.local.toml")
+        try:
+            local = local_file.open("rb")
+        except FileNotFoundError:
+            overrides = {}
+        else:
+            with local:
+                overrides = tomllib.load(local).get("comfyui", {})
+        for path, table in ((config_file, settings), (local_file, overrides)):
+            if not isinstance(table, dict):
+                raise TypeError(f"Expected a [comfyui] table in {path}.")
+        settings = {**settings, **overrides}
 
         workflow_file = settings.get("workflow_file")
         if not isinstance(workflow_file, str) or not workflow_file.strip():
-            raise ValueError(f"Set comfyui.workflow_file in {config_file}.")
+            raise ValueError(
+                f"Set comfyui.workflow_file in {config_file} or {local_file}."
+            )
         workflow_path = config_file.parent / workflow_file
 
         base_url = settings.get("base_url")
