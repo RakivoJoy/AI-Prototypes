@@ -77,6 +77,7 @@ When creating a backlog, use the [ICE backlog template](docs/templates/ICE-BACKL
 
 ## AI work and documentation
 
+- For changes to creative model output, edit only the relevant system prompt unless the user explicitly requests application changes. Let the LLM make creative choices such as palette selection. Do not hardcode palettes, generate substitute creative content, inject extra directions from application code, or change schemas or request payloads to steer the model.
 - Check code behavior with tests and check output quality with evaluations against a baseline. Record the data version, model or training configuration, and metric used for a result. Keep live provider calls and expensive GPU runs opt-in.
 - Keep keys and credentials in environment variables or a secret store. Use sanitized fixtures. Keep private datasets, downloaded models, and generated artifacts out of Git, and keep sensitive inputs out of logs and notebook outputs.
 - Maintain setup and verification steps in the README. Use plain Markdown for decision notes when the context is worth recording.
