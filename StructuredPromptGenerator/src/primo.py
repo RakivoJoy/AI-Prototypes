@@ -5,6 +5,8 @@ from copy import deepcopy
 from uuid import uuid4
 
 from src.generation import (
+    DEFAULT_MAX_TOKENS,
+    DEFAULT_TEMPERATURE,
     GenerationError,
     JsonObject,
     _read_schema,
@@ -22,6 +24,8 @@ def generate_primo(
     concept_reasoning: str = "none",
     style_reasoning: str = "none",
     style_direction: str = "balanced",
+    temperature: float = DEFAULT_TEMPERATURE,
+    max_tokens: int = DEFAULT_MAX_TOKENS,
     checkpoint: Callable[[int, list[JsonObject]], None] | None = None,
 ) -> JsonObject:
     """Generate eight concepts and two original styles each in nine calls.
@@ -36,7 +40,13 @@ def generate_primo(
     if not concept_reasoning.strip() or not style_reasoning.strip():
         raise GenerationError("Reasoning effort must not be blank")
     concepts = generate(
-        "concepts", seed, model=model, send=send, reasoning_effort=concept_reasoning
+        "concepts",
+        seed,
+        model=model,
+        send=send,
+        reasoning_effort=concept_reasoning,
+        temperature=temperature,
+        max_tokens=max_tokens,
     )["concepts"]
     if checkpoint is not None:
         checkpoint(0, concepts)
@@ -57,6 +67,8 @@ def generate_primo(
                 model=model,
                 send=send,
                 reasoning_effort=style_reasoning,
+                temperature=temperature,
+                max_tokens=max_tokens,
             )["styles"]
         except GenerationError as error:
             raise type(error)(f"Styles for concept {index} failed: {error}") from None

@@ -4,7 +4,6 @@ import argparse
 import json
 import os
 import sys
-import tomllib
 from collections.abc import Callable
 from datetime import UTC, datetime
 from functools import partial
@@ -22,33 +21,14 @@ from src.generation import (
     generate,
     validate_seed,
 )
-from src.lm_studio import (
-    DEFAULT_BASE_URL,
-    load_model,
-    loaded_model_ids,
-    request_completion,
-)
-from src.positive_news import load_latest_news
+from src.lm_studio import load_model, loaded_model_ids, request_completion
+from src.positive_news import is_news_digest, load_latest_news, load_news_digest
 from src.primo import generate_primo
+from src.settings import STYLE_DIRECTIONS, Settings, load_settings
 
 ARTIFACTS_DIR = ROOT / "artifacts"
 CONFIG_PATH = ROOT / "config.toml"
 POSITIVE_NEWS_DIR = ROOT / "data" / "positive-news"
-
-
-def _fallback_model() -> str:
-    try:
-        with CONFIG_PATH.open("rb") as config:
-            settings = tomllib.load(config)
-    except (OSError, UnicodeError, tomllib.TOMLDecodeError) as error:
-        raise GenerationError(
-            f"Could not read fallback configuration at {CONFIG_PATH}"
-        ) from error
-    server = settings.get("lm_studio")
-    model = server.get("fallback_model") if isinstance(server, dict) else None
-    if not isinstance(model, str) or not model.strip():
-        raise GenerationError(f"Set lm_studio.fallback_model in {CONFIG_PATH}")
-    return model.strip()
 
 
 def _generate_with_fallback(
@@ -56,6 +36,7 @@ def _generate_with_fallback(
     seed: JsonObject,
     calls: list[JsonObject],
     connection: dict[str, str | None],
+    settings: Settings,
 ) -> tuple[JsonObject, str, JsonObject | None]:
     transport = partial(request_completion, monitor=args.task == "primo", **connection)
     send = partial(_record_completion, send=transport, calls=calls)
@@ -77,9 +58,19 @@ def _generate_with_fallback(
             concept_reasoning=args.concept_reasoning,
             style_reasoning=args.style_reasoning,
             style_direction=args.style_direction,
+            temperature=settings.temperature,
+            max_tokens=settings.max_tokens,
         )
     else:
-        run = partial(generate, task, seed, send=send, reasoning_effort=reasoning)
+        run = partial(
+            generate,
+            task,
+            seed,
+            send=send,
+            reasoning_effort=reasoning,
+            temperature=settings.temperature,
+            max_tokens=settings.max_tokens,
+        )
     models = loaded_model_ids(**connection)
     if args.model is not None:
         if args.model not in models:
@@ -89,8 +80,8 @@ def _generate_with_fallback(
         return run(model=args.model), args.model, None
     if len(models) > 1:
         raise GenerationError(
-            "Multiple language models are loaded. Pass --model with a loaded ID: "
-            + ", ".join(models)
+            "Multiple language models are loaded. "
+            "Set lm_studio.model or pass --model with a loaded ID: " + ", ".join(models)
         )
     previous_model = models[0] if models else None
     if previous_model is not None:
@@ -105,7 +96,9 @@ def _generate_with_fallback(
     else:
         # Check the input before requesting a model load for an empty server.
         validate_seed(task, seed)
-    configured_model = _fallback_model()
+    configured_model = settings.fallback_model
+    if configured_model is None:
+        raise GenerationError(f"Set lm_studio.fallback_model in {CONFIG_PATH}")
     print(
         f"Starting generation with fallback model {configured_model}", file=sys.stderr
     )
@@ -191,37 +184,50 @@ def main() -> int:
         "input",
         nargs="?",
         type=Path,
-        help="Seed JSON or saved Primo JSON. Primo defaults to the latest news digest.",
+        help="Input JSON. Primo uses config.toml or the latest news digest by default.",
     )
     parser.add_argument("--model", help="ID of an already loaded LM Studio model")
     parser.add_argument(
         "--concept-reasoning",
-        default="none",
         help="LM Studio reasoning effort for concepts",
     )
     parser.add_argument(
         "--style-reasoning",
-        default="none",
         help="LM Studio reasoning effort for styles",
     )
     parser.add_argument(
         "--style-direction",
-        default="balanced",
-        choices=["balanced", "traditional", "experimental"],
+        choices=STYLE_DIRECTIONS,
         help="Style preference for the full Primo workflow",
     )
     parser.add_argument(
         "--base-url",
-        default=os.environ.get("LM_STUDIO_BASE_URL", DEFAULT_BASE_URL),
+        help="LM Studio server URL",
     )
     args = parser.parse_args()
     if args.input is None and args.task != "primo":
         parser.error(f"{args.task} requires an input file")
 
     try:
+        if args.task != "export":
+            settings = load_settings(CONFIG_PATH)
+            args.model = settings.model if args.model is None else args.model
+            if args.concept_reasoning is None:
+                args.concept_reasoning = settings.concept_reasoning
+            if args.style_reasoning is None:
+                args.style_reasoning = settings.style_reasoning
+            if args.style_direction is None:
+                args.style_direction = settings.style_direction
+            if args.base_url is None:
+                args.base_url = os.environ.get("LM_STUDIO_BASE_URL", settings.base_url)
+            if args.task == "primo" and args.input is None:
+                args.input = settings.input_file
         if args.input is None:
             digest_path, seed = load_latest_news(POSITIVE_NEWS_DIR)
             print(f"Using the first four stories from {digest_path}", file=sys.stderr)
+        elif args.task == "primo" and is_news_digest(args.input):
+            seed = load_news_digest(args.input)
+            print(f"Using the first four stories from {args.input}", file=sys.stderr)
         else:
             seed = json.loads(args.input.read_text(encoding="utf-8-sig"))
     except GenerationError as error:
@@ -244,7 +250,7 @@ def main() -> int:
             started_at = datetime.now(UTC)
             started = perf_counter()
             output, model, fallback = _generate_with_fallback(
-                args, seed, calls, connection
+                args, seed, calls, connection, settings
             )
             completion_tokens = [
                 call["usage"]["completion_tokens"]

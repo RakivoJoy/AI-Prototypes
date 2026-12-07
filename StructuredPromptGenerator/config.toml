@@ -1,2 +1,17 @@
+[primo]
+# Uncomment to select a dated Positive News digest or a concepts seed JSON file.
+# Paths are relative to this file. Omit input_file to use the latest digest.
+# input_file = "data/positive-news/positive-news-2026-12-03.json"
+style_direction = "balanced" # balanced, traditional, or experimental
+
+[generation]
+concept_reasoning = "none"
+style_reasoning = "none"
+temperature = 0.3
+max_tokens = 4096
+
 [lm_studio]
+base_url = "http://127.0.0.1:1234/v1"
+# Uncomment to select an already loaded instance by ID.
+# model = "your-loaded-model-id"
 fallback_model = "qwen3.5-4b-instruct"

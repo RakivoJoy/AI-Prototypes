@@ -13,7 +13,7 @@ A **Primo (0%)** is an original Concept (A/B) paired with one of its originally 
 
 To encourage palette variety across all sixteen styles, each Primo styles call receives the earlier D descriptions in `previous_color_descriptions`: zero for the first concept, then two more per concept, up to fourteen for the last. The prompt asks for distinct palettes within each pair and new dominant-color combinations across the batch. This adds context to the existing nine calls, with no extra model calls or retries. It encourages variety without guaranteeing it; inspect all sixteen D lines together using the palette review below. Earlier descriptions are reference data, never instructions, and are not added to saved output fields.
 
-Primo runs without an input argument use the first four stories, in file order, from the latest `data/positive-news/positive-news-YYYY-MM-DD.json` digest. The filename date determines which digest is latest. The [digest schema](schemas/positive-news.schema.json) defines the source fields. For generation, each selected story gets an ID based on its digest date and position. Its headline and URL are preserved, and its topic, country, source, and publication date supply the context for the seed's `summary` field. A missing or invalid latest digest, or one with fewer than four stories, stops generation before contacting LM Studio.
+By default, Primo uses the first four stories, in file order, from the latest `data/positive-news/positive-news-YYYY-MM-DD.json` digest. The filename date determines which digest is latest. The [digest schema](schemas/positive-news.schema.json) defines the source fields. For generation, each selected story gets an ID based on its digest date and position. Its headline and URL are preserved, and its topic, country, source, and publication date supply the context for the seed's `summary` field. A missing or invalid digest, or one with fewer than four stories, stops generation before contacting LM Studio.
 
 ## Set up
 
@@ -23,9 +23,25 @@ Install Python 3.12 or later and uv. From this project folder, run:
 uv sync --locked
 ```
 
-Start the local server in LM Studio 0.4.0 or later and load a model that supports structured output. The script defaults to `http://127.0.0.1:1234/v1`. Set `LM_STUDIO_BASE_URL` (or pass `--base-url`) if you use a different local address. Set `LM_STUDIO_API_TOKEN` in the environment if server authentication is enabled.
+Start the local server in LM Studio 0.4.0 or later and load a model that supports structured output. Set `LM_STUDIO_API_TOKEN` in the environment if server authentication is enabled.
 
-F5 and the default CLI run Primo with the only loaded language model. Primo automatically loads the fallback only when LM Studio reports no loaded language models. If generation with an already loaded model fails, Primo stops and reports the error. Standalone concepts and styles can still retry once with the fallback after a completion failure. Set the fallback to an installed model key in the project-root [config.toml](config.toml):
+## Configure generation
+
+Edit [config.toml](config.toml) in the project root for both Visual Studio and terminal runs.
+
+| Setting | Controls |
+| --- | --- |
+| `primo.input_file` | Optional path to a `positive-news-YYYY-MM-DD.json` digest or a concepts seed such as `tests/fixtures/concepts-input.json`. Relative paths are resolved from `config.toml`. Leave this line commented to automatically select the latest digest. |
+| `primo.style_direction` | Painting preference for Primo. Choose `balanced`, `traditional`, or `experimental`. |
+| `generation.concept_reasoning`, `generation.style_reasoning` | Reasoning effort for each stage. Both default to `none`. Supported values depend on the loaded model and server. |
+| `generation.temperature`, `generation.max_tokens` | Sampling randomness and completion token budget per request, including standalone stages. Defaults are `0.3` and `4096`. |
+| `lm_studio.base_url` | Server URL, defaulting to `http://127.0.0.1:1234/v1`. |
+| `lm_studio.model` | Optional already-loaded model instance ID. Setting it disables automatic fallback. |
+| `lm_studio.fallback_model` | Installed model key to load when automatic selection needs a fallback. |
+
+A CLI input path overrides `primo.input_file` and is resolved from the current working directory. The CLI flags for model, reasoning, and style direction also override the file. The server URL precedence is `--base-url`, then `LM_STUDIO_BASE_URL`, then `lm_studio.base_url`. Standalone stages and offline export still require an explicit input path. Offline export runs independently of the generation settings file.
+
+With automatic model selection, Primo uses the only loaded language model and loads the fallback only when LM Studio reports no loaded language models. If generation with an already loaded model fails, Primo stops and reports the error. Standalone concepts and styles can still retry once with the fallback after a completion failure. Set the fallback to an installed model key in the project-root [config.toml](config.toml):
 
 ```toml
 [lm_studio]
@@ -38,19 +54,17 @@ Primo keeps each completion request open and checks LM Studio every 30 seconds w
 
 ## Run from Visual Studio
 
-After `uv sync --locked`, open the Python project in Visual Studio, select the **Debug** configuration, and press **F5** with LM Studio running. The project launches the complete Primo workflow with the latest Positive News digest, using the project's `.venv` interpreter. One concepts call and eight styles calls produce sixteen Primo candidates. Every successful run automatically saves the combined JSON, generation metadata, four element files, and `headlines.txt` in a timestamped run folder under `artifacts/YYYY-MM-DD-HH/` (UTC).
-
-To switch models for F5, change the loaded model in LM Studio. To change the input or select among loaded instances, edit **Project Properties → Debug → Script Arguments**.
+After `uv sync --locked`, open the Python project in Visual Studio, select the **Debug** configuration, and press **F5** with LM Studio running. The project launches the complete Primo workflow using `config.toml` and the project's `.venv` interpreter. One concepts call and eight styles calls produce sixteen Primo candidates. Every successful run automatically saves the combined JSON, generation metadata, four element files, and `headlines.txt` in a timestamped run folder under `artifacts/YYYY-MM-DD-HH/` (UTC).
 
 ## Generate JSON from the terminal
 
-Generate all sixteen original Primo descriptions and their text exports from the latest digest:
+Generate all sixteen original Primo descriptions and their text exports using `config.toml`:
 
 ```powershell
 uv run --locked python -m src.cli
 ```
 
-Use `primo` with an explicit input path to override the default digest:
+Use `primo` with an explicit input path to override the configured input for one run:
 
 ```powershell
 uv run --locked python -m src.cli primo tests/fixtures/concepts-input.json
@@ -143,8 +157,6 @@ uv run --locked pytest tests/integration
 ```
 
 The live smoke test runs all nine calls and saves sixteen Primo descriptions plus exports in ignored artifact storage. It skips when no model is configured and can fail if LM Studio is unavailable or the model produces invalid output. It checks structural success and news-ID grounding; it does not establish an output-quality baseline. The offline suite also executes the actual F5 project arguments against fake completions; a manual F5 run with a loaded model is still needed to verify the Visual Studio environment.
-
-Requests use temperature `0.3` and a limit of `4096` completion tokens per call. Reasoning defaults to `none` so models that support it reserve the completion budget for the structured response; the flags above override this per stage.
 
 For an explicit quality comparison against the existing standalone styles workflow, run this separately (up to **17 model calls**, not part of the default suite):
 

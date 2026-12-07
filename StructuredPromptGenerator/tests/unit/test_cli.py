@@ -13,6 +13,14 @@ from src.generation import ROOT, GenerationError
 from src.primo import assemble_prompt
 
 
+@pytest.fixture(autouse=True)
+def isolate_cli_settings(scratch_path, monkeypatch):
+    config = scratch_path / "config.toml"
+    config.write_text("", encoding="utf-8")
+    monkeypatch.setattr(cli, "CONFIG_PATH", config)
+    monkeypatch.delenv("LM_STUDIO_BASE_URL", raising=False)
+
+
 @pytest.fixture
 def loaded_fake_model(monkeypatch):
     monkeypatch.setattr(cli, "loaded_model_ids", lambda **kwargs: ["other", "fake"])
@@ -147,6 +155,7 @@ def test_primo_command_saves_complete_json_and_automatic_exports(
 def test_offline_export_needs_no_model_and_preserves_source(
     scratch_path, monkeypatch, capsys, primo_document, with_metadata
 ):
+    monkeypatch.setattr(cli, "CONFIG_PATH", scratch_path / "missing-config.toml")
     if with_metadata:
         primo_document["metadata"] = {"version": 1, "requested_model": "fake"}
     batch = primo_document["batch"]
@@ -195,15 +204,19 @@ def test_invalid_offline_json_creates_no_artifacts(scratch_path, monkeypatch, ca
     assert capsys.readouterr().out == ""
 
 
-@pytest.mark.parametrize("arguments_source", ["f5", "bare", "primo"])
+@pytest.mark.parametrize("arguments_source", ["f5", "bare", "primo", "configured"])
 def test_default_arguments_use_latest_digest_and_run_full_generation(
     scratch_path, monkeypatch, fake_studio, primo_document, arguments_source
 ):
     project = ET.parse(ROOT / "StructuredPromptGenerator.pyproj")
     arguments = project.findtext(".//{*}CommandLineArguments", default="")
-    argv = {"f5": shlex.split(arguments), "bare": [], "primo": ["primo"]}[
-        arguments_source
-    ]
+    argv = (
+        shlex.split(arguments)
+        if arguments_source == "f5"
+        else ["primo"]
+        if arguments_source == "primo"
+        else []
+    )
     news_dir = scratch_path / "positive-news"
     news_dir.mkdir()
     monkeypatch.setattr(cli, "POSITIVE_NEWS_DIR", news_dir)
@@ -220,12 +233,19 @@ def test_default_arguments_use_latest_digest_and_run_full_generation(
         for index in range(1, 7)
     ]
     stories[0]["headline"] += "\r\ncontinues on another line"
-    (news_dir / f"positive-news-{date}.json").write_text(
+    digest = news_dir / f"positive-news-{date}.json"
+    digest.write_text(
         json.dumps({"date": date, "timezone": "Europe/Stockholm", "stories": stories}),
         encoding="utf-8",
     )
     (news_dir / "positive-news-2026-12-02.json").write_text("{}", encoding="utf-8")
     (news_dir / "positive-news-draft.json").write_text("{}", encoding="utf-8")
+    if arguments_source == "configured":
+        cli.CONFIG_PATH.write_text(
+            f'[primo]\ninput_file = "{digest.relative_to(scratch_path).as_posix()}"\n',
+            encoding="utf-8",
+        )
+        (news_dir / "positive-news-2026-12-04.json").write_text("{}", encoding="utf-8")
     for concept in primo_document["batch"]["concepts"]:
         concept["news_ids"] = [f"{date}-1"]
     send, requests = fake_studio
@@ -427,3 +447,70 @@ def test_cli_failure_reports_error_without_success_output(
     captured = capsys.readouterr()
     assert captured.out == ""
     assert "simulated" in captured.err and "Saved" not in captured.err
+
+
+@pytest.mark.usefixtures("loaded_fake_model")
+@pytest.mark.parametrize("override_input", [False, True])
+def test_default_primo_uses_configured_seed_and_completion_settings(
+    scratch_path, monkeypatch, primo_document, fake_studio, override_input
+):
+    send, requests = fake_studio
+    seed = {"news": primo_document["batch"]["news"]}
+    seed_path = scratch_path / ("override.json" if override_input else "custom.json")
+    seed_path.write_text(json.dumps(seed), encoding="utf-8")
+    config = scratch_path / "config.toml"
+    config.write_text(
+        '[primo]\ninput_file = "custom.json"\nstyle_direction = "experimental"\n'
+        "[generation]\ntemperature = 0.6\nmax_tokens = 2048\n"
+        'concept_reasoning = "low"\nstyle_reasoning = "high"\n'
+        '[lm_studio]\nmodel = "fake"\nbase_url = "http://localhost:9000/v1"\n',
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(cli, "CONFIG_PATH", config)
+    monkeypatch.setattr(cli, "ARTIFACTS_DIR", scratch_path / "artifacts")
+    args = ["primo", str(seed_path)] if override_input else []
+    monkeypatch.setattr(
+        sys, "argv", ["generator", *args, "--style-reasoning", "medium"]
+    )
+
+    def complete(payload, *, base_url, **kwargs):
+        assert base_url == "http://localhost:9000/v1"
+        return send(payload)
+
+    monkeypatch.setattr(cli, "request_completion", complete)
+
+    assert cli.main() == 0
+    assert json.loads(requests[0]["messages"][1]["content"]) == seed
+    assert requests[0]["reasoning_effort"] == "low"
+    assert all(request["reasoning_effort"] == "medium" for request in requests[1:])
+    assert all(request["temperature"] == 0.6 for request in requests)
+    assert all(request["max_tokens"] == 2048 for request in requests)
+    assert json.loads(requests[1]["messages"][1]["content"])["style_direction"] == (
+        "experimental"
+    )
+
+
+@pytest.mark.parametrize(
+    ("section", "assignment", "key"),
+    [
+        ("primo", 'input_file = ""', "input_file"),
+        ("primo", 'style_direction = "unknown"', "style_direction"),
+        ("generation", "temperature = nan", "temperature"),
+        ("generation", "max_tokens = true", "max_tokens"),
+    ],
+)
+def test_invalid_settings_stop_before_model_discovery(
+    scratch_path, monkeypatch, capsys, section, assignment, key
+):
+    config = scratch_path / "config.toml"
+    config.write_text(f"[{section}]\n{assignment}\n", encoding="utf-8")
+    monkeypatch.setattr(cli, "CONFIG_PATH", config)
+    monkeypatch.setattr(sys, "argv", ["generator"])
+
+    def discover(**kwargs):
+        pytest.fail("Invalid settings must stop before contacting LM Studio")
+
+    monkeypatch.setattr(cli, "loaded_model_ids", discover)
+
+    assert cli.main() == 1
+    assert f"{section}.{key}" in capsys.readouterr().err

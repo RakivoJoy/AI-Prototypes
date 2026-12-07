@@ -31,6 +31,8 @@
     <Compile Include="src\primo.py" />
     <Compile Include="src\exports.py" />
     <Compile Include="src\artifacts.py" />
+    <Compile Include="src\settings.py" />
+    <Content Include="config.toml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="src\" />

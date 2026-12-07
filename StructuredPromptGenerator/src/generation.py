@@ -11,6 +11,8 @@ JsonObject = dict[str, Any]
 # Resolve assets relative to the source file so callers can run from any directory.
 ROOT = Path(__file__).resolve().parents[1]
 PROMPTS = {"concepts": "01-concepts.system.txt", "styles": "02-styles.system.txt"}
+DEFAULT_TEMPERATURE = 0.3
+DEFAULT_MAX_TOKENS = 4096
 
 
 class GenerationError(ValueError):
@@ -88,6 +90,8 @@ def generate(
     model: str,
     send: Callable[[JsonObject], object],
     reasoning_effort: str = "none",
+    temperature: float = DEFAULT_TEMPERATURE,
+    max_tokens: int = DEFAULT_MAX_TOKENS,
 ) -> JsonObject:
     """Run one concepts or styles call using the supplied completion transport."""
     if not reasoning_effort.strip():
@@ -109,8 +113,8 @@ def generate(
             "stream": False,
             # Leave the completion budget available for the JSON response.
             "reasoning_effort": reasoning_effort,
-            "temperature": 0.3,
-            "max_tokens": 4096,
+            "temperature": temperature,
+            "max_tokens": max_tokens,
         }
     )
     try:
