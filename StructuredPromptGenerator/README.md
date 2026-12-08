@@ -117,6 +117,28 @@ uv run --locked python -m src.cli styles path/to/style-input.json
 
 Schema validation checks the output structure, including item counts and allowed tags. The concepts stage also checks that each returned news ID was supplied. Creative quality, word counts, and adherence to the A/B/C/D writing boundaries require separate evaluation.
 
+## Queue a ComfyUI workflow
+
+Start ComfyUI and export the workflow using **File → Export Workflow (API)**.
+[ComfyUI export instructions](https://docs.comfy.org/development/api-development/workflow-api-format)
+
+The `[comfyui]` table in `config.toml` sets the default workflow and server URL.
+To override `workflow_file` or `base_url` on your machine, set them under
+`[comfyui]` in the Git-ignored `config.local.toml`. Relative workflow paths
+start at the project root.
+
+```powershell
+uv run --locked python -m src.comfyui
+```
+
+Use a workflow that saves one image per execution. For a typical image workflow,
+set its latent batch size to 1 and use a single Save Image output. The API export
+must include an integer `seed` or `noise_seed` input.
+
+The script queues 16 runs and prints each accepted prompt ID. It starts with the
+exported seeds and increments them for each run so ComfyUI gets a different seed
+each time. Follow execution and view the 16 images in ComfyUI.
+
 ## Verify changes
 
 The default test suite uses fake LM Studio responses and works offline once dependencies are installed.

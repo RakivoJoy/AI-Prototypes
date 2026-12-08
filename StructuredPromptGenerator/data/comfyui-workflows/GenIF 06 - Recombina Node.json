@@ -1,0 +1,681 @@
+{
+  "76": {
+    "inputs": {
+      "width": 640,
+      "height": 1280,
+      "batch_size": 1
+    },
+    "class_type": "EmptyLatentImage",
+    "_meta": {
+      "title": "0.8MP Portrait",
+      "cnr_id": "comfy-core",
+      "ver": "0.33.0"
+    }
+  },
+  "146": {
+    "inputs": {
+      "seconds": [
+        "153",
+        0
+      ],
+      "value": [
+        "3846275187935353",
+        0
+      ]
+    },
+    "class_type": "DelayAny",
+    "_meta": {
+      "title": "Delay (any)"
+    }
+  },
+  "151": {
+    "inputs": {
+      "seconds": [
+        "153",
+        0
+      ],
+      "value": [
+        "3846275187935357",
+        0
+      ]
+    },
+    "class_type": "DelayAny",
+    "_meta": {
+      "title": "Delay (any)"
+    }
+  },
+  "153": {
+    "inputs": {
+      "value": 0.20000000000000015
+    },
+    "class_type": "PrimitiveFloat",
+    "_meta": {
+      "title": "Delay Controller for stability"
+    }
+  },
+  "154": {
+    "inputs": {
+      "seconds": [
+        "153",
+        0
+      ],
+      "value": [
+        "3846275187935359",
+        0
+      ]
+    },
+    "class_type": "DelayAny",
+    "_meta": {
+      "title": "Delay (any)"
+    }
+  },
+  "155": {
+    "inputs": {
+      "filename_prefix": [
+        "161",
+        0
+      ],
+      "sampler_selection_method": "Farthest",
+      "sampler_selection_node_id": 0,
+      "file_format": "png",
+      "lossless_webp": true,
+      "quality": 100,
+      "max_jpeg_exif_kb": 60,
+      "save_workflow_json": false,
+      "add_counter_to_filename": true,
+      "civitai_sampler": false,
+      "guidance_as_cfg": true,
+      "save_workflow_image": true,
+      "include_lora_summary": false,
+      "suppress_missing_class_log": true,
+      "model_hash_log": "detailed",
+      "lora_strengths_in_prompt": false,
+      "images": [
+        "151",
+        0
+      ]
+    },
+    "class_type": "SaveImageWithMetaDataUniversal",
+    "_meta": {
+      "title": "Save Image w/ Metadata Universal"
+    }
+  },
+  "161": {
+    "inputs": {
+      "string_a": "GenIFC_12-03_",
+      "string_b": [
+        "3846275187935490",
+        0
+      ],
+      "delimiter": "_"
+    },
+    "class_type": "StringConcatenate",
+    "_meta": {
+      "title": "Filename combo"
+    }
+  },
+  "163": {
+    "inputs": {
+      "width": 1280,
+      "height": 640,
+      "batch_size": 1
+    },
+    "class_type": "EmptyLatentImage",
+    "_meta": {
+      "title": "0.8MP Landscape",
+      "cnr_id": "comfy-core",
+      "ver": "0.33.0"
+    }
+  },
+  "164": {
+    "inputs": {
+      "width": 512,
+      "height": 512,
+      "batch_size": 1
+    },
+    "class_type": "EmptyLatentImage",
+    "_meta": {
+      "title": "Small Square",
+      "cnr_id": "comfy-core",
+      "ver": "0.33.0"
+    }
+  },
+  "165": {
+    "inputs": {
+      "width": 1024,
+      "height": 1024,
+      "batch_size": 1
+    },
+    "class_type": "EmptyLatentImage",
+    "_meta": {
+      "title": "1 MegaPixel square",
+      "cnr_id": "comfy-core",
+      "ver": "0.33.0"
+    }
+  },
+  "170": {
+    "inputs": {
+      "seconds": 1,
+      "value": [
+        "3846275187935354",
+        0
+      ]
+    },
+    "class_type": "DelayAny",
+    "_meta": {
+      "title": "Delay (any)"
+    }
+  },
+  "183": {
+    "inputs": {
+      "index": -603101783349365,
+      "overflow": "wrap",
+      "items": [
+        "3846275187935365",
+        0
+      ]
+    },
+    "class_type": "ListIndexGuard",
+    "_meta": {
+      "title": "List Index Guard"
+    }
+  },
+  "184": {
+    "inputs": {
+      "words": "red.\norange.\nyellow.\ngreen.\nblue.\nindigo.\nviolet.\n\n"
+    },
+    "class_type": "WordsToList",
+    "_meta": {
+      "title": "Colors"
+    }
+  },
+  "185": {
+    "inputs": {
+      "index": [
+        "183",
+        0
+      ],
+      "list": [
+        "3846275187935365",
+        0
+      ]
+    },
+    "class_type": "GetItemFromList",
+    "_meta": {
+      "title": "Get Item From List"
+    }
+  },
+  "186": {
+    "inputs": {
+      "source": [
+        "185",
+        0
+      ]
+    },
+    "class_type": "PreviewAny",
+    "_meta": {
+      "title": "Color"
+    }
+  },
+  "190": {
+    "inputs": {
+      "width": 768,
+      "height": 768,
+      "batch_size": 1
+    },
+    "class_type": "EmptyLatentImage",
+    "_meta": {
+      "title": "0.5MP Square",
+      "cnr_id": "comfy-core",
+      "ver": "0.33.0"
+    }
+  },
+  "200": {
+    "inputs": {
+      "string_a": [
+        "3846275187935476",
+        0
+      ],
+      "string_b": [
+        "186",
+        0
+      ],
+      "delimiter": ". "
+    },
+    "class_type": "StringConcatenate",
+    "_meta": {
+      "title": "Concatenate Text"
+    }
+  },
+  "3846275187935342": {
+    "inputs": {
+      "value": "A way to generate images from prompts.\nSetup with ways to create variants of the prompts with colors and time era.\n\nUses custom extensions to handle JSON and metadata.\n\nUses custom nodes to handle file/folder reading, list selection and manual delays.\n\n"
+    },
+    "class_type": "PrimitiveStringMultiline",
+    "_meta": {
+      "title": "README - Generated Image Factory - GenIF v5",
+      "cnr_id": "comfy-core",
+      "ver": "0.45.4"
+    }
+  },
+  "3846275187935343": {
+    "inputs": {
+      "value": "Add delay at start of a run.\nAdd delays for longer runs between main steps (can be 0).\n\nCUSTOM SCRIPT - OPTIONAL\n"
+    },
+    "class_type": "PrimitiveStringMultiline",
+    "_meta": {
+      "title": "Delay Controller for stability",
+      "cnr_id": "comfy-core",
+      "ver": "0.45.4"
+    }
+  },
+  "3846275187935354": {
+    "inputs": {
+      "clip_name": "qwen_3_4b_fp4_mixed.safetensors",
+      "type": "lumina2",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "Load CLIP",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.73"
+    }
+  },
+  "3846275187935355": {
+    "inputs": {
+      "vae_name": "ae.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load VAE",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.73"
+    }
+  },
+  "3846275187935358": {
+    "inputs": {
+      "unet_name": "moody-pro-signature-004_00001__clean_fp8.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Load Diffusion Model",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.73"
+    }
+  },
+  "3846275187935365": {
+    "inputs": {
+      "words": "Red supports the palette of the painting through deep tones and vivid accents.\nOrange supports the palette of the painting through glowing warm passages.\nYellow supports the palette of the painting through luminous fields and sharp tonal contrasts.\nGreen supports the palette of the painting through a range of organic and mineral tones.\nBlue supports the palette of the painting through atmospheric tonal transitions.\nIndigo supports the palette of the painting through subtle tonal shifts and sparse chromatic accents.\nViolet supports the palette of the painting through rich shadows and delicate pale tones."
+    },
+    "class_type": "WordsToList",
+    "_meta": {
+      "title": "Colors"
+    }
+  },
+  "3846275187935388": {
+    "inputs": {
+      "width": 896,
+      "height": 1152,
+      "batch_size": 1
+    },
+    "class_type": "EmptyLatentImage",
+    "_meta": {
+      "title": "Z Porttrait",
+      "cnr_id": "comfy-core",
+      "ver": "0.33.0"
+    }
+  },
+  "3846275187935389": {
+    "inputs": {
+      "unet_name": "z-image-turbo-Q6_K.gguf"
+    },
+    "class_type": "UnetLoaderGGUF",
+    "_meta": {
+      "title": "Unet Loader (GGUF)"
+    }
+  },
+  "3846275187935475": {
+    "inputs": {
+      "width": 960,
+      "height": 960,
+      "batch_size": 1
+    },
+    "class_type": "EmptyLatentImage",
+    "_meta": {
+      "title": "1 MegaPixel square",
+      "cnr_id": "comfy-core",
+      "ver": "0.33.0"
+    }
+  },
+  "3846275187935488": {
+    "inputs": {
+      "directory": "D:\\Dev\\GitHub\\AI-Prototypes\\StructuredPromptGenerator\\artifacts\\latest",
+      "groups": "sequence 1,2,3,4,5,6,7,8:  A.txt | B.txt \nrandom: C.txt | D.txt",
+      "combination_index": 1,
+      "seed": 1009684768065273,
+      "queue_step": 1033,
+      "random_hold": 1
+    },
+    "class_type": "ReadTextFileCombinations",
+    "_meta": {
+      "title": "Tertios (ABxx - Crossovers)"
+    }
+  },
+  "3846275187935491": {
+    "inputs": {
+      "directory": "D:\\Dev\\GitHub\\AI-Prototypes\\StructuredPromptGenerator\\artifacts\\latest",
+      "groups": "sequence 1,2,3,4,5,6,7,8:  A.txt | B.txt \nloop: C.txt | D.txt",
+      "combination_index": 1,
+      "seed": 1,
+      "queue_step": 49,
+      "random_hold": 1
+    },
+    "class_type": "ReadTextFileCombinations",
+    "_meta": {
+      "title": "Primo Setup (ABCD)"
+    }
+  },
+  "3846275187935492": {
+    "inputs": {
+      "value": "Entirely painted fictional artwork. Clean Canvas edges with no background visible. Expressive brushstrokes. Pigmented paints. Natural variations in paint thickness. Tactile surface texture grain.  \n"
+    },
+    "class_type": "PrimitiveStringMultiline",
+    "_meta": {
+      "title": "Text",
+      "cnr_id": "comfy-core",
+      "ver": "0.45.4"
+    }
+  },
+  "3846275187935494": {
+    "inputs": {
+      "directory": "D:\\Dev\\GitHub\\AI-Prototypes\\StructuredPromptGenerator\\artifacts\\latest",
+      "groups": "sequence 1,2,3,4,5,6,7,8:  A.txt | B.txt \nrandom: C.txt \nrandom: D.txt",
+      "combination_index": 1,
+      "seed": 87921403312389,
+      "queue_step": 905,
+      "random_hold": 1
+    },
+    "class_type": "ReadTextFileCombinations",
+    "_meta": {
+      "title": "Tertios (ABxy - Random)"
+    }
+  },
+  "3846275187935496": {
+    "inputs": {
+      "directory": "D:\\Dev\\GitHub\\AI-Prototypes\\StructuredPromptGenerator\\artifacts\\latest",
+      "groups": "sequence 1,2,3,4,5,6,7,8: A.txt\nrandom: B.txt \nrandom: C.txt \nrandom: D.txt ",
+      "combination_index": 1,
+      "seed": 458971373281145,
+      "queue_step": 905,
+      "random_hold": 1
+    },
+    "class_type": "ReadTextFileCombinations",
+    "_meta": {
+      "title": "Quartos (Axyz - Random)"
+    }
+  },
+  "3846275187935497": {
+    "inputs": {
+      "directory": "D:\\Dev\\GitHub\\AI-Prototypes\\StructuredPromptGenerator\\artifacts\\latest",
+      "groups": "random: A.txt\nrandom: B.txt \nrandom: C.txt \nrandom: D.txt ",
+      "combination_index": 1,
+      "seed": 931378232396541,
+      "queue_step": 297,
+      "random_hold": 1
+    },
+    "class_type": "ReadTextFileCombinations",
+    "_meta": {
+      "title": "Quintos (wxyz) - RNG)"
+    }
+  },
+  "3846275187935498": {
+    "inputs": {
+      "directory": "D:\\Dev\\GitHub\\AI-Prototypes\\StructuredPromptGenerator\\artifacts\\latest",
+      "groups": "sequence 1,2,3,4,5,6,7,8: A.txt | B.txt\nloop: C.txt \nrandom: D.txt ",
+      "combination_index": 1,
+      "seed": 847134392033708,
+      "queue_step": 1033,
+      "random_hold": 1
+    },
+    "class_type": "ReadTextFileCombinations",
+    "_meta": {
+      "title": "Secondos (ABCx)"
+    }
+  },
+  "3846275187935500": {
+    "inputs": {
+      "directory": "D:\\Dev\\GitHub\\AI-Prototypes\\StructuredPromptGenerator\\artifacts\\latest",
+      "groups": "sequence 1,2,3,4,5,6,7,8: A.txt | B.txt\nloop: D.txt \nrandom: C.txt ",
+      "combination_index": 1,
+      "seed": 945232808512774,
+      "queue_step": 1307,
+      "random_hold": 1
+    },
+    "class_type": "ReadTextFileCombinations",
+    "_meta": {
+      "title": "Secondos (ABxD)"
+    }
+  },
+  "3846275187935501": {
+    "inputs": {
+      "value": "A photograph of a finished physical painting on stretched artist canvas. The entire rectangular canvas is visible within the image with clearly defined edges and a clean surrounding background. Authentic hand-painted artwork created with traditional brushes and richly pigmented paints. Visible expressive brushstrokes and natural variations in paint thickness. Subtle canvas grain and tactile surface texture. The composition is entirely painted.\n"
+    },
+    "class_type": "PrimitiveStringMultiline",
+    "_meta": {
+      "title": "Text",
+      "cnr_id": "comfy-core",
+      "ver": "0.45.4"
+    }
+  },
+  "3846275187935502": {
+    "inputs": {
+      "value": "Authentic hand-painted artwork created with traditional brushes. Richly pigmented paints. Visible expressive brushstrokes. Natural variations in paint thickness. Clean surrounding background. Subtle surface grain. Tactile surface texture. Composition entirely painted. \n"
+    },
+    "class_type": "PrimitiveStringMultiline",
+    "_meta": {
+      "title": "Text",
+      "cnr_id": "comfy-core",
+      "ver": "0.45.4"
+    }
+  },
+  "3846275187935468": {
+    "inputs": {
+      "index": 979737898629147,
+      "overflow": "wrap",
+      "items": [
+        "184",
+        0
+      ]
+    },
+    "class_type": "ListIndexGuard",
+    "_meta": {
+      "title": "List Index Guard"
+    }
+  },
+  "3846275187935359": {
+    "inputs": {
+      "shift": 3,
+      "sampling": "flow",
+      "model": [
+        "3846275187935389",
+        0
+      ]
+    },
+    "class_type": "ModelSamplingAuraFlow",
+    "_meta": {
+      "title": "ModelSamplingAuraFlow",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.64"
+    }
+  },
+  "3846275187935487": {
+    "inputs": {
+      "source": [
+        "3846275187935491",
+        0
+      ]
+    },
+    "class_type": "PreviewAny",
+    "_meta": {
+      "title": "Preview as Text"
+    }
+  },
+  "3846275187935490": {
+    "inputs": {
+      "source": [
+        "3846275187935491",
+        1
+      ]
+    },
+    "class_type": "PreviewAny",
+    "_meta": {
+      "title": "Preview as Text"
+    }
+  },
+  "3846275187935469": {
+    "inputs": {
+      "index": [
+        "3846275187935468",
+        0
+      ],
+      "list": [
+        "184",
+        0
+      ]
+    },
+    "class_type": "GetItemFromList",
+    "_meta": {
+      "title": "Get Item From List"
+    }
+  },
+  "3846275187935476": {
+    "inputs": {
+      "string_a": [
+        "3846275187935492",
+        0
+      ],
+      "string_b": [
+        "3846275187935487",
+        0
+      ],
+      "delimiter": " "
+    },
+    "class_type": "StringConcatenate",
+    "_meta": {
+      "title": "Concatenate Text"
+    }
+  },
+  "3846275187935470": {
+    "inputs": {
+      "string_a": [
+        "200",
+        0
+      ],
+      "string_b": [
+        "3846275187935469",
+        0
+      ],
+      "delimiter": " . Accented with "
+    },
+    "class_type": "StringConcatenate",
+    "_meta": {
+      "title": "Concatenate Text"
+    }
+  },
+  "3846275187935434": {
+    "inputs": {
+      "source": [
+        "3846275187935470",
+        0
+      ]
+    },
+    "class_type": "PreviewAny",
+    "_meta": {
+      "title": "Final Positive Prompt"
+    }
+  },
+  "3846275187935352": {
+    "inputs": {
+      "text": [
+        "3846275187935434",
+        0
+      ],
+      "clip": [
+        "170",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Prompt)",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.73"
+    }
+  },
+  "3846275187935351": {
+    "inputs": {
+      "conditioning": [
+        "3846275187935352",
+        0
+      ]
+    },
+    "class_type": "ConditioningZeroOut",
+    "_meta": {
+      "title": "Conditioning Zero Out",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.73"
+    }
+  },
+  "3846275187935353": {
+    "inputs": {
+      "seed": 298271362005017,
+      "steps": 8,
+      "cfg": 1,
+      "sampler_name": "res_multistep",
+      "scheduler": "simple",
+      "denoise": 1,
+      "model": [
+        "154",
+        0
+      ],
+      "positive": [
+        "3846275187935352",
+        0
+      ],
+      "negative": [
+        "3846275187935351",
+        0
+      ],
+      "latent_image": [
+        "3846275187935475",
+        0
+      ]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "KSampler",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.64"
+    }
+  },
+  "3846275187935357": {
+    "inputs": {
+      "samples": [
+        "146",
+        0
+      ],
+      "vae": [
+        "3846275187935355",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.64"
+    }
+  }
+}
